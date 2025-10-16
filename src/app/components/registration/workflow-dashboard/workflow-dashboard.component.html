@@ -1,0 +1,82 @@
+<div class="p-3">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+    <p class="ml-4 mt-2"> Loading...</p>   
+  </div>
+
+
+    <div  *ngIf="!spinerLoader">
+      <h2 *ngIf="!isESRegistration">SE Registration Dashboard</h2>
+      <h2 *ngIf="isESRegistration && !showDashboardLabel">Architect/Engineer/Supervisor - Registration/Renewal Dashboard</h2>
+      <h2 *ngIf="showDashboardLabel && isESRegistration">Architect - Registration/Renewal Dashboard</h2>
+      <hr>
+      <div class="table-responsive table-responsive-lg dashboard">
+
+
+        <table mat-table [dataSource]="dataSource" (matSortChange)="sortChange($event)" matSort
+          class="mat-elevation-z8 table  custome-table dashboardTable ">
+    
+          <ng-container matColumnDef="SNo">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="SNo" class="header">
+              SNo
+            </th>
+            <td mat-cell *matCellDef="let element;let i = index;">
+              {{ (paginatorRef.pageIndex * paginatorRef.pageSize) + (i + 1) }}</td>
+          </ng-container>
+    
+          <!-- Name Column -->
+          <ng-container matColumnDef="LoginId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="LoginId" class="text-capitalize header">      
+              Login ID
+            </th>
+            <td mat-cell *matCellDef="let element"><a class="cursor-pointer"
+               (click)="getRouterLink(element.deptLoginId||element.userRegLoginId, element.status, element.seRegUserLoginId||element.loginId,element.seRegUserGenId||'')"
+               > {{element.seRegUserLoginId?element.seRegUserLoginId:element.loginId}}</a></td>
+          </ng-container>   
+
+          <ng-container matColumnDef="Name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Name"
+              class="text-capitalize header">
+              Name
+            </th>
+            <td mat-cell *matCellDef="let element"> {{element.seRegUserName?element.seRegUserName:element.regUserName || 'NA'}}  </td>
+          </ng-container>
+          <ng-container matColumnDef="AppliedFor">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="AppliedFor"
+              class="text-capitalize header">
+              AppliedFor
+            </th>
+            <!-- <td mat-cell *matCellDef="let element"> {{element.seRegUserType == "Fresh" ? 'Registration' : 'Re-Apply'}} </td> -->
+            <!-- <td mat-cell *matCellDef="let element">
+              {{ element.seRegUserType == 'Fresh' ? 'Registration' : (element.seRegUserType == 'Renewal' ? 'Renewal' : 'Re-Apply') }}
+            </td> -->
+            <td mat-cell *matCellDef="let element">
+              {{ 
+                element.seRegUserType 
+                  ? (element.seRegUserType == 'Fresh' ? 'Registration' : (element.seRegUserType == 'Renewal' ? 'Renewal' : 'Re-Apply')) 
+                  : (element.regUserType == 'Fresh' ? 'Registration' : (element.regUserType == 'Renewal' ? 'Renewal' : 'Re-Apply'))
+              }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="RegistrationDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="RegistrationDate" class="text-capitalize header">
+              Registration/Renewal Apply Date
+            </th>
+            <td mat-cell *matCellDef="let element"> {{element.paymentDate || 'NA'}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="Status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Status" class="text-capitalize header">
+              Status
+            </th>
+            <td mat-cell *matCellDef="let element">{{element.status || 'NA'}}</td>
+          </ng-container>      
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+  
+      <mat-paginator  [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons #paginatorRef>
+      </mat-paginator>
+    </div>
+

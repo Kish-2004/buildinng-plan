@@ -1,0 +1,18 @@
+<mat-card class="p-5" *ngIf="showDynamicID">
+  <div class="text-center">
+    <h1 class="text-center">Your application form has been Submitted for the drawing processing.</h1><br>
+
+    <div class="d-flex justify-content-center">
+      <h3>Your Request ID is: -</h3>
+      <h1 class="text-success underline "><a class="cursors-pointer" (click)="goToDashboard()">
+          &nbsp;{{URLData}}</a></h1>
+    </div>
+    <p>kindly save this id for future references.</p>
+    <button class="btn btn-primary" routerLink="/main/dashboard">Go back to Dashboard</button>
+  </div>
+</mat-card>
+
+<br><br>
+<div *ngIf="!showDynamicID">
+  <app-caf-one-view></app-caf-one-view>
+</div>

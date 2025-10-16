@@ -1,0 +1,702 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+<app-sanction-page-one (riskType)="getZoneNames($event)"></app-sanction-page-one>
+<div class="container">
+  <!-- <h1>form--{{buttonsObj.submitToDepartment}}</h1>
+  <h1>table--{{deptTable?.length == 0}}</h1> -->
+  <!-- <div *ngIf="*ngIf="buttonsObj && buttonsObj.submitToDepartment !=true" class="py-10 mb-5"> -->
+  <div *ngIf="deptTable?.length > 0" class="py-10 mb-5">
+    <!-- <div> -->
+    <div>
+      <!-- <h3 routerLink="/main/department/townAndLaw" [state]="{res: deptTable}" -->
+      <h3 [routerLink]="['../townAndLaw']" [state]="{res: deptTable}"
+        class="center-text cursor-pointer heading-title text-light">
+        <a class="text-reset">
+          Internal Department
+        </a>
+        <span class="ml-2 h6">(click to redirect Town Planning & Law page)</span>
+      </h3>
+
+    </div>
+    <div class="row">
+      <div class="custome-table2 ">
+        <table class="d-initial d-xl-table table table-hover custome-table2 table-responsive-xl">
+          <thead class="m-5">
+            <tr>
+              <th scope="col" class="text-primary">SNo</th>
+              <th scope="col" class="text-primary">Department Name</th>
+              <th scope="col" class="text-primary">Current Status</th>
+              <th scope="col" class="text-primary">Observation</th>
+              <th scope="col" class="text-primary">Remarks</th>
+              <th scope="col" class="text-primary">Sent Date</th>
+              <th scope="col" class="text-primary">Received Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let data of deptTable; index as i">
+              <tr *ngIf="data.status!='START'">
+                <th scope="row">{{i+1}}</th>
+                <td>
+                  {{data.internalDeptName}}
+                </td>
+                <td>
+                  <p class=""><span [ngSwitch]="data.statusOfInternalDepartment">
+                      <span *ngSwitchCase="'P'">Submit</span>
+                      <span *ngSwitchCase="'A'">Approved</span>
+                      <span *ngSwitchCase="'R'">Rejected</span>
+                      <span *ngSwitchCase="'NS'">Not Submit</span>
+                      <span *ngSwitchDefault>Not Submitted</span>
+                    </span>
+                  </p>
+                  <!-- {{data.statusOfInternalDepartment == 'P' ? 'Submitted' : 'Submitted'}} -->
+                </td>
+                <td>
+                  {{data.observation}} 
+                </td>
+                <td>
+                  {{data.remarks}}
+                </td>
+                <td>
+                  {{data.sentDate}}
+                </td>
+                <td>
+                  {{data.receivedDate}}
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <app-plinth-applied-view></app-plinth-applied-view>
+  <app-plinth-observation-view (isRequestFound)="plinthObservationViewfun($event)"></app-plinth-observation-view>
+</div>
+<!-- ----<pre>{{isDeemdScheduler.fileName=='Photo Attachment Document'}}</pre> -->
+<div class="container plinth"
+  *ngIf=" buttonsObj &&(!buttonsObj.foundDeviationExist )&& isPlinthStatus && isDeemdScheduler?.fileName!='Photo Attachment Document'">
+  <div class="professional-details user-details mt-3"
+    *ngIf="(riskTypeParent=='Moderate' || riskTypeParent=='High') && !plinthObservationView">
+    <div class="container  justify-content-start  d-block">
+      <app-plinth-observation [riskTypeFromParent]="riskTypeParent"></app-plinth-observation>
+    </div>
+  </div>
+</div>
+
+
+<div class="container" *ngIf="buttonsObj&&buttonsObj.assign">
+  <div class="d-flex justify-content-between align-items-center  gap-2">
+    <button class="btn btn-primary" [routerLink]="['../selectViewDocument']"
+      [queryParams]="{ reqGenID: REQ_GEN_ID, reqId: REQ_ID, module: moduleType }">
+      {{buttonsObj?.viewConfirmDocuments?'View Confirm Document': "Submit Confirm Document"}}
+    </button>
+
+
+
+
+    <div *ngIf="buttonsObj && !buttonsObj.submit && buttonsObj.reject " class="helloDemo">
+      <button *ngIf="buttonsObj.dashboardName != 'Internal' " [disabled]="REJECT" (click)="handleRejection()"
+        class="bg-danger text-light">
+        Reject
+      </button>
+    </div>
+
+
+    <button class="btn btn-warning   " [routerLink]="updateAmountUrl"
+    *ngIf="buttonsObj && (buttonsObj.dashboardName=='Department' || buttonsObj.dashboardName=='JE') && !(USER.role=='22-98')"
+      [queryParams]="{ reqGenID: REQ_GEN_ID, reqId: REQ_ID }">
+      Update Fee
+    </button>
+  </div>
+
+  <div>
+  </div>
+</div>
+<div class="container" *ngIf="buttonsObj&&buttonsObj?.rejectionreasonList || buttonsObj?.otherRejectionReasonList">
+  <div class="">
+    <h3 class="heading-title">Rejection Reason List</h3>
+    <div class="custome-table2 ">
+      <table class="table table-hover text-nowrap table custome-table2 table-responsive">
+        <thead class="" *ngIf="buttonsObj&&buttonsObj.rejectionreasonList">
+          <tr>
+            <th scope="col" class="text-light">SNo</th>
+            <th scope="col" class="text-light">Reason</th>
+
+          </tr>
+        </thead>
+
+        <tbody *ngIf="buttonsObj&&buttonsObj.rejectionreasonList">
+          <ng-container *ngFor="let data of buttonsObj.rejectionreasonList; index as i">
+            <tr *ngIf="data.status!='START'">
+              <td scope="row">{{i+1}}</td>
+              <td>
+                {{data}}
+              </td>
+
+            </tr>
+          </ng-container>
+          <!-- <ng-container *ngFor="let data of buttonsObj.otherRejectionReasonList; index as i">
+            <tr *ngIf="data.status!='START'">
+              <td scope="row">{{i+1}}</td>
+              <td>
+                {{data}}
+              </td>
+            </tr>
+          </ng-container> -->
+        </tbody>
+        <thead class=" mt-3" *ngIf="buttonsObj&& buttonsObj.otherRejectionReasonList">
+          <tr>
+            <th scope="col" class="text-light">SNo</th>
+            <th scope="col" class="text-light">Other Reason</th>
+
+          </tr>
+        </thead>
+        <tbody *ngIf="buttonsObj&& buttonsObj.otherRejectionReasonList">
+          <ng-container *ngFor="let data of buttonsObj.otherRejectionReasonList; index as i">
+            <tr *ngIf="data.status!='START'">
+              <td scope="row">{{i+1}}</td>
+              <td>
+                {{data}}
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="container" *ngIf="!isJEUser && !(USER.role=='22-98')">
+  <div *ngIf="buttonsObj && !buttonsObj.submit ">
+    <h3 class="heading-title">Remarks</h3>
+    <div class="row ">
+      <!-- *ngIf="!isPlinthStatus" -->
+      <div class="col-12 col-sm-12 col-md-6 col-xl-6 mb-4" *ngIf="buttonsObj?.reviwedDepartmentPdf && !isPlinthStatus">
+        <mat-checkbox class="example-margin" [(ngModel)]="buttonsObj.reviwedDepartmentPdf" [disabled]="true">
+          <label>Reviewed Department Pdfs</label>
+        </mat-checkbox>
+      </div>
+
+      <div class=" col-12 col-sm-12 col-md-6 col-xl-6 mb-4">
+
+        <mat-form-field class="" appearance="fill" class="custome-textArea">
+          <mat-label *ngIf="buttonsObj && !buttonsObj.releasePlan">Remarks</mat-label>
+          <mat-label *ngIf="buttonsObj && buttonsObj.releasePlan">Remarks [Note:- The remark provided will be visible on
+            sanction letter]</mat-label>
+          <textarea (keyup)="handelRemarkChange($event)" matInput autosize maxlength="10000" required
+            #remarkReasion></textarea>
+        </mat-form-field>
+
+
+      </div>
+
+      <div [formGroup]="assignForm"
+        class="col-12 col-sm-12 col-md-12 col-xl-12 mb-3 d-flex justify-content-between flex-xl-row flex-md-row flex-sm-column flex-column"
+        *ngIf="buttonsObj && buttonsObj.assign">
+        <div class="assign-senction d-flex gap-3 w-50 flex-xl-row flex-md-row flex-sm-column flex-column">
+          <button *ngIf="buttonsObj.assign" [disabled]="REJECT" mat-raised-button (click)="submitAssign()"
+            class=" bg-warning mt-3">
+            Assign
+          </button>
+          <div class="w-100">
+            <mat-form-field class="w-100">
+              <mat-select placeholder="Select Assignee" formControlName="roleName" required>
+                <mat-option [value]="">-- Select --</mat-option>
+                <mat-option [value]="assignee.roleName" *ngFor="let assignee of buttonsObj.applicationUserAssignList">
+                  {{assignee.roleName}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <span class="text-danger w-100 " *ngIf="submitAssignErrorMsg">Please Mention assign Remarks.</span>
+          </div>
+        </div>
+
+
+        <button *ngIf="buttonsObj.sanction" [disabled]="REJECT" (click)="submtiSanction()" mat-raised-button
+          class=" bg-success text-light mt-3">
+          Sanction
+        </button>
+        <button *ngIf="buttonsObj.completionApprove" [disabled]="REJECT" (click)="submtiSanction()" mat-raised-button
+          class=" bg-success text-light mt-3">
+          Completion Approve
+        </button>
+       
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="container" *ngIf="isJEUser && !(USER.role=='22-98')">
+  <div *ngIf="buttonsObj && !buttonsObj.submit ">
+    <h3 class="heading-title">Remarks</h3>
+    <div class="row ">
+      <!-- *ngIf="!isPlinthStatus" -->
+      <div class="col-12 col-sm-12 col-md-6 col-xl-6 mb-4" *ngIf="buttonsObj?.reviwedDepartmentPdf && !isPlinthStatus">
+        <mat-checkbox class="example-margin" [(ngModel)]="buttonsObj.reviwedDepartmentPdf" [disabled]="true">
+          <label>Reviewed Department Pdfs</label>
+        </mat-checkbox>
+      </div>
+
+      <div class=" col-12 col-sm-12 col-md-6 col-xl-6 mb-4">
+
+        <mat-form-field class="" appearance="fill" class="custome-textArea">
+          <mat-label *ngIf="buttonsObj && !buttonsObj.releasePlan">Remarks</mat-label>
+          <mat-label *ngIf="buttonsObj && buttonsObj.releasePlan">Remarks [Note:- The remark provided will be visible on
+            sanction letter]</mat-label>
+          <textarea (keyup)="handelRemarkChange($event)" matInput autosize maxlength="10000" required
+            #remarkReasion></textarea>
+        </mat-form-field>
+
+
+      </div>
+
+      <div [formGroup]="assignForm"
+        class="col-12 col-sm-12 col-md-12 col-xl-12 mb-3 d-flex justify-content-between flex-xl-row flex-md-row flex-sm-column flex-column"
+        *ngIf="buttonsObj && buttonsObj.assign">
+        <div class="assign-senction d-flex gap-3 w-50 flex-xl-row flex-md-row flex-sm-column flex-column">
+          <button *ngIf="buttonsObj.assign" [disabled]="REJECT" mat-raised-button (click)="submitAssign()"
+            class=" bg-warning mt-3">
+            Assign
+          </button>
+          <div class="w-100">
+            <mat-form-field class="w-100">
+              <mat-select placeholder="Select Assignee" formControlName="roleName" required>
+                <mat-option [value]="">-- Select --</mat-option>
+                <mat-option [value]="assignee.roleName" *ngFor="let assignee of buttonsObj.applicationUserAssignList">
+                  {{assignee.roleName}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <span class="text-danger w-100 " *ngIf="submitAssignErrorMsg">Please Mention assign Remarks.</span>
+          </div>
+        </div>
+
+
+        <button *ngIf="buttonsObj.sanction" [disabled]="REJECT" (click)="submtiSanction()" mat-raised-button
+          class=" bg-success text-light mt-3">
+          Sanction
+        </button>
+        <button *ngIf="buttonsObj.completionApprove" [disabled]="REJECT" (click)="submtiSanction()" mat-raised-button
+          class=" bg-success text-light mt-3">
+          Completion Approve
+        </button>
+       
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="container" *ngIf="buttonsObj&&!buttonsObj.assign">
+  <div class="d-flex justify-content-center align-items-center  gap-2 flex-wrap"
+    [ngClass]="STATUS=='21' || STATUS=='23'?' justify-content-sm-between':'justify-content-sm-center'">
+    <button *ngIf="!isPlinthStatus" class="btn btn-primary  " [routerLink]="['../selectViewDocument']"
+      [queryParams]="{ reqGenID: REQ_GEN_ID, reqId: REQ_ID, modID: moduleType }">
+      {{buttonsObj?.viewConfirmDocuments?'View Confirm Document': "Submit Confirm Document"}}
+    </button>
+    
+
+    <div *ngIf="buttonsObj && !buttonsObj.submit && buttonsObj.reject && !buttonsObj.referBack" class="helloDemo">
+      <button *ngIf="buttonsObj.dashboardName != 'Internal' " [disabled]="REJECT" (click)="handleRejection()"
+        mat-raised-button class="bg-danger text-light">
+        Reject
+      </button>
+    </div>
+
+
+    <button class="btn btn-warning   " [routerLink]="updateAmountUrl" *ngIf="
+      buttonsObj && 
+      (buttonsObj.dashboardName=='Department'  ||buttonsObj.dashboardName=='JE') &&
+      (STATUS=='21' || STATUS=='23' || STATUS=='128' || STATUS == '123' || STATUS ==128 ||STATUS ==94) && !(USER?.role == '22-98')"
+      [queryParams]="{ reqGenID: REQ_GEN_ID, reqId: REQ_ID }">
+      Update Fee
+    </button>
+
+
+    <!-- 
+      <button class="btn btn-warning   " [routerLink]="updateAmountUrl"
+      *ngIf="buttonsObj && (buttonsObj.dashboardName=='Department'  ||buttonsObj.dashboardName=='JE') &&
+       (STATUS=='21' || STATUS=='23' || STATUS=='128' || STATUS == '123' || STATUS ==128 ||STATUS ==94) && !(USER?.role == '22-98')"
+      [queryParams]="{ reqGenID: REQ_GEN_ID, reqId: REQ_ID }">
+      Update Fee
+    </button> 
+  -->
+  </div>
+
+  <div>
+  </div>
+</div>
+
+<div class="container">
+  <div [formGroup]="departmentForm" class="row justify-content-center"
+    *ngIf="buttonsObj && buttonsObj.submitToDepartment && deptTable?.length == 0">
+
+
+    <!-- <div class="input-group custom-upload-file-button">
+    <label class="input-group-text" >Upload - .dwg, pdf format</label>
+    <input type="file" class="form-control">
+    <input type="hidden" name="" formControlName="docContentType">
+  </div> -->
+
+
+    <!-- <div [formGroup]="departmentForm" class="row justify-content-start"> -->
+
+    <h3 class="cursor-pointer heading-title">
+      <a class="text-reset"> Internal Department</a>
+    </h3>
+    <div formArrayName="internalDeptList">
+      <div class="row justify-content-start align-items-center" [formGroupName]="0">
+        <div class="col-12 col-sm-12 col-md-12 col-xl-4">
+          <mat-label class="d-inline w-auto text-nowrap me-3">Town Planning</mat-label>
+          <mat-radio-group (change)="mcdSelect($event, 0, 'Town Planning')" formControlName="selectedByMcdDept"
+            class="d-inline w-auto">
+            <mat-radio-button value="Y" class="m-0 me-5">Yes </mat-radio-button>
+            <mat-radio-button value="N" class="m-0">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-xl-4"
+          *ngIf="departmentForm?.value?.internalDeptList[0]?.selectedByMcdDept=='Y'">
+
+          <mat-form-field appearance="fill" class="w-auto">
+            <mat-label>Observation</mat-label>
+            <input matInput placeholder="Observations" formControlName="observation">
+          </mat-form-field>
+
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-xl-4 mb-4"
+          *ngIf="departmentForm?.value?.internalDeptList[0]?.selectedByMcdDept=='Y'">
+          <div class="input-group custom-upload-file-button">
+            <label class="input-group-text" for="Town">Upload - .PDF format</label>
+            <input (change)="uploadAttechedFileDwg($event, 0, 'Town Planning')" type="file" class="form-control"
+              id="Town" required>
+          </div>
+        </div>
+      </div>
+      <br>
+
+      <div class="row justify-content-start align-items-center" [formGroupName]="1">
+        <div class="col-12 col-sm-12 col-md-12 col-xl-4 ">
+          <mat-label class="d-inline w-auto text-nowrap">Law Department</mat-label>
+          <mat-radio-group (change)="mcdSelect($event, 1, 'Law')" formControlName="selectedByMcdDept"
+            class="d-inline w-auto">
+            <mat-radio-button value="Y" class="m-0 me-5">Yes </mat-radio-button>
+            <mat-radio-button value="N" class="m-0">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-xl-4 "
+          *ngIf="departmentForm?.value?.internalDeptList[1]?.selectedByMcdDept=='Y'">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Observation</mat-label>
+            <input matInput placeholder="Observations" formControlName="observation">
+          </mat-form-field>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-xl-4 mb-4"
+          *ngIf="departmentForm?.value?.internalDeptList[1]?.selectedByMcdDept=='Y'">
+          <div class="input-group custom-upload-file-button ">
+            <label class="input-group-text" for="law">Upload - .PDF format</label>
+            <input (change)="uploadAttechedFileDwg($event, 1, 'Law')" type="file" class="form-control" id="law"
+              required>
+          </div>
+        </div>
+        <div class="d-flex justify-content-center mb-5">
+          <button type="submit" class="w-auto" (click)="submitToDepartment()" mat-raised-button color="primary">
+            Submit to Department
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</div>
+
+
+
+
+
+
+<div class="container">
+  <div *ngIf="isDeemedSchedular&&isJEUser  && !(USER.role=='22-3')">
+    <h3 class="heading-title">Remarks</h3>
+    <div [formGroup]="submitForm" class=" row Hello">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-3" *ngIf="!isPlinthStatus">
+          <mat-checkbox formControlName="documentsVerified"
+            (change)="submitForm.get('documentsVerified')?.setValue($event.checked?'Yes':'')" class="text-nowrap">
+            Reviewed Department Pdfs</mat-checkbox>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <mat-form-field appearance="fill" class="custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea matInput placeholder="remark" (change)="handelRemarkChange($event)" formControlName="remark"
+              required maxlength="10000"></textarea>
+          </mat-form-field>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="buttonsObj && buttonsObj.submit ">
+    <h3 class="heading-title">Remarks</h3>
+    <div [formGroup]="submitForm" class=" row Hello">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-3" *ngIf="!isPlinthStatus">
+          <mat-checkbox formControlName="documentsVerified"
+            (change)="submitForm.get('documentsVerified')?.setValue($event.checked?'Yes':'')" class="text-nowrap">
+            Reviewed Department Pdfs</mat-checkbox>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <mat-form-field appearance="fill" class="custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea matInput placeholder="remark" (change)="handelRemarkChange($event)" formControlName="remark"
+              required maxlength="10000"></textarea>
+          </mat-form-field>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div *ngIf="buttonsObj && buttonsObj.referBack" class="my-10">
+    <!-- <div> -->
+    <div class="">
+      <h3 class="heading-title">Refer Back Reasons</h3>
+    </div>
+    <div [formGroup]="referBackForm" class="row flex-wrap justify-content-between">
+
+      <mat-checkbox formControlName="correctionRequiredInDrawingFile"
+        (change)="referBackForm.get('correctionRequiredInDrawingFile')?.setValue($event.checked?'true':'')"
+        class="w-auto">
+        Correction Required in Drawing File</mat-checkbox>
+
+      <mat-checkbox formControlName="otherReason"
+        (change)="referBackForm.get('otherReason')?.setValue($event.checked?'true':'')" class="w-auto">Others
+      </mat-checkbox>
+
+      <mat-checkbox formControlName="documentRequired"
+        (change)="referBackForm.get('documentRequired')?.setValue($event.checked?'true':'')" class="w-auto">Document
+        Required
+      </mat-checkbox>
+
+    </div>
+  </div>
+
+  <div *ngIf="buttonsObj" class="d-flex justify-content-center justify-content-sm-between mb-5 mt-3 flex-wrap ">
+    <!-- <div *ngIf="buttonsObj" class="d-flex mb-5 mt-3 flex-wrap" [ngClass]="buttonsObj.referBack==false || buttonsObj.rework==false || buttonsObj.reject==false ?' justify-content-sm-center':'justify-content-sm-between'"> -->
+
+
+    <!-- <div class=""> -->
+
+    <button *ngIf="buttonsObj.referBack" (click)="submitReferBack()" [disabled]="REJECT" mat-raised-button
+      class="bg-warning mb-2 mb-sm-2 mb-md-0 ">
+      Refer Back
+    </button>
+    <button *ngIf="buttonsObj.rework" (click)="submitRework()" mat-raised-button
+      class="bg-primary text-light mb-2 mb-sm-2 mb-md-0 ">
+      Rework
+    </button>
+    <button *ngIf="buttonsObj.reject && buttonsObj.referBack  && buttonsObj.dashboardName != 'Internal'"
+      [disabled]="REJECT" (click)="handleRejection()" mat-raised-button
+      class="bg-danger text-light mb-2 mb-sm-2 mb-md-0 ">
+      Reject
+    </button>
+
+
+    <!-- <button *ngIf="buttonsObj.submit" [disabled]="REJECT" (click)="submitSubmission()" mat-raised-button
+      [disabled]="submitForm.invalid" class="bg-success text-light">
+      Submit
+    </button> -->
+    <span *ngIf="buttonsObj&&buttonsObj?.referBack">
+      <button *ngIf=" buttonsObj&&buttonsObj?.submit && isUserRole"
+        [disabled]="REJECT || referBackForm.value?.correctionRequiredInDrawingFile== 'true' || referBackForm.value?.otherReason== 'true' || referBackForm.value?.documentRequired== 'true'"
+        (click)="submitSubmission()" mat-raised-button class="bg-success text-light">
+        Submit
+      </button>
+    </span>
+    <span *ngIf="buttonsObj&&!buttonsObj?.referBack">
+      <button *ngIf=" buttonsObj&&buttonsObj?.submit && isUserRole" (click)="submitSubmission()" mat-raised-button
+        class="bg-success text-light">
+        Submit
+      </button>
+    </span>
+    <button *ngIf=" buttonsObj&&buttonsObj?.submit && !isUserRole" [disabled]="REJECT " (click)="submitSubmission()"
+      mat-raised-button class="bg-success text-light">
+      Submit
+    </button>
+    <button *ngIf="isDeemedSchedular&&isJEUser&& !(USER.role=='22-3')" [disabled]="REJECT " (click)="submitSubmission()" mat-raised-button
+    class="bg-success text-light">
+    Submit
+  </button>
+
+    
+
+    <!-- --{{|json}} -->
+    <!-- --{{referBackForm.value.documentRequired== "true"|json}} -->
+
+    <!-- <div class="d-flex gap-4 flex-wrap mt-2">
+       <button *ngIf="buttonsObj.reject && buttonsObj.dashboardName != 'Internal' " [disabled]="REJECT"
+        (click)="handleRejection()" mat-raised-button class="bg-danger text-light">
+        Reject
+      </button> 
+
+
+    </div> -->
+
+
+
+  </div>
+</div>
+
+
+
+<div class="container REJECTDesmo">
+  <div *ngIf="REJECT" class="justify-content-center">
+    <!-- <div> -->
+    <h3 class="heading-title">Reason of Rejection </h3>
+    <div [formGroup]="rejectedForm" class="row mb-5">
+      <div class="form-check mb-2 col-12 d-flex align-items-start" *ngFor="let reason of REJECT_REASON; let i = index">
+        <input class="form-check-input" type="checkbox" [value]='i+1' (change)="handleCheck($event, i+1)"
+          class="me-2 mt-1" id="flexCheckDefault{{i+1}}">
+        <label class="form-check-label" for="flexCheckDefault{{i+1}}">
+          {{i+1}}- {{reason.reason}}
+        </label>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-xl-4">
+
+        <mat-form-field *ngIf="finalList?.includes(20)" appearance="fill" class="custome-textArea">
+          <mat-label>Max Length is 3000 Characters</mat-label>
+          <!-- <input formControlName="otherRejectionRemark" class="w-full" matInput placeholder="Other Remarks"> -->
+          <textarea matInput formControlName="otherRejectionRemark" required maxlength="10000" class="w-full" matInput
+            placeholder="Other Remarks"></textarea>
+        </mat-form-field>
+      </div>
+      <div class="d-flex justify-content-between pl-10">
+        <button class="bg-warning" (click)="cancelRejection()" mat-raised-button>Cancel Rejection</button>
+        <button class="bg-danger" (click)="submitRejection()" [disabled]="!rejectedForm.valid" mat-raised-button>Submit
+          Rejection</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div *ngIf="deptTable && !(USER?.role == '22-98')" class="py-10 mb-5">
+    <div *ngIf="buttonsObj && buttonsObj.releasePlan" class="row justify-content-center  ">
+      <h3 class="heading-title">Upload Documents</h3>
+
+    </div>
+    <div *ngIf="buttonsObj && (buttonsObj.releasePlan || buttonsObj.ccReleased)" [formGroup]="releaseForm" class="row justify-content-center">
+      <div formArrayName="releasePlanDocumentDetails"
+      *ngFor="let document of releasePlanDocumentDetailsDocument.controls; index as i" class="">
+        <div class="row" [formGroupName]="i">
+          <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Document Name</mat-label>
+              <input matInput placeholder="document name" formControlName="docName">
+            </mat-form-field>
+          </div>
+          <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+            <div class="input-group custom-upload-file-button">
+              <label class="input-group-text" for="inputGroupFilePGD{{i}}">Upload - .PDF
+                format</label>
+              <input type="file" class="form-control" id="inputGroupFilePGD{{i}}" (change)="uploadOtherDocs($event,i)"
+                required #photograph>
+              <input type="hidden" name="" formControlName="docFileName">
+
+              <span class="position-absolute add-row-icon" *ngIf="i<=0">
+                <mat-icon class="darkIcon" (click)="releasePlanDocumentDetailsDocument.push(addFiles())">add</mat-icon>
+              </span>
+              <span class="position-absolute add-row-icon" *ngIf="i>0">
+                <mat-icon class="darkIcon" (click)="releasePlanDocumentDetailsDocument.removeAt(i)">close</mat-icon>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-100 d-flex justify-content-center mt-5">
+        <button (click)="submitRelease()" mat-raised-button class="bg-success text-light w-auto">
+          Plan Release
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-10 mb-5">
+    <div *ngIf="buttonsObj && buttonsObj.approve" class="row justify-content-center text-center ">
+      <h2 class="center-text">Other Documents</h2>
+
+    </div>
+    <div *ngIf="buttonsObj && buttonsObj.approve" [formGroup]="approveForm" class="row justify-content-center">
+      <div formArrayName="releasePlanDocumentDetails"
+        *ngFor="let document of releasePlanDocumentDetailsDocument.controls; index as i" class="">
+        <div class="row" [formGroupName]="i">
+          <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Document Name</mat-label>
+              <input matInput placeholder="document name" formControlName="docName">
+            </mat-form-field>
+          </div>
+          <div class="col-xl-6 col-lg-6 col-md-11 col-sm-12 col-12">
+            <div class="input-group custom-upload-file-button">
+              <label class="input-group-text" for="inputGroupFilePGD{{i}}">Upload - .PDF
+                format</label>
+              <input type="file" class="form-control" id="inputGroupFilePGD{{i}}" (change)="uploadOtherDocs($event,i)"
+                required>
+              <input type="hidden" name="" formControlName="docFileName">
+
+              <span class="position-absolute add-row-icon" *ngIf="i<=0">
+                <mat-icon class="darkIcon" (click)="releasePlanDocumentDetailsDocument.push(addFiles())">add</mat-icon>
+              </span>
+              <span class="position-absolute add-row-icon" *ngIf="i>0">
+                <mat-icon class="darkIcon" (click)="releasePlanDocumentDetailsDocument.removeAt(i)">close</mat-icon>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between mt-5">
+        <button *ngIf="buttonsObj.reject && buttonsObj.dashboardName == 'Internal'" (click)="submitInternalRejection()"
+          mat-raised-button class="w-auto text-center bg-danger text-light">
+          Reject
+        </button>
+        <button (click)="submitApprove()" mat-raised-button class="w-auto text-center bg-success text-light">
+          Approve
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="buttonsObj" class="d-flex justify-content-center justify-content-sm-between flex-wrap">
+
+    <button *ngIf="buttonsObj.reworkRejection" mat-raised-button (click)="submitReworkRejection()"
+      class="w-auto  text-center bg-warning mt-2 mt-sm-0">
+      Rework Rejection
+    </button>
+    <div class="d-flex gap-4 flex-wrap justify-content-center justify-content-sm-between mt-2 mt-sm-0">
+      <button *ngIf="buttonsObj.submitRejection" (click)="submitRejectionForm()" mat-raised-button
+        class="w-auto text-center bg-danger text-light">
+        Submit Rejection
+      </button>
+      <button *ngIf="buttonsObj.approveRejection" (click)="submitApproveRejection()" mat-raised-button
+        class="w-auto text-center bg-danger text-light">
+        Approve Rejection
+      </button>
+    </div>
+  </div>
+
+
+  <div *ngIf="buttonsObj" class="d-flex justify-content-center justify-content-sm-end mb-5 mt-2 mt-sm-0 ">
+    <button *ngIf="buttonsObj.publish" (click)="submitPublishRejection()" mat-raised-button
+      class="w-auto text-center bg-danger text-light">
+      Publish Rejection
+    </button>
+
+  </div>
+</div>

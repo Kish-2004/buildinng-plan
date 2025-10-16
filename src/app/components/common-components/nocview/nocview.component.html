@@ -1,0 +1,609 @@
+<!-- *ngIf="apiResponse?.dmrc === 'Y' ||  apiResponse?.railway === 'Y' || apiResponse?.aai === 'Y' || apiResponse?.asi === 'Y' || apiResponse?.duac === 'Y'" -->
+<div class="mt-4 container">
+  <div class="card">
+    <div class="card-header bg-dark text-white">
+      <h2 class="mb-0"> NOC Form View </h2>
+    </div>
+  </div>
+  <div class="card-body mt-4 px-1">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>DMRC</strong> </h3>
+                <!-- <pre>{{apiResponse?.dmrc}} -> {{ dmrcNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc | json}}</pre>              -->
+                <p class="w-65"
+                  [ngSwitch]="dmrcNocApproveRejectFile?.obpAssignedNocDept && dmrcNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.dmrc == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.dmrc === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.dmrc === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60 d-flex">
+              <button [hidden]="apiResponse?.dmrc === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#dmrcNocModal">
+                View DMRC NOC
+              </button>
+              <a *ngIf="(dmrcNocApproveRejectFile?.obpAssignedNocDept !== null && dmrcNocApproveRejectFile?.docDetails !== null) && (dmrcNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'A' || dmrcNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'R')"
+                (click)="downloadFile(dmrcNocApproveRejectFile['docDetails'].docFileName, dmrcNocApproveRejectFile['docDetails'].docByteStream, 'pdf')">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>Railway</strong> </h3>
+                <!-- <pre>{{apiResponse?.railway}} {{railwayNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc | json}}</pre>  -->
+                <p class="w-65"
+                  [ngSwitch]="railwayNocApproveRejectFile?.obpAssignedNocDept && railwayNocApproveRejectFile?.obpAssignedNocDept?.statusOfNoc">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.railway == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.railway === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.railway === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60 d-flex">
+              <button [hidden]="apiResponse?.railway === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#railwayNocModal">
+                View Railway NOC
+              </button>
+              <a *ngIf="(railwayNocApproveRejectFile?.obpAssignedNocDept !== null && railwayNocApproveRejectFile?.docDetails !== null) && (railwayNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'A' || railwayNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'R')"
+                (click)="downloadFile(railwayNocApproveRejectFile['docDetails'].docFileName, railwayNocApproveRejectFile['docDetails'].docByteStream, 'pdf')">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>AAI</strong> </h3>
+                <!-- <pre>{{apiResponse?.aai}} {{aaiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc | json}}</pre>  -->
+                <p class="w-65"
+                  [ngSwitch]="aaiNocApproveRejectFile?.obpAssignedNocDept && aaiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.aai == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.aai === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.aai === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60  d-flex">
+              <button [hidden]="apiResponse?.aai === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#aaiNocModal">
+                View AAI NOC
+              </button>
+              <a *ngIf="(aaiNocApproveRejectFile?.obpAssignedNocDept !== null && aaiNocApproveRejectFile?.docDetails !== null) && (aaiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'A' || aaiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'R')"
+                (click)="downloadFile(aaiNocApproveRejectFile['docDetails'].docFileName, aaiNocApproveRejectFile['docDetails'].docByteStream, 'pdf')">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>NMA</strong> </h3>
+                <!-- <pre>{{apiResponse?.asi}} {{asiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc | json}}</pre>  -->
+                <p class="ml-2">{{asiNocPendingToken?.token}}</p>
+                <p class="w-65"
+                  [ngSwitch]="asiNocApproveRejectFile?.obpAssignedNocDept && asiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.asi == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.asi === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.asi === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60 d-flex">
+              <button [hidden]="apiResponse?.asi === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#asiNocModal">
+                View NMA NOC</button>
+              <a *ngIf="(asiNocApproveRejectFile?.obpAssignedNocDept !== null && asiNocApproveRejectFile?.docDetails !== null) && (asiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'A' || asiNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'R')"
+                (click)="downloadFile(asiNocApproveRejectFile['docDetails'].docFileName, asiNocApproveRejectFile['docDetails'].docByteStream, 'pdf')">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>DUAC</strong> </h3>
+                <!-- <pre>{{apiResponse?.duac}}  {{duacNocApproveRejectFile?.obpAssignedNocDept?.statusOfNoc | json}}</pre>  -->
+                <p class="w-65"
+                  [ngSwitch]="duacNocApproveRejectFile && duacNocApproveRejectFile !== undefined && duacNocApproveRejectFile?.obpAssignedNocDept && duacNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc ">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.duac == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.duac === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.duac === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60  d-flex">
+              <button [hidden]="apiResponse?.duac === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#duacNocModal">
+                View DUAC NOC</button>
+              <a *ngIf="(duacNocApproveRejectFile?.obpAssignedNocDept !== null && duacNocApproveRejectFile?.docDetails !== null) && (duacNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'A' || duacNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'R')"
+                (click)="downloadZipFile(duacNocApproveRejectFile)">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HCC NOC -->
+      <div class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>HCC</strong></h3>
+                <p class="w-65" [ngSwitch]="
+                    hccNocApproveRejectFile?.obpAssignedNocDept &&
+                    hccNocApproveRejectFile?.obpAssignedNocDept?.statusOfNoc
+                  ">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.hcc == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.hcc === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.hcc === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60 d-flex">
+              <button [hidden]="apiResponse?.hcc === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#hccNocModal">
+                View HCC NOC
+              </button>
+              <a *ngIf="
+                  hccNocApproveRejectFile?.obpAssignedNocDept !== null &&
+                  hccNocApproveRejectFile?.docDetails !== null &&
+                  (hccNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc ==
+                    'A' ||
+                    hccNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc ==
+                      'R')
+                " (click)="
+                  downloadFile(
+                    hccNocApproveRejectFile['docDetails'].docFileName,
+                    hccNocApproveRejectFile['docDetails'].docByteStream,
+                    'pdf'
+                  )
+                ">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DJB NOC -->
+      <div class="row mb-4"
+        *ngIf="!(buildingSubType == 8 || buildingSubType ==7 ||  buildingSubType == 5 || buildingSubType ==1 || buildingSubType == 4 || buildingSubType ==3 ||  buildingSubType == 2 || buildingSubType == 186 || buildingSubType == 186)">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>DJB</strong></h3>
+                <p class="w-65" [ngSwitch]="
+                  djbNocApproveRejectFile?.obpAssignedNocDept &&
+                  djbNocApproveRejectFile?.obpAssignedNocDept?.statusOfNoc
+                ">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.djb == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.djb === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.djb === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60 d-flex">
+              <button [hidden]="apiResponse?.djb === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#djbNocModal">
+                View DJB NOC
+              </button>
+              <a *ngIf="
+                djbNocApproveRejectFile?.obpAssignedNocDept !== null &&
+                djbNocApproveRejectFile?.docDetails !== null &&
+                (djbNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc ==
+                  'A' ||
+                  djbNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc ==
+                    'R')
+              " (click)="
+                downloadFile(
+                  djbNocApproveRejectFile['docDetails'].docFileName,
+                  djbNocApproveRejectFile['docDetails'].docByteStream,
+                  'pdf'
+                )
+              ">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        *ngIf="!(buildingSubType == 8 || buildingSubType ==7 ||  buildingSubType == 5 || buildingSubType ==1 || buildingSubType == 4 || buildingSubType ==3 ||  buildingSubType == 2 || buildingSubType == 186 || buildingSubType == 186)"
+        class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>CIF</strong> </h3>
+                <p class="w-65"
+                  [ngSwitch]="cifNocApproveRejectFile?.obpAssignedNocDept && cifNocApproveRejectFile?.obpAssignedNocDept?.statusOfNoc">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.cif == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.cif === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.cif === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60 d-flex">
+              <button [hidden]="apiResponse?.cif === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#cifNocModal">
+                View CIF NOC
+              </button>
+              <a *ngIf="(cifNocApproveRejectFile?.obpAssignedNocDept !== null && cifNocApproveRejectFile?.docDetails !== null) && (cifNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'A' || cifNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc == 'R')"
+                (click)="downloadFile(cifNocApproveRejectFile['docDetails'].docFileName, cifNocApproveRejectFile['docDetails'].docByteStream, 'pdf')">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        *ngIf="!(buildingSubType == 8 || buildingSubType ==7 ||  buildingSubType == 5 || buildingSubType ==1 || buildingSubType == 4 || buildingSubType ==3 ||  buildingSubType == 2 || buildingSubType == 186 || buildingSubType == 186)"
+        class="row mb-4">
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-10 col-12">
+              <div class="d-flex justify-content-between">
+                <h3 class="mb-1"><strong>DFS</strong></h3>
+                <p class="w-65" [ngSwitch]="
+                    dfsNocApproveRejectFile?.obpAssignedNocDept &&
+                    dfsNocApproveRejectFile?.obpAssignedNocDept?.statusOfNoc
+                  ">
+                  <span *ngSwitchCase="'R'">Rejected</span>
+                  <span *ngSwitchCase="'P'">Pending</span>
+                  <span *ngSwitchCase="'A'">Approved</span>
+                  <span *ngSwitchCase="apiResponse?.dfs == 'N' && null">Not Submitted</span>
+                  <span *ngSwitchCase="'N'">Not Submitted</span>
+                  <span *ngSwitchDefault>Submitted</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <mat-radio-group aria-label="Select an option" class="d-flex" [disabled]="true">
+              <mat-radio-button [checked]="apiResponse?.dfs === 'Y'" [value]="'Y'">Yes</mat-radio-button>
+              <mat-radio-button [checked]="apiResponse?.dfs === 'N'" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+            <div class="w-60 d-flex">
+              <button [hidden]="apiResponse?.dfs === 'N'" type="button" class="btn btn-primary ml-1 py-2 btn-block"
+                data-bs-toggle="modal" data-bs-target="#dfsNocModal">
+                View DFS NOC
+              </button>
+              <a *ngIf="
+                  dfsNocApproveRejectFile?.obpAssignedNocDept !== null &&
+                  dfsNocApproveRejectFile?.docDetails !== null &&
+                  (dfsNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc ==
+                    'A' ||
+                    dfsNocApproveRejectFile?.obpAssignedNocDept.statusOfNoc ==
+                      'R')
+                " (click)="
+                  downloadFile(
+                    dfsNocApproveRejectFile['docDetails'].docFileName,
+                    dfsNocApproveRejectFile['docDetails'].docByteStream,
+                    'pdf'
+                  )
+                ">
+                <button class="btn download px-0">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="dmrcNocModal" tabindex="-1" aria-labelledby="dmrcNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="dmrcNocModalLabel">DMRC NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.dmrc === 'Y'" class="modal-body">
+        <app-dmrc-final-submit-view></app-dmrc-final-submit-view>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="railwayNocModal" tabindex="-1" aria-labelledby="railwayNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="railwayNocModalLabel">Railway NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.railway === 'Y'" class="modal-body">
+        <app-railway-final-submit-view></app-railway-final-submit-view>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="asiNocModal" tabindex="-1" aria-labelledby="asiNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="asiNocModalLabel">ASI NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.asi === 'Y'" class="modal-body">
+        <app-nat-auth-noc-final-view></app-nat-auth-noc-final-view>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="aaiNocModal" tabindex="-1" aria-labelledby="aaiNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="aaiNocModalLabel">AAI NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.aai === 'Y'" class="modal-body">
+        <app-airport-final-view></app-airport-final-view>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="duacNocModal" tabindex="-1" aria-labelledby="duacNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="duacNocModalLabel">DUAC NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.duac === 'Y'" class="modal-body">
+        <app-duac-final-view></app-duac-final-view>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="hccNocModal" tabindex="-1" aria-labelledby="hccNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="hccNocModalLabel">HCC NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.hcc === 'Y'" class="modal-body">
+        <app-hcc-final-view></app-hcc-final-view>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="djbNocModal" tabindex="-1" aria-labelledby="djbNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="djbNocModalLabel">DJB NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.djb === 'Y'" class="modal-body">
+        <app-djb-final-view></app-djb-final-view>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cifNocModal" tabindex="-1" aria-labelledby="cifNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="cifNocModalLabel">CIF NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.cif === 'Y'" class="modal-body">
+        <app-cif-final-view></app-cif-final-view>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="dfsNocModal" tabindex="-1" aria-labelledby="dfsNocModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="dfsNocModalLabel">DFS NOC View</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div *ngIf="apiResponse?.dfs === 'Y'" class="modal-body">
+        <app-dfs-final-view></app-dfs-final-view>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- <div class="modal fade" id="asiNocTokenModal" tabindex="-1" aria-labelledby="asiNocTokenModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h2 class="modal-title mb-0" id="asiNocTokenModalLabel">ASI Token</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <h1>Token : {{asiNocApproveRejectFile?.token}}</h1>
+      </div>
+
+    </div>
+  </div>
+</div> -->

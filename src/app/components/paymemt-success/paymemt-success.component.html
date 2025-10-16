@@ -1,0 +1,98 @@
+<div class="card">
+  <div style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+    <i class="checkmark">✓</i>
+  </div>
+  <h1>Success</h1>
+  <p>Your payment was successful!<br /><br />You can download the receipt by clicking the button below</p>
+  <div class="d-flex justify-content-center mt-2 "> 
+    <button mat-raised-button color="primary" (click)="downloadAsPDF(this.result)" type="button">Download Receipt</button>
+  </div>
+</div>
+
+<div style="display: none;">
+  <div class="container">
+    <h2 class="text-center heading">Product detailed list</h2>
+    <table *ngIf="FEE_TYPE =='W' || FEE_TYPE =='X'" class="table receipt-Table table-responsive mb-0" id="info-table">
+      <tr class="text-center">
+        <td> <strong> Re-Apply {{reApplyVersion}} Building Plan Request ID: </strong>&nbsp;&nbsp; {{ getJSON() }}
+        </td>
+      </tr>
+  </table>
+    <table *ngIf="FEE_TYPE !='U'" style="width:50%;font-size:12px;" class="table custome-table2 table-responsive" id="info-table">
+      <tr class=" border-dark text-left">
+        <td>
+          Building Plan Request ID: &nbsp;&nbsp;
+          {{ getJSON() }}
+        </td>
+        <td></td>
+      </tr>
+    </table>
+
+    <table *ngIf="FEE_TYPE=='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+      <tbody>
+        <tr class="text-center">
+          <td> <strong> Building Plan Request ID: </strong>
+            &nbsp;&nbsp;
+            {{ getJSON() }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="table receipt-Table table-responsive mb-0" id="product-table">
+      <tbody>
+        <tr class="text-center">
+          <td> <strong>PAYEE DETAILS</strong></td>
+          <td> <strong>PAYMENT DETAILS</strong></td>
+        </tr>
+      </tbody>
+    </table>>
+    <table style="width:100%;" class="table receipt-Table table-responsive mb-0" id="number-table">
+      <tr *ngIf="FEE_TYPE=='X'" class="content border border-dark">
+        <td><h1>Re-Apply {{reApplyVersion}} BUILDING PLAN FEE DETAIL</h1></td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2' || FEE_TYPE=='9' || FEE_TYPE=='7'">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Delhi Jal Board Charges
+        </td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='U'" class="text-center">
+        <td> <strong>SARAL REVISE BUILDING PLAN PERMIT FEE DETAIL</strong></td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='U'">
+        <td style="font-size: 12px;" class="bg-white">
+          (A) Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          (B) Labour Department Charges
+        </td>
+      </tr>
+
+      <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+        </td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='W'" class="content border border-dark">
+        <td><h1>BUILDING PLAN PERMIT FEE DETAIL</h1></td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='1' || FEE_TYPE=='8' || FEE_TYPE=='6' " class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div><button (click)="downloadAsPDF(this.result)">Export To PDF</button></div>
+  <br />
+  <br />
+  <br />
+  <div><button (click)="fileDownload()">Download</button></div>
+</div>

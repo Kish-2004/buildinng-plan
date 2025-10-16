@@ -1,0 +1,15 @@
+.mat-table, .dashboardTable {
+    width: 100%;
+}
+
+.dashboard {
+    height: 580px;
+ }
+ 
+ .dashboard {
+   -ms-overflow-style: none;
+   scrollbar-width: none;
+ }
+ .dashboard::-webkit-scrollbar { 
+   // display: none; 
+ }

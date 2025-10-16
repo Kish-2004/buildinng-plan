@@ -1,0 +1,159 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between">
+    <span>
+      DMRC NOC Dashboard
+    </span>
+    <span>
+      Request-ID : {{requestId}}
+    </span>
+  </div>
+
+  <div class="card-body user-custome-tabs customeForms">
+
+    <!-- <mat-tab-group   dynamicHeight class="custome-main-tabs" [selectedIndex]="selectedIndex">
+      </mat-tab-group> -->
+
+    <mat-tab-group dynamicheight class="custome-main-tabs" [selectedIndex]="selectedIndex">
+      <mat-tab label="Common application Form">
+        <div class="professional-details user-details mt-3">
+          <span class="mb-4">
+            <app-caf-one-view></app-caf-one-view>
+          </span>
+          <app-caf-two-view></app-caf-two-view>
+        </div>
+        <div class="d-flex justify-content-center mt-5 ">
+          <button mat-raised-button color="primary" type="button">Next</button>
+        </div>
+      </mat-tab>
+      <mat-tab label="DMRC Submit Form">
+            <app-dmrc-final-submit-view></app-dmrc-final-submit-view>
+        <div class="col-sm-8 mx-auto">
+          <div class="d-flex justify-content-between my-5">
+            <button mat-raised-button class="bg-success text-white" (click)="approvedBtn()"
+              type="button">Approved</button>
+            <button mat-raised-button color="warn" type="button" (click)="rejectedBtn()">Reject</button>
+          </div>
+        </div>
+
+        <div *ngIf="statusApproved" class="container">
+          <form [formGroup]="nocApproved" (ngSubmit)="requestAccepted()">
+            <div class="row justify-content-center mb-2">
+              <mat-label class="h-100 col-12 mb-1">
+                <strong>Document name</strong>
+              </mat-label>
+
+              <div formArrayName="statusSuccess"
+                *ngFor="let otherDocument of getListValues('approved','statusSuccess').controls; index as i"
+                class="col-12">
+                <div [formGroupName]="i" class="row">
+                  <div class="col-12 col-lg-5 col-md-12">
+                    <mat-form-field appearance="fill">
+                      <mat-label>Document name <strong><span class="text-danger">*</span> </strong> </mat-label>
+                      <input matInput placeholder="Document name" formControlName="docName">
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-12 col-lg-7 col-md-12 d-flex align-items-start">
+                    <div class="input-group custom-upload-file-button">
+                      <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload pdf</label>
+                      <input #approveField type="file" class="form-control" id="inputGroupFile3+{{i}}"
+                        (change)="uploadFileApproved($event,'statusSuccess', i)">
+                      <input type="hidden" name="docContentType" formControlName="docContentType">
+                      <input type="hidden" name="docFileName" formControlName="docFileName">
+                      <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row align-items-center">
+              <mat-label class="col-lg-5 col-12">
+                <strong>Date of NOC</strong>
+              </mat-label>
+              <div class="col-lg-7 col-12 mt-2">
+                <mat-form-field appearance="fill">
+                  <mat-label>Choose NOC date </mat-label>
+                  <input matInput formControlName="dateOfNocfilled" [matDatepicker]="picker">
+                  <mat-hint>MM/DD/YYYY</mat-hint>
+                  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                  <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <mat-label class="col-lg-5 col-12 mt-2">
+                <strong>Remarks-</strong>
+              </mat-label>
+              <div class="col-lg-7 col-12 mt-2">
+                <mat-form-field appearance="fill" class="h-75">
+                  <mat-label>Remarks</mat-label>
+                  <textarea matInput autosize formControlName="remarks" rows="4"></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center my-3">
+              <button mat-raised-button color="basic" type="button" (click)="formAcceptedReset()"
+                class="mr-5">Back</button>
+              <button mat-raised-button color="primary" [disabled]="nocApproved.invalid" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+
+
+
+        <div *ngIf="statusRejected" class="container">
+          <form [formGroup]="nocRejectedStatus" (ngSubmit)="requestRejeted()">
+            <div class="row">
+              <mat-label class="col-lg-5 col-12 mt-2">
+                <strong>Remarks-</strong>
+              </mat-label>
+              <div class="col-lg-7 col-12 mt-2">
+                <mat-form-field appearance="fill" class="h-75">
+                  <mat-label>Remarks</mat-label>
+                  <textarea matInput autosize formControlName="remarks" rows="4"></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="row justify-content-center mb-2">
+              <mat-label class="h-100 col-12 mb-1">
+                <strong>Document name</strong>
+              </mat-label>
+
+              <div formArrayName="statusDecline"
+                *ngFor="let otherDocument of getListValues('decline','statusDecline').controls; index as i"
+                class="col-12">
+                <div [formGroupName]="i" class="row">
+                  <div class="col-12 col-lg-5 col-md-12">
+                    <mat-form-field appearance="fill">
+                      <mat-label>Document name</mat-label>
+                      <input matInput placeholder="Document name" formControlName="docName">
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-12 col-lg-7 col-md-12 d-flex align-items-start">
+                    <div class="input-group custom-upload-file-button">
+                      <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload pdf</label>
+                      <input #myInputVariable type="file" class="form-control" id="inputGroupFile3+{{i}}"
+                        (change)="uploadFileRejected($event,'statusDecline', i)">
+                      <input type="hidden" name="docContentType" formControlName="docContentType">
+                      <input type="hidden" name="docFileName" formControlName="docFileName">
+                      <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center my-3">
+              <button mat-raised-button color="basic" type="button" (click)="formRejectedReset()"
+                class="mr-5">Back</button>
+              <button mat-raised-button color="primary"[disabled]="nocRejectedStatus.invalid" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+
+  </div>
+
+</div>

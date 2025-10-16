@@ -1,0 +1,326 @@
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+    <p class="ml-4 mt-2"> Loading...</p>
+</div>
+
+<div *ngIf="aaiNocDetails == null && !spinerLoader">
+    <h1 class="noData">No data found!</h1>
+</div>
+
+<div *ngIf="aaiNocDetails !== null && !spinerLoader" class="container aai-finalSubmit-view">
+    <div class="row align-items-center">
+        <div class="col-md-6 col-12">
+            <h1 class="">Status: <span [ngSwitch]="getNocStatus && getNocStatus?.statusOfNoc">
+                    <span *ngSwitchCase="'R'">Rejected</span>
+                    <span *ngSwitchCase="'P'">Pending</span>
+                    <span *ngSwitchCase="'A'">Approved</span>
+                    <span *ngSwitchCase="null">Submitted</span>
+                    <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+                    <span *ngSwitchDefault>Not Submitted</span>
+                </span>
+            </h1>
+        </div>
+        <div class="col-md-6 col-12 text-md-end">
+            <h1 class="requestAndStatus">Request ID:- {{requestId}}</h1>
+        </div>
+    </div>
+    <h3 class="font-weight-bold mt-3">Site Details</h3>
+    <hr>
+    <div class="row mb-5">
+        <div class="col-md-12 mt-2">
+            <h3>Enter Plot Details(Details of Geo Coordinate)</h3>
+            <div class="row">
+                
+                <ng-container
+                    *ngFor="let latLongDetails of aaiNocDetails.obpDepartmentAaiDetails.nocStructureDetails; index as i">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Latitude DD</mat-label>
+                                <input matInput placeholder="Latitude"
+                                    [value]="(latLongDetails?.latitudeDd) ? latLongDetails?.latitudeDd : 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Latitude MM</mat-label>
+                                <input matInput placeholder="Latitude"
+                                    [value]="(latLongDetails?.latitudeMm) ? latLongDetails?.latitudeMm : 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Latitude SS</mat-label>
+                                <input matInput placeholder="Latitude"
+                                    [value]="(latLongDetails?.latitudeSs) ? latLongDetails?.latitudeSs : 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Longitude DD</mat-label>
+                                <input matInput placeholder="Longitude"
+                                    [value]="(latLongDetails?.longitudeDd) ? latLongDetails?.longitudeDd : 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Longitude MM</mat-label>
+                                <input matInput placeholder="Longitude"
+                                    [value]="(latLongDetails?.longitudeMm) ? latLongDetails?.longitudeMm : 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Longitude SS</mat-label>
+                                <input matInput placeholder="Longitude"
+                                    [value]="(latLongDetails?.longitudeSs) ? latLongDetails?.longitudeSs : 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                </ng-container>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mt-2">
+                    
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Site Elevation (AGL) </mat-label>
+                        <input matInput placeholder="Site Elevation"
+                            [value]="aaiNocDetails?.aaiNocStructureDetailsModelData?.siteElevation"
+                            [disabled]="true">
+                    </mat-form-field>
+                </div>
+                <div class="col-md-6 mt-2">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Building Height (AGL)</mat-label>
+                        <input matInput placeholder="Building Height"
+                            [value]="aaiNocDetails?.aaiNocStructureDetailsModelData?.buildingHeight"
+                            [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-12 mt-4 mb-2">
+                    <mat-label class="d-block mb-2">Do the above Coordinates plotted on the map correlate to your
+                        site/plot? <span class="text-danger">*</span> </mat-label>
+
+                    <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+                        <mat-radio-button
+                            [checked]="aaiNocDetails?.obpDepartmentAaiDetails?.isCoordinatesCorelateWithSite === 'Y'"
+                            [value]="'YES'">Yes</mat-radio-button>
+                        <mat-radio-button
+                            [checked]="aaiNocDetails?.obpDepartmentAaiDetails?.isCoordinatesCorelateWithSite == 'N'"
+                            [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-12 mt-4 mb-2">
+                    <mat-label class="d-block mb-2">Does the site lie within the airport premises/Within the land
+                        belonging to Airport Operator? <span class="text-danger">*</span> </mat-label>
+                    <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+                        <mat-radio-button
+                            [checked]="aaiNocDetails?.obpDepartmentAaiDetails?.isSiteLiesWithinAirportPremises == 'Y'"
+                            [value]="'YES'">Yes</mat-radio-button>
+                        <mat-radio-button
+                            [checked]="aaiNocDetails?.obpDepartmentAaiDetails?.isSiteLiesWithinAirportPremises == 'N'"
+                            [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+
+                </div>
+                <div
+                    class="col-xl-4 col-lg-6 col-12 mt-4 mb-2">
+                    <mat-label class="d-block mb-2">Have you obtained permission from Airport Authority <span
+                            class="text-danger">*</span> </mat-label>
+                    <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+                        <mat-radio-button
+                            [checked]="aaiNocDetails?.obpDepartmentAaiDetails?.isPermissionObtainedFromAirportAuthority == 'Y'"
+                            [value]="'YES'">Yes</mat-radio-button>
+                        <mat-radio-button
+                            [checked]="aaiNocDetails?.obpDepartmentAaiDetails?.isPermissionObtainedFromAirportAuthority == 'N'"
+                            [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+
+                <h3 class="font-weight-bold mt-5">Upload Documents</h3>
+                <hr>
+                <div class="col-md-12">
+                    <div class="row mt-4 mb-2">
+                        <ng-container
+                            *ngFor="let siteCordinates of aaiNocDetails.siteCoordinatesCertificateList; index as i">
+                            <div class="col-md-6">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Site coordinates certificate (WGS84 datum) </mat-label>
+                                    <input matInput placeholder="Site cordinates Certificate"
+                                        [value]="siteCordinates?.docType" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6" *ngIf="siteCordinates">
+                                <div class="d-flex align-items-center mb-2">
+                                    <!-- Add class to break the too long text on 12 july-->
+                                    <div class="w-100 long-text-break">
+                                        {{ siteCordinates?.fileName}}
+                                    </div>
+                                    <a
+                                        (click)="downloadFile(siteCordinates?.fileName, siteCordinates?.docByteStream, 'pdf')">
+                                        <button class="btn btn-primary ms-2 download">
+                                            <mat-icon class="">download</mat-icon>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                    </div>
+
+                    <div class="row mt-4 mb-2">
+                        <ng-container *ngFor="let elevation of aaiNocDetails?.siteElevationCertificateList; index as i">
+                            <div class="col-md-6">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Site elevation certificate</mat-label>
+                                    <input matInput placeholder="Site elevation certificate"
+                                        [value]="elevation?.docType" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6" *ngIf="elevation">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="w-100 long-text-break">
+                                        {{ elevation.fileName}}
+                                    </div>
+                                    <a (click)="downloadFile(elevation?.fileName, elevation?.docByteStream, 'pdf')">
+                                        <button class="btn btn-primary ms-2 download">
+                                            <mat-icon class="">download</mat-icon>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <div class="row mt-4 mb-2">
+                        <ng-container *ngFor="let underTaking of aaiNocDetails?.undertakingForm1AList; index as i">
+                            <div class="col-md-6">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Undertaking on Form 1A</mat-label>
+                                    <input matInput placeholder="Undertaking on Form 1A" [value]="underTaking?.docType"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6" *ngIf="underTaking">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="w-100 long-text-break">
+                                        {{ underTaking?.fileName}}
+                                    </div>
+                                    <a (click)="downloadFile(underTaking?.fileName, underTaking?.docByteStream, 'pdf')">
+                                        <button class="btn btn-primary ms-2 download">
+                                            <mat-icon class="">download</mat-icon>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <div class="row mt-4 mb-2">
+                        <ng-container *ngFor="let authorization of aaiNocDetails?.authorizationLetterList; index as i">
+                            <div class="col-md-6">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Authorization Letter (In case application is not file by
+                                        Owner/Lessee)</mat-label>
+                                    <input matInput placeholder="Authorization Letter" [value]="authorization?.docType"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6" *ngIf="authorization">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="w-100 long-text-break">
+                                        {{ authorization?.fileName}}
+                                    </div>
+                                    <a
+                                        (click)="downloadFile(authorization?.fileName, authorization?.docByteStream, 'pdf')">
+                                        <button class="btn btn-primary ms-2 download">
+                                            <mat-icon class="">download</mat-icon>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <ng-container
+                        *ngIf="aaiNocDetails?.obpDepartmentAaiDetails?.isPermissionObtainedFromAirportAuthority == 'yes' ">
+                        <div class="row my-2">
+                            <ng-container *ngFor="let permission of aaiNocDetails?.airportPermissionList; index as i">
+                                <div class="col-md-6">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Authorization Letter (In case application is not file by
+                                            Owner/Lessee)</mat-label>
+                                        <input matInput placeholder="Authorization Letter" [value]="permission?.docType"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-6" *ngIf="permission">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="w-100 long-text-break">
+                                            {{ permission?.fileName}}
+                                        </div>
+                                        <a
+                                            (click)="downloadFile(permission?.fileName, permission?.docByteStream, 'pdf')">
+                                            <button class="btn btn-primary ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </ng-container>
+                </div>
+                <div class="col-md-6 col-12 d-flex align-items-center mt-2">
+                    <h3>Remark/Additional Information, If any</h3>
+                </div>
+                <div class="col-md-6 col-12 mt-2">
+                    <!-- <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Max 300 characters</mat-label>
+                        <input matInput placeholder="Remark" [value]="aaiNocDetails.obpDepartmentAaiDetails.remarks"
+                            [disabled]="true">
+                    </mat-form-field> -->
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Remarks</mat-label>
+                        <textarea matInput
+                            [value]="(aaiNocDetails?.obpDepartmentAaiDetails.remarks) ? aaiNocDetails?.obpDepartmentAaiDetails.remarks : 'NA'"
+                            [disabled]="true"></textarea>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mt-3 text-center">
+                    <button *ngIf="hideBackBtn" (click)="backToPrevious()" mat-raised-button color="primary"
+                        type="button" class="me-3">Back</button>
+                </div>
+            </div>
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>

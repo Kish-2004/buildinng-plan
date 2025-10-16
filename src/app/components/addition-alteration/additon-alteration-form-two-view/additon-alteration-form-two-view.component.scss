@@ -1,0 +1,30 @@
+.custom-header{
+    background-color: transparent;
+    color: azure;
+}
+
+.header__item{
+    background-color: transparent;
+}
+
+@keyframes animateText {
+    0% {
+      font-size: 16px;
+    }
+    25% {
+      font-size: 18px; 
+    }
+    50% {
+      font-size: 20px;
+    }
+    75% {
+      font-size: 18px; 
+    }
+    100% {
+      font-size: 16px; 
+    }
+  }
+  
+  .animated-text {
+    animation: animateText 3s infinite; 
+  }

@@ -1,0 +1,7 @@
+
+<app-saral-release></app-saral-release>
+<!-- =========={{historyOfSaralRevise}} -->
+<div *ngIf="historyOfSaralRevise" class="d-flex justify-content-center mt-5 my-5"> 
+    <button class="btn btn-primary" [routerLink]="['../re-apply']"
+    [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID}">Saral Revise</button>
+</div>

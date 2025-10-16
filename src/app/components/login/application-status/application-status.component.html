@@ -1,0 +1,138 @@
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+  </div>
+  <app-loginHeader></app-loginHeader>
+  
+  <div class="loginBackground d-flex justify-content-center align-items-center flex-column">
+    <div class="row loginBox  w-75">
+      <!-- <div class="left col-12 col-sm-12 col-md-12 col-lg-4 d-none d-sm-none d-lg-flex justify-content-center">
+        <div class="circule-box d-flex overflow-hidden">
+          <div id="carouselExampleIndicators" class="carousel slide w-100" data-ride="carousel">
+            <ol class="carousel-indicators">
+              <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+              <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+              <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner d-flex align-items-center">
+              <div class="carousel-item active ">
+                <div class="d-flex justify-content-center">
+                  <img src="assets/img/login/slider/slider-4.jpg" alt="" class=" " alt="login-img-1">
+                </div>
+              </div>
+              <div class="carousel-item ">
+                <div class="d-flex justify-content-center">
+                  <img src="assets/img/login/slider/slider-2.jpg" alt="" class=" " alt="login-img-2">
+                </div>
+              </div>
+              <div class="carousel-item ">
+                <div class="d-flex justify-content-center">
+                  <img src="assets/img/login/slider/slider-3.jpg" alt="" class="" alt="login-img-3">
+                </div>
+              </div>
+            </div>
+            <a class="carousel-control-prev d-none" href="#carouselExampleIndicators" role="button" data-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next d-none" href="#carouselExampleIndicators" role="button" data-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="sr-only">Next</span>
+            </a>
+          </div>
+        </div>
+      </div> -->
+      <h1 class="headings">NexGen Application Status</h1>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-12 d-flex justify-content-start align-items-center flex-column">
+        <!-- <div class="text-center ">
+          <img src="../../../assets/img/logo/MCD_Logo1.png" alt="" srcset="" width="100px">
+          <h1 class="h4 text-gray-900 mb-4">Welcome to MCD Panel</h1>
+        </div> -->
+        <div class="w-50" [class.w-75]="inputFieldEditable" >
+  
+          <form class="user1 customeForms" [formGroup]="applicationForm" autocomplete="off"
+            (ngSubmit)="submitApplicaitonStatus()">
+            <div class="form-group" [ngClass]="{'bluerInput':'inputFieldEditable'}">
+              <mat-form-field appearance="fill">
+                <mat-label>Enter Request ID</mat-label>
+                <input matInput type="text" formControlName="requestId" placeholder="enter request Id"required 
+                  [readonly]="inputFieldEditable">
+              </mat-form-field>
+            </div>
+            <span class="text-danger text-uppercase" *ngIf="notValidReq">request id not valid</span>
+            <div class="formViewData" *ngIf="viewData">
+              <h3 class="sub-heading ">Application Status</h3>
+              <table class="table table-striped mt-2" >
+                <thead>
+                  <tr>
+                    <th scope="col">Sr. No</th>
+                    
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    
+                    <td>{{viewData[0]?.statusApplicationModel[0].status}}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <h3 class="sub-heading ">NOC Status</h3>
+              <table class="table table-striped mt-2" >
+                <thead>
+                  <tr>
+                    <th scope="col">Sr. NO</th>
+                    <th scope="col">NOC Filled</th>
+                    <th scope="col">Name Of NOC</th>
+                    <th scope="col">Status Of NOC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of viewData[0]?.statusApplicationModel; let i=index ">
+                    <th scope="row">{{i+1}}</th>
+                    <td>{{viewData[0]?.statusApplicationModel[i].nocApplied??'N/A'}}</td>
+                    <td>{{viewData[0]?.statusApplicationModel[i].assignedNocDeptName??'N/A'}}</td>
+                    <td>{{viewData[0]?.statusApplicationModel[i].statusOfNoc??'N/A'}}</td>
+                    
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex gap-5" *ngIf="!inputFieldEditable">
+  
+              <button class="btn btn-primary border btn-user btn-block" type="button" routerLink="/">
+                
+                back to login
+              </button>
+              <button class="btn bg-light border btn-user btn-block" type="button" (click)="clearForm()">
+                Clear
+              </button>
+              <button class="btn btn-success btn-user btn-block" type="submit">
+                Submit
+              </button>
+            </div>
+            <div class="d-flex gap-5" *ngIf="inputFieldEditable" [class.justify-content-end]="inputFieldEditable"> 
+  
+              <button class="btn bg-light border btn-user btn-block" [class.w-25]="inputFieldEditable" type="button" (click)="clearForm()">
+                Back
+              </button>
+            
+            </div>
+  
+          </form>
+          <hr>
+        </div>
+  
+      </div>
+    </div>
+    <div class="container">
+    </div>
+    <app-footer></app-footer>
+  
+    <!-- <footer class="sticky-footer ">
+    <div class="container my-auto">
+      <div class="copyright text-center my-auto fs-6">
+        <span>Copyright 2018&copy;Municipal Corporation of Delhi</span>
+      </div>
+    </div>
+  </footer> -->

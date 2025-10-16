@@ -1,0 +1,53 @@
+.disabledCheckbox {
+    pointer-events: none;
+}
+
+.remove-row-icon {
+    right: 40px;
+    top: 13px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 0;
+}
+
+.add-row-icon {
+    right: 10px !important;
+}
+
+
+.custom-radio-style {
+    background-color: whitesmoke;
+    border-bottom: 3px solid grey;
+    border-top-right-radius: 4px;
+    border-top-left-radius: 4px;
+    line-height: 50px;
+    padding: 0 16px;
+}
+
+.card-header{
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #17263a;
+    color: #fff;
+}
+
+.mat-mdc-form-field {
+    --mat-mdc-form-field-floating-label-scale: 0.75;
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 0;
+    text-align: left;
+    width: 100% !important;
+}
+
+.springLoader{
+    position:absolute;
+    top: 50%;
+    left: 50%;
+  }
+
+  .example-container{
+    height: 500px;
+    max-width: 100%;
+    overflow: auto;
+}

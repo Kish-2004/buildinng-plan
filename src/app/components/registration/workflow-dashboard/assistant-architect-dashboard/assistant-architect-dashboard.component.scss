@@ -1,0 +1,5 @@
+.no-wrap-text {
+    white-space: nowrap;  /* Prevents wrapping */
+    overflow: hidden;     /* Hides overflowed text */
+    text-overflow: ellipsis; /* Adds ellipsis if text overflows */
+}

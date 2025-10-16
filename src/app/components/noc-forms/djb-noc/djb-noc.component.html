@@ -1,0 +1,688 @@
+<div class="card">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+  </div>
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-sm-6 col-12">
+        <p class="m-0">Delhi Jal Board Water & Sewage form</p>
+      </div>
+      <div class="col-sm-6 col-12 text-sm-end">
+        <p class="m-0">Request ID:- {{ requestId }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body user-custome-tabs customeForms">
+    <mat-tab-group
+      dynamicHeight
+      class="custome-main-tabs"
+      [selectedIndex]="selectedIndex"
+    >
+      <mat-tab label="DJB NOC Form" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="djbNocForm" (ngSubmit)="djbNocFormSubmit()">
+              <div>
+                <h3 class="">layout Plan*</h3>
+                <div
+                  formArrayName="layoutPlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      djbNocForm,
+                      'layoutPlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile2+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile2+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              djbNocForm,
+                              'layoutPlanList',
+                              i,
+                              0,
+                              'Layout Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === null && filenoname[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mt-3 mt-lg-0">
+                  Building Floor Plan (all floors with area details & floor wise
+                  usage ) *
+                </h3>
+                <div
+                  formArrayName="buildingFloorPlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      djbNocForm,
+                      'buildingFloorPlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile3+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile3+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              djbNocForm,
+                              'buildingFloorPlanList',
+                              i,
+                              1,
+                              'Floor Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === null && filenoname[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="">
+                  Site Plan(with location of UGT and Capacity of UGT in Litres)
+                  *
+                </h3>
+                <div
+                  formArrayName="sitePlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      djbNocForm,
+                      'sitePlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile4+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile4+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              djbNocForm,
+                              'sitePlanList',
+                              i,
+                              2,
+                              'Site Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            '' && fileNotFound[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            null && fileSizeValidate[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            null && filenoname[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            null && fileTypeValidate[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 mt-lg-0">
+                <h3>Key Plan *</h3>
+                <div
+                  formArrayName="keyPlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      djbNocForm,
+                      'keyPlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile5+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile5+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              djbNocForm,
+                              'keyPlanList',
+                              i,
+                              3,
+                              'Key Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            '' && fileNotFound[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            null && fileSizeValidate[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            null && filenoname[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            null && fileTypeValidate[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mt-3">
+                <div class="col-12 col-lg-4">
+                  <h3 class="pt-1">
+                    Total Water demand as per occupancy(as per norms)
+                  </h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>waterDemand</mat-label>
+                    <input
+                      matInput
+                      placeholder="Litres/Day"
+                      formControlName="waterDemand"
+                      type="number"
+                      required
+                    />
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="mt-3 mt-lg-0">
+                <h3>
+                  Hydraulic calculation with population chart (Water & Sewage) *
+                </h3>
+                <div
+                  formArrayName="hydraulicCalculationList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      djbNocForm,
+                      'hydraulicCalculationList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile6+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile6+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              djbNocForm,
+                              'hydraulicCalculationList',
+                              i,
+                              4,
+                              'Hydraulic Calculation'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            addMoreDocument(
+                              djbNocForm,
+                              'hydraulicCalculationList'
+                            )
+                          "
+                          *ngIf="i <= 0"
+                        >
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            removeDocument(
+                              djbNocForm,
+                              'hydraulicCalculationList',
+                              i,
+                              4,
+                              'Hydraulic Calculation'
+                            )
+                          "
+                          *ngIf="i > 0"
+                        >
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === null && filenoname[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3>Other Documents</h3>
+                <div
+                  formArrayName="otherDocumentList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      djbNocForm,
+                      'otherDocumentList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile8+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile8+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              djbNocForm,
+                              'otherDocumentList',
+                              i,
+                              5,
+                              'Other Document'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            addMoreDocument(djbNocForm, 'otherDocumentList')
+                          "
+                          *ngIf="i <= 0"
+                        >
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            removeDocument(
+                              djbNocForm,
+                              'otherDocumentList',
+                              i,
+                              5,
+                              'Other Document'
+                            )
+                          "
+                          *ngIf="i > 0"
+                        >
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === null && filenoname[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          djbNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end mt-3 mb-4">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  [disabled]="selectedIndex == 0"
+                  (click)="preStep()"
+                  type="button"
+                  class="mr-5"
+                >
+                  Back
+                </button>
+                <button mat-raised-button color="primary" type="submit">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

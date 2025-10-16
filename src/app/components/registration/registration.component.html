@@ -1,0 +1,1199 @@
+<app-loginHeader></app-loginHeader>
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+<div *ngIf="!isSuccess" class="card min-height  margin-top-5 mb-5 position-relative">
+  <div class="card-header position-absolute">
+    <a class="small" [routerLink]="['../../login']">Go to Login Page!</a>
+  </div>
+  <!-- <a class="small" [routerLink]="['../login']">Go to Login Page!</a> -->
+  <div class="card-body user-custome-tabs mb-4 customeForms">
+    <mat-tab-group dynamicHeight class="custome-main-tabs mt-0" [selectedIndex]="selectedIndex">
+      <mat-tab label="1. Personal Details" [disabled]="personalDetails">
+        <div class="professional-details user-details mt-3">
+          <form [formGroup]="personalDetailsForm" (ngSubmit)="personalDetailsSubmit()">
+            <div class="container">
+              <div class="row">
+                <h2><strong>Personal Details </strong></h2>
+                <hr>
+                <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Salutation </mat-label>
+                    <mat-select formControlName="salutation">
+                      <mat-option *ngFor="let salutation of salutation" [value]="salutation">
+                        {{salutation}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>First Name </mat-label>
+                    <input matInput name="firstName" id="firstName" placeholder="Should be less then 50 characters"
+                      appUppercaseInput formControlName="firstName">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Middle Name </mat-label>
+                    <input name="middleName" id="middleName" matInput placeholder="Should be less then 50 characters"
+                      appUppercaseInput formControlName="middleName">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Last Name</mat-label>
+                    <input name="lastName" id="lastName" matInput placeholder="Should be less then 50 characters"
+                      appUppercaseInput formControlName="lastName">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Relation List</mat-label>
+                    <mat-select formControlName="relationOf">
+                      <mat-option *ngFor="let i of relationList" [value]="i.value">{{ i.value
+                        }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Son of/Wife of/Daughter of</mat-label>
+                    <input name="relationName" id="relationName" matInput
+                      placeholder="Should be less then 50 characters" appUppercaseInput formControlName="relationName">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field class="w-100">
+                    <mat-label>Date Of Birth </mat-label>
+                    <input matInput [matDatepicker]="picker" placeholder="MM/DD/YYYY" [max]="maxDob" [min]="minDob"
+                      formControlName="dateOfBirth">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker startView="year"></mat-datepicker>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Land Line Number </mat-label>
+                    <input matInput placeholder="022XXXXXXXXXXXX" type="number" maxlength="15"
+                      formControlName="landLineNumber">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Mobile Number</mat-label>
+                    <input matInput placeholder="Should be a valid number" (keyup)="checkMobileVerified()" type="number"
+                      onKeyPress="if(this.value.length==10) return false;" formControlName="mobileNumber">
+                  </mat-form-field>
+                  <div *ngIf="personalDetailsForm.get('mobileNumber')?.hasError('mobileExists')"
+                    class="position-absolute bottom-0 mb-1">
+                    <small class="text-danger mt-1">Mobile Number is Already Registered.</small>
+                  </div>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Nationality</mat-label>
+                    <input matInput placeholder="Nationality" appUppercaseInput [readonly]="true"
+                      formControlName="nationality">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Email ID </mat-label>
+                    <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                      formControlName="emailId">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Alternative Email ID </mat-label>
+                    <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                      formControlName="alternateEmailId">
+                  </mat-form-field>
+                </div>
+
+                <!-- Change -- Aman -- Start -->
+                <div class="col-md-12">
+                  <div class="row">
+
+                    <!-- Aadhar Input Field -->
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Aadhar Number</mat-label>
+                        <input matInput type="number" placeholder="Adhar-Card 12 number" (keyup)="checkAadharExist()"
+                          onKeyPress="if(this.value.length==12) return false;" maxlength="12"
+                          formControlName="aadharNumber">
+                      </mat-form-field>
+                      <div *ngIf="personalDetailsForm.get('aadharNumber')?.hasError('AadharExist')"
+                        class="position-absolute bottom-0 mb-1">
+                        <small class="text-danger mt-1">Aadhar is Already Registered.</small>
+                      </div>
+                    </div>
+
+                    <!-- File Upload Section -->
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-xl-0">
+                        <label class="input-group-text" for="personaleAdhar">Upload self attested copy</label>
+                        <input accept=".pdf, .jpg, .jpeg, .png, .gif" type="file" formGroupName="eadharCard"
+                          class="form-control" id="inputGroupFile01"
+                          (change)="uploadFile($event, personalDetailsForm, 'eadharCard', registrationType != 'SE' ? 'eadhaar' : 'Aadhar')">
+                      </div>
+
+                      <!-- File Preview Section (Single line layout) -->
+                      <!-- //change -- Aman -- Start -->
+                      <div *ngIf="personalDetailsForm.value.eadharCard['docUUID']"
+                        class="d-flex align-items-center mt-2">
+                        <!-- File name or success message -->
+                        <small class="text-success me-3">
+                          {{ personalDetailsForm.value.eadharCard?.fileName || 'File uploaded successfully' }}
+                        </small>
+
+                        <!-- View Document Button -->
+                        <button type="button" class="btn btn-link p-0 me-2"
+                          (click)="viewDocument($event, personalDetailsForm.value.eadharCard['docUUID'], personalDetailsForm.value.eadharCard['docContentType'])"
+                          title="View Document">
+                          <mat-icon class="text-primary">visibility</mat-icon>
+                        </button>
+
+                        <!-- Delete Document Button -->
+                        <button type="button" class="btn btn-link p-0"
+                          (click)="deleteDocument(personalDetailsForm, 'eadharCard')" title="Delete Document">
+                          <mat-icon class="text-danger">delete</mat-icon>
+                        </button>
+                      </div>
+                      <!-- //change -- Aman -- End -->
+
+                      <!-- Error Messages -->
+                      <div class="mt-2">
+                        <span *ngIf="(personalDetailsForm.value.eadharCard['docUUID'] === null) && fileSizeValidate"
+                          class="text-danger"><small>File size should be less than 5MB</small></span><br>
+                        <span *ngIf="(personalDetailsForm.value.eadharCard['docUUID'] === '') && aadharFileNotFound"
+                          class="text-danger"><small>Please Upload file</small></span><br>
+                        <span *ngIf="(personalDetailsForm.value.eadharCard['docUUID'] === null) && fileTypeValidate"
+                          class="text-danger"><small>Incorrect File Type</small></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Change -- Aman -- End -->
+
+
+                <!-- Change -- Aman -- Start -->
+                <div class="col-md-12 mt-4 mt-md-0">
+                  <div class="row">
+
+                    <!-- PAN Number Input -->
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>PAN Number</mat-label>
+                        <input matInput placeholder="Enter valid Pan-number eg. ABCDE1234F" maxlength="10"
+                          (keyup)="checkpanExist()" (input)="onInputChange($event)" formControlName="pancard">
+                      </mat-form-field>
+                      <div *ngIf="personalDetailsForm.get('pancard')?.hasError('panExists')"
+                        class="position-absolute bottom-0 mb-1">
+                        <small class="text-danger mt-1">PAN is Already Registered.</small>
+                      </div>
+                    </div>
+
+                    <!-- Upload PAN File Section -->
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="ePan">Upload self attested copy</label>
+                        <input accept=".pdf, .jpg, .jpeg, .png, .gif" formGroupName="panCardFile" type="file"
+                          class="form-control" id="inputGroupFile02" #panCardFile
+                          (change)="uploadFile($event, personalDetailsForm, 'panCardFile', 'PanCard')">
+                      </div>
+
+                      <!-- File Preview + Icons (One line) -->
+                      <div *ngIf="personalDetailsForm.value.panCardFile?.docUUID"
+                        class="d-flex align-items-center mt-2">
+                        <small class="text-success me-3">
+                          {{ personalDetailsForm.value.panCardFile?.fileName || 'File uploaded successfully' }}
+                        </small>
+
+                        <!-- View Button -->
+                        <button type="button" class="btn btn-link p-0 me-2"
+                          (click)="viewDocument($event, personalDetailsForm.value.panCardFile.docUUID, personalDetailsForm.value.panCardFile.docContentType)"
+                          title="View Document">
+                          <mat-icon class="text-primary">visibility</mat-icon>
+                        </button>
+
+                        <!-- Delete Button -->
+                        <button type="button" class="btn btn-link p-0"
+                          (click)="deleteDocument(personalDetailsForm, 'panCardFile')" title="Delete Document">
+                          <mat-icon class="text-danger">delete</mat-icon>
+                        </button>
+                      </div>
+
+                      <!-- Validation Messages -->
+                      <div class="mt-2">
+                        <span *ngIf="(personalDetailsForm.value.panCardFile?.docUUID === null) && fileSizeValidate"
+                          class="text-danger"><small>File size should less than 5MB</small></span><br>
+                        <span *ngIf="(personalDetailsForm?.value?.panCardFile?.docUUID === '') && panCardFileNotFound"
+                          class="text-danger"><small>Please Upload file</small></span><br>
+                        <span *ngIf="(personalDetailsForm.value.panCardFile?.docUUID === null) && fileTypeValidate"
+                          class="text-danger"><small>Incorrect File Type</small></span>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <!-- Change -- Aman -- End -->
+
+
+                <div class="col-md-12 text-center mt-1">
+                  <button mat-raised-button color="primary" type="submit">Next</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="2. Address Details " [disabled]="addressDetails">
+        <div class="professional-details user-details mt-3">
+          <form [formGroup]="addressDetailsForm" (ngSubmit)="addressDetailsSubmit()">
+            <div class="container">
+              <div class="row" formGroupName="residentialAddress">
+                <h2><strong>Residential Address:</strong></h2>
+                <hr>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Address Line1 </mat-label>
+                    <input matInput placeholder="Address Line1" maxlength="100" appUppercaseInput
+                      formControlName="address1">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Address Line2 </mat-label>
+                    <input matInput placeholder="Address Line2" maxlength="100" appUppercaseInput
+                      formControlName="address2">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>City </mat-label>
+                    <input matInput placeholder="City" appUppercaseInput formControlName="city">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Pin Code</mat-label>
+                    <input matInput placeholder="Pin code" type="number"
+                      onKeyPress="if(this.value.length==6) return false;" formControlName="pinCode" maxlength="6">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>State</mat-label>
+                    <mat-select #auto="" formControlName="state">
+                      <mat-option *ngFor="let option of statesList" [value]="option">
+                        {{ option }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+
+              </div>
+
+              <div class="row" formGroupName="officialAddress">
+                <h2><strong>Official Address:</strong></h2>
+                <hr>
+                <section class="example-section">
+                  <mat-checkbox class="example-margin" [formControl]="isSameAddressControl"
+                    (change)="copyAddress($event)">Same As Residential!</mat-checkbox>
+
+                </section>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Address Line1 </mat-label>
+                    <input matInput placeholder="Address Line1" maxlength="100" appUppercaseInput
+                      formControlName="address1">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Address Line2 </mat-label>
+                    <input matInput placeholder="Address Line2" maxlength="100" appUppercaseInput
+                      formControlName="address2">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>City</mat-label>
+                    <input matInput placeholder="City" appUppercaseInput formControlName="city">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Pin Code</mat-label>
+                    <input matInput placeholder="Pin code" type="number"
+                      onKeyPress="if(this.value.length==6) return false;" formControlName="pinCode" maxlength="6">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>State</mat-label>
+                    <mat-select #auto="" formControlName="state">
+                      <mat-option *ngFor="let option of statesList" [value]="option">
+                        {{ option }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+
+
+              <div class="col-md-12 text-center mt-1">
+                <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="3. Professional Details" [disabled]="professionalDetailsss">
+        <div class="professional-details user-details mt-4">
+          <form [formGroup]="professionalDetailsForm" (ngSubmit)="professionalDetailsFormSubmit()">
+            <div class="container">
+              <div class="row">
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">Graduation Degree alongwith all marksheet<span class="text-danger"
+                      *ngIf="(registrationType=='SE')||(registrationType=='Architect') || (registrationType=='Engineer')">*</span>
+                  </h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="bachlorDegree">Bachelor Degree</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="degreeCertificate"
+                      class="form-control" id="inputGroupFile03"
+                      (change)="uploadFile($event, professionalDetailsForm, 'degreeCertificate', 'BTech' )">
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.degreeCertificate?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+                      <!-- File name or success text -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.degreeCertificate?.fileName || 'File uploaded successfully' }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2"
+                        (click)="viewDocument($event, professionalDetailsForm.value.degreeCertificate.docUUID, professionalDetailsForm.value.degreeCertificate.docContentType)"
+                        title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'degreeCertificate')" title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+                  </div>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.degreeCertificate['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.degreeCertificate['docUUID'] === '') && graduationFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.degreeCertificate['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">M. Tech Degree</h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="masterDegree">M.tech Degree</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="masterDegree"
+                      class="form-control" id="inputGroupFile04"
+                      (change)="uploadFile($event, professionalDetailsForm, 'masterDegree', 'MTech' )">
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.masterDegree?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+                      <!-- File name or success message -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.masterDegree?.fileName || 'File uploaded successfully' }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2"
+                        (click)="viewDocument($event, professionalDetailsForm.value.masterDegree.docUUID, professionalDetailsForm.value.masterDegree.docContentType)"
+                        title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'masterDegree')" title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span *ngIf="(professionalDetailsForm.value.masterDegree['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.masterDegree['docUUID'] === '') && masterDegreeFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.masterDegree['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">Phd Degree</h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="phdDegree">Phd Degree</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="phd" class="form-control"
+                      id="5" (change)="uploadFile($event, professionalDetailsForm, 'phd', 'PhdDegree' )">
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.phd?.docUUID" class="d-flex align-items-center mt-2"
+                      style="margin-left: 8px;">
+                      <!-- File name or default success message -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.phd?.fileName || 'File uploaded successfully' }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2"
+                        (click)="viewDocument($event, professionalDetailsForm.value.phd.docUUID, professionalDetailsForm.value.phd.docContentType)"
+                        title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'phd')" title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span *ngIf="(professionalDetailsForm.value.phd['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.phd['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <!-- <div class="col-12 col-lg-6 mb-3" *ngIf="registrationType!='SE'">
+                  <h3 class="font-weight-bold mb-1">Indenminity Bond <span class="text-danger">*</span></h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="indenminityBond">Indenminity Bond</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="indenminityBond" class="form-control" id="5"
+                      (change)="uploadFile($event, professionalDetailsForm, 'indenminityBond', 'indenminityBond' )">
+                  </div>
+                  <span *ngIf="(professionalDetailsForm.value.indenminityBond['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.indenminityBond['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.indenminityBond['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div> -->
+
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">High School Certificate <span class="text-danger">*</span></h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="hscDegree">HSC Certificate</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="highSchoolCertificate"
+                      class="form-control" id="inputGroupFile06"
+                      (change)="uploadFile($event, professionalDetailsForm, 'highSchoolCertificate', 'HighSchoolDegree' )">
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.highSchoolCertificate?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+                      <!-- File name or default upload success message -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.highSchoolCertificate?.fileName || 'File uploaded successfully'
+                        }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2"
+                        (click)="viewDocument($event, professionalDetailsForm.value.highSchoolCertificate.docUUID, professionalDetailsForm.value.highSchoolCertificate.docContentType)"
+                        title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'highSchoolCertificate')"
+                        title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.highSchoolCertificate['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.highSchoolCertificate['docUUID'] === '') && highschoolFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.highSchoolCertificate['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <div class="col-12 col-lg-6 mb-3" *ngIf="registrationType=='Architect'">
+                  <h3 class="font-weight-bold mb-1">Council Of Architect Certificate <span class="text-danger">*</span>
+                  </h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="councilOfArchitectCertificate">Council Of Architect
+                      Certificate</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file"
+                      formGroupName="councilOfArchitectCertificate" class="form-control" id="inputGroupFile06"
+                      (change)="uploadFile($event, professionalDetailsForm, 'councilOfArchitectCertificate', 'councilOfArchitectCertificate' )">
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.councilOfArchitectCertificate?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                      <!-- File name or success message -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.councilOfArchitectCertificate?.fileName || 'File uploaded
+                        successfully' }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event, professionalDetailsForm.value.councilOfArchitectCertificate.docUUID,
+                                professionalDetailsForm.value.councilOfArchitectCertificate.docContentType)"
+                        title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'councilOfArchitectCertificate')"
+                        title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.councilOfArchitectCertificate['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.councilOfArchitectCertificate['docUUID'] === '') && councilOfArchitectFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.councilOfArchitectCertificate['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <div class="col-12 col-lg-6 mb-3"
+                  *ngIf="(registrationType=='Supervisor')||(registrationType=='Engineer')">
+                  <h3 class="font-weight-bold mb-1">Diploma<span class="text-danger"
+                      *ngIf="(registrationType=='Supervisor')">*</span></h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="dcDegree">Diploma </label>
+                    <input accept=".pdf" type="file" formGroupName="diplomaCertificate" class="form-control"
+                      id="inputGroupFile17"
+                      (change)="uploadFile($event, professionalDetailsForm, 'diplomaCertificate', 'diploma' )">
+
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.diplomaCertificate?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                      <!-- File name or success message -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.diplomaCertificate?.fileName || 'File uploaded successfully' }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event,
+                                professionalDetailsForm.value.diplomaCertificate.docUUID,
+                                professionalDetailsForm.value.diplomaCertificate.docContentType)"
+                        title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'diplomaCertificate')" title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.diplomaCertificate['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.diplomaCertificate['docUUID'] === '') && diplomaFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.diplomaCertificate['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <!-- <div class="col-12 col-lg-6 mb-3" *ngIf="registrationType=='Architect'">
+                  <h3 class="font-weight-bold mb-1">Senior Secondary School Certificate <span class="text-danger">*</span></h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="ssscDegree">SSS Certificate</label>
+                    <input accept=".pdf" type="file" formGroupName="seniorSecondarySchoolCertificate" class="form-control"
+                      id="inputGroupFile16"
+                      (change)="uploadFile($event, professionalDetailsForm, 'seniorSecondarySchoolCertificate', 'seniorSecondary' )">
+                  </div>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.seniorSecondarySchoolCertificate['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.seniorSecondarySchoolCertificate['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.seniorSecondarySchoolCertificate['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div> -->
+
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">Photograph <span class="text-danger">*</span></h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="Photograph">Photograph</label>
+                    <input accept=".jpg, .jpeg,'.png', .gif" type="file" formGroupName="photograph" class="form-control"
+                      id="inputGroupFile07"
+                      (change)="uploadFile($event, professionalDetailsForm, 'photograph', 'Photograph' )">
+
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.photograph?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                      <!-- File name or fallback text -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.photograph?.fileName || 'File uploaded successfully' }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event,
+                                professionalDetailsForm.value.photograph.docUUID,
+                                professionalDetailsForm.value.photograph.docContentType)" title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'photograph')" title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span *ngIf="(professionalDetailsForm.value.photograph['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.photograph['docUUID'] === '') && photographFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.photograph['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">Experience Certificate <span class="text-danger"
+                      *ngIf="(registrationType !=='Architect')">*</span></h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="Experience">Experience Certificate</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="experienceCertificate"
+                      class="form-control" id="inputGroupFile08"
+                      (change)="uploadFile($event, professionalDetailsForm, 'experienceCertificate', 'Experience' )">
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.experienceCertificate?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                      <!-- File name or upload success fallback -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.experienceCertificate?.fileName || 'File uploaded successfully'
+                        }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event,
+                                professionalDetailsForm.value.experienceCertificate.docUUID,
+                                professionalDetailsForm.value.experienceCertificate.docContentType)"
+                        title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'experienceCertificate')"
+                        title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.experienceCertificate['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.experienceCertificate['docUUID'] === '') && experienceFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(professionalDetailsForm.value.experienceCertificate['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <!-- <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">Photo I.D. Proof <span class="text-danger">*</span></h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="idProof">ID Proof </label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="idProof" class="form-control" id="inputGroupFile09"
+                      (change)="uploadFile($event, professionalDetailsForm, 'idProof', 'photoIdProof' )">
+                  </div>
+                  <span *ngIf="(professionalDetailsForm.value.idProof['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.idProof['docUUID'] === '') && photoFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.idProof['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div> -->
+
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1">E-Undertaking
+                    <a style="color: blue;" (click)="downloadEUdertaking()">(Click here to Download Template of
+                      E-Undertaking)</a>
+                    <span class="text-danger">*</span>
+                  </h3>
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="undertaking">E-Undertaking </label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="undertaking"
+                      class="form-control" id="inputGroupFile10"
+                      (change)="uploadFile($event, professionalDetailsForm, 'undertaking', 'Undertaking' )">
+
+                    <!-- //change -- Aman -- Start -->
+                    <div *ngIf="professionalDetailsForm.value.undertaking?.docUUID"
+                      class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                      <!-- File name or default success text -->
+                      <small class="text-success me-3">
+                        {{ professionalDetailsForm.value.undertaking?.fileName || 'File uploaded successfully' }}
+                      </small>
+
+                      <!-- View Document Button -->
+                      <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event,
+                                professionalDetailsForm.value.undertaking.docUUID,
+                                professionalDetailsForm.value.undertaking.docContentType)" title="View Document">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Document Button -->
+                      <button type="button" class="btn btn-link p-0"
+                        (click)="deleteDocument(professionalDetailsForm, 'undertaking')" title="Delete Document">
+                        <mat-icon class="text-danger">delete</mat-icon>
+                      </button>
+                    </div>
+                    <!-- //change -- Aman -- End -->
+
+
+                  </div>
+                  <span *ngIf="(professionalDetailsForm.value.undertaking['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.undertaking['docUUID'] === '') && undertakingFileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(professionalDetailsForm.value.undertaking['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+                <div *ngIf="registrationType !='Architect'" class="col-12 col-lg-6">
+                  <h3 class="font-weight-bold mb-1">Short Profile of Experience <span class="text-danger">*</span></h3>
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Short Profile of Experience </mat-label>
+                    <textarea matInput placeholder="Minimum 100 to 500 text" formControlName="shortProfileRemarks"
+                      required minlength="100" maxlength="500"></textarea>
+                  </mat-form-field>
+                </div>
+                <div *ngIf="registrationType=='Architect'" class="col-12 col-lg-6">
+                  <h3 class="font-weight-bold mb-1">Short Profile of Experience</h3>
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Short Profile of Experience </mat-label>
+                    <textarea matInput placeholder="Minimum 100 to 500 text" formControlName="shortProfileAbout"
+                      minlength="100" maxlength="500"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-12 col-lg-6" *ngIf="registrationType=='Architect'">
+                  <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" > -->
+                  <h3 class="font-weight-bold mb-1">Council Of Architect Registration No. (eg:CA/1999/01234)<span
+                      class="text-danger">*</span></h3>
+                  <mat-form-field appearance="fill">
+                    <input matInput placeholder="CA/1999/01234" minlength="13" maxlength="30"
+                      (input)="onInputChangeCA($event)" formControlName="councilArchitectRegistration">
+                  </mat-form-field>
+                  <!-- </div> -->
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" *ngIf="registrationType=='Architect'">
+                  <mat-form-field>
+                    <mat-label>Valid up to Month</mat-label>
+                    <mat-select #auto="" formControlName="validToMonth">
+                      <mat-option *ngFor="let option of months;index as i" [value]="i+1">
+                        {{ option }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" *ngIf="registrationType=='Architect'">
+                  <mat-form-field>
+                    <mat-label>Valid up to Year</mat-label>
+                    <mat-select #auto="" formControlName="validToYear">
+                      <mat-option *ngFor="let option of years" [value]="option">
+                        {{ option }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <br /><br />
+
+                <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                <a style="color: blue;" (click)="downloadEUdertaking()">(Click here to Download Template of E-Undertaking)</a>
+              </div><br/><br/> -->
+
+                <div class="col-12">
+                  <div class="row align-items-center">
+                    <div class="col-12 col-lg-6 mt-2 mb-3">
+                      <mat-label class="d-block mb-2">Earlier Registered with MCD <span class="text-danger">*</span>
+                      </mat-label>
+                      <mat-radio-group *ngIf="registrationType=='SE'" aria-label="Select an option" class="w-100"
+                        formControlName="earlierRegister" (change)="checkRegistered($event)">
+                        <mat-radio-button class="m-0 me-4" [value]="'yes'">Yes</mat-radio-button>
+                        <mat-radio-button class="m-0" [value]="'no'">No</mat-radio-button>
+                      </mat-radio-group>
+                      <mat-radio-group *ngIf="registrationType!='SE'" aria-label="Select an option" class="w-100"
+                        formControlName="isRegisteredWithMcd" (change)="checkRegistered($event)">
+                        <mat-radio-button class="m-0 me-4" [value]="'yes'">Yes</mat-radio-button>
+                        <mat-radio-button class="m-0" [value]="'no'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+
+                    <div *ngIf="mcdRegistered && registrationType=='SE'" class="col-12 col-lg-6 mb-3">
+                      <h3 class="font-weight-bold mb-1">Registration Certificate <span class="text-danger">*</span></h3>
+                      <div class="input-group custom-upload-file-button mb-xl-0">
+                        <label class="input-group-text" for="certificate">Certificate</label>
+                        <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file"
+                          formGroupName="registrationCertificate" class="form-control" id="inputGroupFile11"
+                          (change)="uploadFile($event, professionalDetailsForm, 'registrationCertificate', 'RegistrationCertificate' )">
+
+                        <!-- //change -- Aman -- Start -->
+                        <div *ngIf="professionalDetailsForm.value.registrationCertificate?.docUUID"
+                          class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                          <!-- File name or success text -->
+                          <small class="text-success me-3">
+                            {{ professionalDetailsForm.value.registrationCertificate?.fileName || 'File uploaded
+                            successfully' }}
+                          </small>
+
+                          <!-- View Document Button -->
+                          <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event,
+                                professionalDetailsForm.value.registrationCertificate.docUUID,
+                                professionalDetailsForm.value.registrationCertificate.docContentType)"
+                            title="View Document">
+                            <mat-icon class="text-primary">visibility</mat-icon>
+                          </button>
+
+                          <!-- Delete Document Button -->
+                          <button type="button" class="btn btn-link p-0"
+                            (click)="deleteDocument(professionalDetailsForm, 'registrationCertificate')"
+                            title="Delete Document">
+                            <mat-icon class="text-danger">delete</mat-icon>
+                          </button>
+                        </div>
+                        <!-- //change -- Aman -- End -->
+
+
+                      </div>
+                      <span
+                        *ngIf="(professionalDetailsForm.value.registrationCertificate['docUUID'] === null) && fileSizeValidate && registrationType=='SE'"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span
+                        *ngIf="(professionalDetailsForm.value.registrationCertificate['docUUID'] === '') && fileNotFound && registrationType=='SE'"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span
+                        *ngIf="(professionalDetailsForm.value.registrationCertificate['docUUID'] === null) && fileTypeValidate && registrationType=='SE'"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                    <div *ngIf="mcdRegistered && (registrationType!='SE')" class="col-12 col-lg-6 mb-3">
+                      <h3 class="font-weight-bold mb-1">Registration Certificate <span class="text-danger">*</span></h3>
+                      <div class="input-group custom-upload-file-button mb-xl-0">
+                        <label class="input-group-text" for="certificate">Certificate</label>
+                        <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file"
+                          formGroupName="registeredWithMcdCertificate" class="form-control" id="inputGroupFile11"
+                          (change)="uploadFile($event, professionalDetailsForm, 'registeredWithMcdCertificate', 'RegistrationCertificate' )">
+
+                        <!-- //change -- Aman -- Start -->
+                        <div *ngIf="professionalDetailsForm.value.registeredWithMcdCertificate?.docUUID"
+                          class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                          <!-- File name or default message -->
+                          <small class="text-success me-3">
+                            {{ professionalDetailsForm.value.registeredWithMcdCertificate?.fileName || 'File uploaded
+                            successfully' }}
+                          </small>
+
+                          <!-- View Document Button -->
+                          <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event,
+                                professionalDetailsForm.value.registeredWithMcdCertificate.docUUID,
+                                professionalDetailsForm.value.registeredWithMcdCertificate.docContentType)"
+                            title="View Document">
+                            <mat-icon class="text-primary">visibility</mat-icon>
+                          </button>
+
+                          <!-- Delete Document Button -->
+                          <button type="button" class="btn btn-link p-0"
+                            (click)="deleteDocument(professionalDetailsForm, 'registeredWithMcdCertificate')"
+                            title="Delete Document">
+                            <mat-icon class="text-danger">delete</mat-icon>
+                          </button>
+                        </div>
+                        <!-- //change -- Aman -- End -->
+
+
+                      </div>
+                      <span
+                        *ngIf="(professionalDetailsForm.value.registeredWithMcdCertificate['docUUID'] === null) && fileSizeValidate && registrationType!='SE'"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span
+                        *ngIf="(professionalDetailsForm.value.registeredWithMcdCertificate['docUUID'] === '') && fileNotFound && registrationType!='SE'"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span
+                        *ngIf="(professionalDetailsForm.value.registeredWithMcdCertificate['docUUID'] === null) && fileTypeValidate && registrationType!='SE'"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="row align-items-center">
+                    <div class="col-12 col-lg-6 mb-3">
+                      <mat-label class="d-block mb-2">Have you ever been debarred from any organisation <span
+                          class="text-danger">*</span>
+                      </mat-label>
+                      <mat-radio-group *ngIf="registrationType=='SE'" aria-label="Select an option" class="w-100"
+                        formControlName="debarredOrgnisation" (change)="checkDebarStatus($event)">
+                        <mat-radio-button class="m-0 me-4" [value]="'yes'">Yes</mat-radio-button>
+                        <mat-radio-button class="m-0" [value]="'no'">No</mat-radio-button>
+                      </mat-radio-group>
+                      <mat-radio-group *ngIf="registrationType!='SE'" aria-label="Select an option" class="w-100"
+                        formControlName="isDebarred" (change)="checkDebarStatus($event)">
+                        <mat-radio-button class="m-0 me-4" [value]="'yes'">Yes</mat-radio-button>
+                        <mat-radio-button class="m-0" [value]="'no'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+
+                    <div *ngIf="isDebar" class="col-12 col-lg-6 mb-3">
+                      <h3 class="font-weight-bold mb-1">Debar Certificate <span class="text-danger">*</span></h3>
+                      <div class="input-group custom-upload-file-button mb-xl-0">
+                        <label class="input-group-text" for="debarLetter">Debar Letter</label>
+                        <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="debarLetter"
+                          class="form-control" id="inputGroupFile12"
+                          (change)="uploadFile($event, professionalDetailsForm, 'debarLetter', 'DebarLetter' )">
+
+                        <!-- //change -- Aman -- Start -->
+                        <div *ngIf="professionalDetailsForm.value.debarLetter?.docUUID"
+                          class="d-flex align-items-center mt-2" style="margin-left: 8px;">
+
+                          <!-- File name or default message -->
+                          <small class="text-success me-3">
+                            {{ professionalDetailsForm.value.debarLetter?.fileName || 'File uploaded successfully' }}
+                          </small>
+
+                          <!-- View Document Button -->
+                          <button type="button" class="btn btn-link p-0 me-2" (click)="viewDocument($event,
+                                professionalDetailsForm.value.debarLetter.docUUID,
+                                professionalDetailsForm.value.debarLetter.docContentType)" title="View Document">
+                            <mat-icon class="text-primary">visibility</mat-icon>
+                          </button>
+
+                          <!-- Delete Document Button -->
+                          <button type="button" class="btn btn-link p-0"
+                            (click)="deleteDocument(professionalDetailsForm, 'debarLetter')" title="Delete Document">
+                            <mat-icon class="text-danger">delete</mat-icon>
+                          </button>
+                        </div>
+                        <!-- //change -- Aman -- End -->
+
+
+                      </div>
+
+                      <span *ngIf="(professionalDetailsForm.value.debarLetter['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(professionalDetailsForm.value.debarLetter['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(professionalDetailsForm.value.debarLetter['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 mb-3">
+                  <h3 class="font-weight-bold mb-1 text-danger">Disclaimer: All Uploaded documents should be self
+                    attested.</h3>
+
+                </div>
+
+                <div class="col-md-12 text-center my-4">
+                  <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+                  <button mat-raised-button color="primary" type="submit">Next</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="4. Set Password" [disabled]="passwordDetails">
+        <div class="professional-details user-details mt-4">
+          <form [formGroup]="passwordDetailsForm" (ngSubmit)="passwordDetailsFormSubmit()">
+            <div class="container">
+              <div class="row">
+                <div class="col-12">
+                  <div class="row align-items-center">
+                    <div class="col-12 col-lg-6 mb-3">
+                      <mat-label class="d-block mb-2"><strong>Security Question</strong> <span
+                          class="text-danger">*</span>
+                      </mat-label>
+                      <mat-form-field appearance="fill" class="input-control">
+                        <mat-label>Security Question</mat-label>
+                        <mat-select formControlName="securityQuestion"
+                          (selectionChange)="isSecurityQuestionFound($event)">
+                          <mat-option *ngFor="let question of securityReason" [value]="question.value">
+                            {{question.value}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-12 col-lg-6 mb-3">
+                      <h3 class="font-weight-bold mb-1">Security Answer <span class="text-danger">*</span></h3>
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Security Answer</mat-label>
+                        <input matInput placeholder="Security Answer" formControlName="securityAnswer">
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Password</mat-label>
+                    <input type="password" matInput placeholder="Password" formControlName="choosePassword">
+                    <mat-error *ngIf="passwordDetailsForm.get('choosePassword')?.hasError('required')">Password is
+                      required</mat-error>
+                    <mat-error *ngIf="passwordDetailsForm.get('choosePassword')?.hasError('pattern')">
+                      Password must contain alphabet and use 9 character (uppercase, lowercase, digit, and special
+                      character)
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Confirm Password</mat-label>
+                    <input type="password" matInput placeholder="Confirm Password" formControlName="confirmPassword">
+                    <mat-error *ngIf="passwordDetailsForm.get('confirmPassword')?.hasError('required')">Confirmation
+                      is required</mat-error>
+                    <!-- passwordDetailsForm.get('confirmPassword')?.value!== ''  &&  -->
+                    <mat-error *ngIf="passwordDetailsForm.get('confirmPassword')?.value!== ''  &&  passwordDetailsForm.get('confirmPassword')?.hasError('passwordsNotMatch') 
+                      && passwordDetailsForm.get('confirmPassword')?.touched">
+                      Passwords do not match
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-12 mt-2">
+                  <h3 class="py-2 px-3 border rounded text-justify bg-white shadow bg-white rounded"><strong>
+                      DECLARATION:</strong> <u></u>
+                    I <b><u>{{fullName}}</u></b> hereby declare that the information furnished above is true, complete
+                    and correct to the best of my knowledge and belief. I understand that in the event of my information
+                    being found false or incorrect at any stage, my candidature / appointment shall be liable to
+                    cancellation / termination without notice or any compensation in lieu thereof.
+                  </h3>
+
+
+                  <div class="col-xl-6 col-md-10 col-12 mx-auto mt-4">
+                    <div class="d-flex align-items-center justify-content-center border-radius mb-2">
+                      <div class="captcha-container d-flex w-50">
+                        <h1 class="mb-0 captchaText">{{ captchaText }}</h1>
+                        <span (click)="refreshCaptcha()" class="ml-3  mt-1"><mat-icon>refresh</mat-icon></span>
+                      </div>
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Captcha</mat-label>
+                        <input #captchaInput matInput placeholder="Type the above text" formControlName="captchaText">
+                        <mat-error *ngIf="passwordDetailsForm.get('captchaText')?.hasError('required')">Captcha is
+                          required</mat-error>
+                        <mat-error
+                          *ngIf="passwordDetailsForm.get('captchaText')?.hasError('captchaMismatch')  && passwordDetailsForm.get('captchaText')?.value !== ''">Incorrect!
+                          Try again.</mat-error>
+                      </mat-form-field>
+                    </div>
+
+                  </div>
+
+
+                </div>
+
+                <div class="col-md-12 text-center my-4">
+                  <button mat-raised-button color="" type="button" class="me-3" (click)="previousStep()">Back</button>
+                  <button mat-raised-button color="primary" type="submit">Submit</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>
+
+<!-- *ngIf="isSuccess" -->
+
+<mat-card *ngIf="isSuccess" class="mt-5 p-5 pb-5 mb-5">
+  <div class="text-center mt-5">
+    <h1 class="text-center">Your Registration Application form Submitted Successfully.</h1><br>
+
+    <div class="d-flex justify-content-center">
+      <!-- routerLink="/user-registration/SE/view"
+      [queryParams]="{loginId: 'se/0823'}" -->
+      <h1>Your Login ID is--: - <span (click)="openRequest(response.loginId)"
+          class="text-animation cursors-pointer text-decoration-none">{{response.loginId}}&nbsp;&nbsp;</span>
+        <small>[Temporarily]</small>
+      </h1>
+    </div>
+    <p class="text-danger">Kindly note down the above login ID for future reference.</p>
+    <div class="col-md-12 text-center my-4">
+      <button mat-raised-button color="" class="me-2" type="Go to Home" [routerLink]="['/login']">Go to Login</button>
+      <button (click)="redirect('payment')" class="btn btn-primary">Pay now</button>
+    </div>
+  </div>
+</mat-card>
+<app-e-undertaking [fullName]="fullName" [soName]="soName" [age]="age" [relationOf]="relationOf" [address]="address"
+  [professionalType]="registrationType" *ngIf="showPdfContent"></app-e-undertaking>
+
+
+<app-footer></app-footer>
+
+<router-outlet></router-outlet>

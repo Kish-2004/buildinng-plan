@@ -1,0 +1,1330 @@
+<div class="card">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+  </div>
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-sm-6 col-12">
+        <p class="m-0">HCC NOC form</p>
+      </div>
+      <div class="col-sm-6 col-12 text-sm-end">
+        <p class="m-0">Request ID:- {{ requestId }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body user-custome-tabs customeForms">
+    <mat-tab-group dynamicHeight class="custome-main-tabs" [selectedIndex]="selectedIndex">
+      <mat-tab label="HCC NOC Form 1" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="hccNocForm1" (ngSubmit)="hccNocFormSubmit1()">
+              <div class="row">
+                <h4 class="p-1" style="
+                    background-color: lightgrey;
+                    border: 1px solid grey;
+                    font-weight: 500;
+                  ">
+                  Proforma of Planning Permission/Forwardal to Heritage
+                  Conservation Committee
+                </h4>
+                <!--<div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Division</mat-label>
+                    <mat-select placeholder="Division" formControlName="divison">
+                      <mat-option [value]="division.id" *ngFor="let division of divisionValues">{{division.name}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>-->
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Name of Proposal with Location</mat-label>
+                    <input matInput placeholder="Name of Proposal with Location" type="text"
+                      formControlName="nameOfProposal" appUppercaseInput />
+                  </mat-form-field>
+                </div>
+                <h4 class="p-1" style="
+                    background-color: lightgrey;
+                    border: 1px solid grey;
+                    font-weight: 500;
+                  ">
+                  Conservation Architect
+                </h4>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Name</mat-label>
+                    <input matInput placeholder="Name" type="text" formControlName="nameOfArchitect"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Address</mat-label>
+                    <input matInput placeholder="Address" type="text" formControlName="addressOfArchitect"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Contact Number</mat-label>
+                    <input matInput placeholder="+91-*********" type="number" formControlName="contactNumber"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Alternate Contact Number</mat-label>
+                    <input matInput placeholder="+91-*********" type="number" formControlName="alternateContactNo"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Email Id</mat-label>
+                    <input matInput placeholder="Email Id" type="text" formControlName="emailId" appUppercaseInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12"></div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Grade of the building (s)/site (s) /precinct (s) Natural
+                      features (s) as per latest modified list</mat-label>
+                    <mat-select placeholder="Grade Type" formControlName="gradeOfBuilding">
+                      <mat-option [value]="division" *ngFor="let division of Grade">{{ division }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Type of Heritage</mat-label>
+                    <mat-select placeholder="Heritage Type" formControlName="typeOfHeritage">
+                      <mat-option [value]="division" *ngFor="let division of Heritage">{{ division }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Original use</mat-label>
+                    <input matInput placeholder="Original use" type="text" formControlName="originalUse"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Present use</mat-label>
+                    <input matInput placeholder="Present use" type="text" formControlName="presentUse"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Proposed use (if any)</mat-label>
+                    <input matInput placeholder="Proposed use" type="text" formControlName="proposedUse"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Is proposed use permissible under the provision of
+                      MPD/Bye laws</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="isPermissibleMpdByLaw">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Permission required for change of use</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="permissionRequiredForChangeOfUse">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Adapted re-use</mat-label>
+                    <input matInput placeholder="Adapted re-use" type="text" formControlName="adaptedReuse"
+                      appUppercaseInput />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Retrofitting/structural strengthening proposed</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="retrofittingStructuralProposed">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Reversibility proposed</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="isReversibilityProposed">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-1">
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">
+                      Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="HCC NOC Form 2" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="hccNocForm2" (ngSubmit)="hccNocFormSubmit2()">
+              <div class="row">
+                <h4 class="p-1" style="
+                    background-color: lightgrey;
+                    border: 1px solid grey;
+                    font-weight: 500;
+                  ">
+                  Development Control
+                </h4>
+
+                <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2">
+                  <mat-label style="font-weight: 400">Land Use Master plan *</mat-label>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Regulation</mat-label>
+                        <input matInput placeholder="Regulation" type="text" formControlName="landUseRegulation"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label> Existing Develeopment</mat-label>
+                        <input matInput placeholder="	Existing Develeopment" type="text"
+                          formControlName="landUseExistingDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Proposed Development</mat-label>
+                        <input matInput placeholder="Proposed Development" type="text"
+                          formControlName="landUseProposedDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Total</mat-label>
+                        <input matInput placeholder="Total" type="text" formControlName="landUseTotal"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+                  <mat-label style="font-weight: 400">Zonal Development Plan/ Approved Layout Plan *</mat-label>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Regulation</mat-label>
+                        <input matInput placeholder="Regulation" type="text"
+                          formControlName="zonalDevelopmentRegulation" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label> Existing Develeopment</mat-label>
+                        <input matInput placeholder="	Existing Develeopment" type="text"
+                          formControlName="zonalDevelopmentExistingDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Proposed Development</mat-label>
+                        <input matInput placeholder="Proposed Development" type="text"
+                          formControlName="zonalDevelopmentProposedDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Total</mat-label>
+                        <input matInput placeholder="Total" type="text" formControlName="zonalDevelopmentTotal"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+                  <mat-label style="font-weight: 400">Envelop Control Set back *</mat-label>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Regulation</mat-label>
+                        <input matInput placeholder="Regulation" type="text" formControlName="envelopControlRegulation"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label> Existing Develeopment</mat-label>
+                        <input matInput placeholder="	Existing Develeopment" type="text"
+                          formControlName="envelopControlExistingDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Proposed Development</mat-label>
+                        <input matInput placeholder="Proposed Development" type="text"
+                          formControlName="envelopControlProposedDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Total</mat-label>
+                        <input matInput placeholder="Total" type="text" formControlName="envelopControlTotal"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+                  <mat-label style="font-weight: 400">Ground Coverage in % *</mat-label>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Regulation</mat-label>
+                        <input matInput placeholder="Regulation" type="number" formControlName="groundCoverageRegulation"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label> Existing Develeopment</mat-label>
+                        <input matInput placeholder="	Existing Develeopment" type="text"
+                          formControlName="groundCoverageExistingDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Proposed Development</mat-label>
+                        <input matInput placeholder="Proposed Development" type="text"
+                          formControlName="groundCoverageProposedDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Total</mat-label>
+                        <input matInput placeholder="Total" type="text" formControlName="groundCoverageTotal"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+                  <mat-label style="font-weight: 400">FAR *</mat-label>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Regulation</mat-label>
+                        <input matInput placeholder="Regulation" type="number" formControlName="farRegulation"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label> Existing Develeopment</mat-label>
+                        <input matInput placeholder="	Existing Develeopment" type="text"
+                          formControlName="farExistingDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Proposed Development</mat-label>
+                        <input matInput placeholder="Proposed Development" type="text"
+                          formControlName="farProposedDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Total</mat-label>
+                        <input matInput placeholder="Total" type="text" formControlName="farTotal" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+                  <mat-label style="font-weight: 400">Height *</mat-label>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Regulation</mat-label>
+                        <input matInput placeholder="Regulation" type="number" formControlName="heightRegulation"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label> Existing Develeopment</mat-label>
+                        <input matInput placeholder="	Existing Develeopment" type="text"
+                          formControlName="heightExistingDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Proposed Development</mat-label>
+                        <input matInput placeholder="Proposed Development" type="text"
+                          formControlName="heightProposedDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Total</mat-label>
+                        <input matInput placeholder="Total" type="text" formControlName="heightTotal"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+                  <mat-label style="font-weight: 400">Parking Total ECS (where applicable) *</mat-label>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Regulation</mat-label>
+                        <input matInput placeholder="Regulation" type="text" formControlName="ecsRegulation"
+                          appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label> Existing Develeopment</mat-label>
+                        <input matInput placeholder="	Existing Develeopment" type="text"
+                          formControlName="ecsExistingDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Proposed Development</mat-label>
+                        <input matInput placeholder="Proposed Development" type="text"
+                          formControlName="ecsProposedDevelopment" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Total</mat-label>
+                        <input matInput placeholder="Total" type="text" formControlName="ecsTotal" appUppercaseInput />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-1">
+                    <button mat-raised-button color="primary" (click)="preStep()" type="button" class="mr-5">
+                      Back
+                    </button>
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">
+                      Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="HCC NOC Form 3" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="hccNocForm3" (ngSubmit)="hccNocFormSubmit3()">
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <mat-label class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12"
+                      style="font-weight: 400">Reference of previous approvals, if any from HCC and
+                      reason for revision (in case the proposal is revised
+                      one)*</mat-label>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="custome-textArea">
+                        <mat-label>Remarks</mat-label>
+                        <textarea matInput autosize formControlName="previousApprovalReference" maxlength="500"
+                          rows="2"></textarea>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <mat-label class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12" style="font-weight: 400">Whether
+                      the necessary provisions for Barrier free
+                      movement for physically challenged people have been
+                      incorporated in the proposal or not *</mat-label>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Select</mat-label>
+                        <mat-select placeholder="Free move" formControlName="isNecessaryProvisonFreeMove">
+                          <mat-option [value]="val" *ngFor="let val of ['Y', 'N']">{{ val }}</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <mat-label class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12" style="font-weight: 400">Status
+                      of the work at site *</mat-label>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field>
+                        <mat-label>Select</mat-label>
+                        <mat-select placeholder="Work Status" formControlName="statusOfWork">
+                          <mat-option [value]="val" *ngFor="
+                              let val of ['Started', 'Not Started', 'Others']
+                            ">{{ val }}</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mt-2">
+                  <div class="col-12">
+                    <mat-card class="example-card">
+                      <mat-card-header>
+                        <mat-card-subtitle>Address of the competent
+                          authority-</mat-card-subtitle>
+                      </mat-card-header>
+                      <mat-card-content class="mt-3">
+                        <p>Heritage Conservation Committee (HCC)</p>
+                        <p>Core-6A, UG Floor</p>
+                        <p>India Habitat Centre</p>
+                        <p>Lodhi Road, New Delhi-110 003</p>
+                        <p>Ph.011-24636191, 24690821, 24619593, 24618607</p>
+                        <p>Fax No. - 011-24648970</p>
+                        <mat-divider></mat-divider>
+                      </mat-card-content>
+                      <mat-card-actions class="d-flex justify-content-between">
+                        <!-- <button mat-button>Contact -</button> -->
+                        <button mat-button disabled>
+                          Email Id - membersecyhcc@gmail.com
+                        </button>
+                      </mat-card-actions>
+                      <mat-card-actions class="d-flex justify-content-between">
+                        <!-- <button mat-button>Contact -</button> -->
+                        <button mat-button disabled>
+                          Website - www.hccdelhi.org
+                        </button>
+                      </mat-card-actions>
+                    </mat-card>
+                  </div>
+                </div>
+
+                <div>
+                  <h4
+                  class="p-1"
+                  style="
+                    background-color: lightgrey;
+                    border: 1px solid grey;
+                    font-weight: 500;
+                  "
+                >
+                 Other Documents
+                </h4>
+                  <div formArrayName="docDetails" class="col-12 mt-3"
+                  *ngFor="let otherDocument of getListValues(hccNocForm3,'docDetails').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    
+                    <div class="col-xl-7 col-lg-12 col-sm-12 col-12">
+                      <div class="row">
+                        <div class="col-sm-5 col-12 mt-2">
+                          <mat-label>Document Type</mat-label>
+                          <mat-form-field appearance="fill">
+                            <mat-select (selectionChange)="selectOption($event)" 
+                              panelClass="dropdownWidth" placeholder="Select"
+                              formControlName="docContentType" required>
+                              <mat-option *ngFor="let type of documentType"  [disabled]="type.isDisabled" [value]="type.value">{{
+                                type.viewValue
+                                }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                          <span *ngIf="hccNocForm3.value.docDetails.length-1 == i && errorMessage !== ''" class="text-danger ml-2" style="white-space: nowrap;"><small>{{errorMessage}}</small> </span>
+                        </div>
+
+                        <div class="col-sm-7 col-12 mt-2">
+                          <mat-label>Document Name</mat-label>
+                          <mat-form-field appearance="fill">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" maxlength="40" 
+                              formControlName="docName" required>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-12 col-sm-12 col-12 mt-2">
+                      <mat-label>Document Upload</mat-label>
+                      <div class="input-group custom-upload-file-button ">
+                        <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control " id="inputGroupFile3+{{i}}"
+                          (change)="uploadFile($event,hccNocForm3,'docDetails', i)">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="position-absolute add-row-icon" (click)="addMoreDocument('docDetails')"
+                          *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="position-absolute add-row-icon" (click)="removeDocument('docDetails', i)"
+                          *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div> 
+
+                      <span *ngIf="(hccNocForm3.value.docDetails[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(hccNocForm3.value.docDetails[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(hccNocForm3.value.docDetails[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+
+                  </div>
+                </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-1">
+                    <button mat-raised-button color="primary" (click)="preStep()" type="button" class="mr-5">
+                      Back
+                    </button>
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">
+                      Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!--<mat-tab label="HCC NOC Form 1" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="hccNocForm1" (ngSubmit)="hccNocFormSubmit1()">
+              <div>
+                <h3 class="">layout Plan*</h3>
+                <div
+                  formArrayName="layoutPlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      hccNocForm,
+                      'layoutPlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile2+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile2+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              hccNocForm,
+                              'layoutPlanList',
+                              i,
+                              0,
+                              'Layout Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === null && filenoname[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.layoutPlanList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[0][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mt-3 mt-lg-0">
+                  Building Floor Plan (all floors with area details & floor wise
+                  usage ) *
+                </h3>
+                <div
+                  formArrayName="buildingFloorPlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      hccNocForm,
+                      'buildingFloorPlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile3+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile3+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              hccNocForm,
+                              'buildingFloorPlanList',
+                              i,
+                              1,
+                              'Floor Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === null && filenoname[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.buildingFloorPlanList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[1][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="">
+                  Site Plan(with location of UGT and Capacity of UGT in Litres)
+                  *
+                </h3>
+                <div
+                  formArrayName="sitePlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      hccNocForm,
+                      'sitePlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile4+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile4+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              hccNocForm,
+                              'sitePlanList',
+                              i,
+                              2,
+                              'Site Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            '' && fileNotFound[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            null && fileSizeValidate[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            null && filenoname[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.sitePlanList[i]['docByteStream'] ===
+                            null && fileTypeValidate[2][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 mt-lg-0">
+                <h3>Key Plan *</h3>
+                <div
+                  formArrayName="keyPlanList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      hccNocForm,
+                      'keyPlanList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile5+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile5+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              hccNocForm,
+                              'keyPlanList',
+                              i,
+                              3,
+                              'Key Plan'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                      </div>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            '' && fileNotFound[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            null && fileSizeValidate[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            null && filenoname[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.keyPlanList[i]['docByteStream'] ===
+                            null && fileTypeValidate[3][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mt-3">
+                <div class="col-12 col-lg-4">
+                  <h3 class="pt-1">
+                    Total Water demand as per occupancy(as per norms)
+                  </h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>waterDemand</mat-label>
+                    <input
+                      matInput
+                      placeholder="Litres/Day"
+                      formControlName="waterDemand"
+                      type="number"
+                      required
+                    />
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="mt-3 mt-lg-0">
+                <h3>
+                  Hydraulic calculation with population chart (Water & Sewage) *
+                </h3>
+                <div
+                  formArrayName="hydraulicCalculationList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      hccNocForm,
+                      'hydraulicCalculationList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile6+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile6+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              hccNocForm,
+                              'hydraulicCalculationList',
+                              i,
+                              4,
+                              'Hydraulic Calculation'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            addMoreDocument(
+                              hccNocForm,
+                              'hydraulicCalculationList'
+                            )
+                          "
+                          *ngIf="i <= 0"
+                        >
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            removeDocument(
+                              hccNocForm,
+                              'hydraulicCalculationList',
+                              i,
+                              4,
+                              'Hydraulic Calculation'
+                            )
+                          "
+                          *ngIf="i > 0"
+                        >
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === null && filenoname[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.hydraulicCalculationList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[4][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3>Other Documents</h3>
+                <div
+                  formArrayName="otherDocumentList"
+                  *ngFor="
+                    let otherDocument of getListValues(
+                      hccNocForm,
+                      'otherDocumentList'
+                    ).controls;
+                    index as i
+                  "
+                >
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input
+                          matInput
+                          placeholder="File Name"
+                          maxlength="40"
+                          formControlName="docFileName"
+                          required
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label
+                          class="input-group-text"
+                          for="inputGroupFile8+{{ i }}"
+                          >Upload- .dwg/pdf</label
+                        >
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="inputGroupFile8+{{ i }}"
+                          (change)="
+                            uploadDocuments(
+                              $event,
+                              hccNocForm,
+                              'otherDocumentList',
+                              i,
+                              5,
+                              'Other Document'
+                            )
+                          "
+                        />
+
+                        <input
+                          type="hidden"
+                          name="docByteStream"
+                          formControlName="docByteStream"
+                        />
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            addMoreDocument(hccNocForm, 'otherDocumentList')
+                          "
+                          *ngIf="i <= 0"
+                        >
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span
+                          class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="
+                            removeDocument(
+                              hccNocForm,
+                              'otherDocumentList',
+                              i,
+                              5,
+                              'Other Document'
+                            )
+                          "
+                          *ngIf="i > 0"
+                        >
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === '' && fileNotFound[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Please Upload file</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === null && fileSizeValidate[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>File size should less than 5MB </small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === null && filenoname[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>First enter the File name</small>
+                      </span>
+                      <span
+                        *ngIf="
+                          hccNocForm.value.otherDocumentList[i][
+                            'docByteStream'
+                          ] === null && fileTypeValidate[5][i]
+                        "
+                        class="text-danger ml-2"
+                        ><small>Incorrect File Type</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end mt-3 mb-4">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  [disabled]="selectedIndex == 0"
+                  (click)="preStep()"
+                  type="button"
+                  class="mr-5"
+                >
+                  Back
+                </button>
+                <button mat-raised-button color="primary" type="submit">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>-->
+    </mat-tab-group>
+  </div>
+</div>

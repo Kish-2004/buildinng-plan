@@ -1,0 +1,30 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+<mat-card>
+  <h3 class="heading-title ">Payment Recipt Download</h3>
+  <div class="p-5">
+    <div class="container-fluid">
+      <form [formGroup]="searchByReqId" (ngSubmit)="searchReqID()">
+        <div class="professional-details user-details ">
+          <div class=" ">
+            <div class="row ">
+              <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                <mat-form-field appearance="fill" class="input-control">
+                  <mat-label>Enter Request ID</mat-label>
+                  <input matInput placeholder="request Id" formControlName="requestId">
+                </mat-form-field>
+              </div>
+              <button class="btn btn-primary col searchCustomeBtn col-2 mt-2 ml-5" type="submit" >Search</button>
+              <button class="btn border  searchCustomeBtn col-1 mt-2 ml-5" type="button" (click)="clearInput()">clear</button>
+              <!-- <button class="btn border  searchCustomeBtn col-1 mt-2 ml-5" type="button" (click)="downloadAsPDF()">downloadAsPDF</button> -->
+            </div>
+          </div>
+        </div>
+        <!-- <div class="row justify-content-center">
+          <button class="btn border col-1" type="button" (click)="clearInput()">clear</button>
+        </div> -->
+      </form>
+    </div>
+  </div>
+</mat-card>

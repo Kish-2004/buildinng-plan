@@ -1,0 +1,119 @@
+<!-- <div *ngIf="isVisible"   ng-controller="CertificateController" id="fireNocLetter" style="margin-top: 40px;">
+    <div class="certificate-container">
+        <h2>  
+        </h2>
+         <h2>FORM ‘H’: FORM FOR ISSUING FIRE SAFETY CERTIFICATE</h2>
+         <h2>[See sub-rule (1) of rule 35]</h2>
+         <h3>GOVERNMENT OF NATIONAL CAPITAL<br> 
+            TERRITORY OF DELHI HEADQUARTERS:<br>
+             DELHI FIRE SERVICE, CONNAUGHT PLACE<br>
+              NEW DELHI-110001</h3>
+              <div class="container">
+                <p>Request Id: <span class="item">{{planGenId}}</span></p>
+                <p>Dated: <span class="item">{{currentDate | date:'dd-MM-yyyy'}}</span></p>
+            </div><br><br><br>
+                <h2>FIRE SAFETY CERTIFICATE</h2><br><br><br><br> 
+                <p >Certified that the 
+                <span style="color: rgb(58, 154, 2);">{{letterDetails.buildName}}</span> 
+             
+                </p> 
+                <p>At 
+                    <span style="color: rgb(58, 154, 2);"> {{letterDetails.propAddrs}}</span> 
+                   
+                </p>
+                <p>comprised of <span style="color: rgb(58, 154, 2);">Pg-12, 2.2.5 -> Basement-1, Basement-2 (Label Name),Stilt(if yes),Floor-1, Floor-2
+                    (Label Name) basement(s),
+                </span></p> 
+                <p>owned/occupied by 
+                    <span style="color: rgb(58, 154, 2);">{{letterDetails.applicantNam}}</span>
+                     
+                     have complied with the fire prevention and fire
+                      safety requirements in accordance with rule 33 of the Delhi Fire Service Rules,
+                       2010 and verified by the officers concerned of Fire Service on 
+                       <span>"Inspection Date"
+                       </span>{{letterDetails.inspectionDate}} in the presence of
+                        <span style="color: rgb(58, 154, 2);">"{{letterDetails.archName}}, COA No.{{letterDetails.licNo}}"</span>
+                          and that the
+                          building/premises is fit for occupancy class
+                           <span style="color: rgb(58, 154, 2);">Type of Occupancy (As per clause 1.4.75 of UBBL 2016) *</span> 
+                           with effect from <span style="color: rgb(58, 154, 2);"></span> 
+                           for a period of <span style="color: rgb(58, 154, 2);">"03"</span>
+                            years in accordance with rule 36 unless renewed under rule 37
+                             or sooner cancelled under Rule 40 and subject to compliance
+                              of the conditions under rule 38 of the Delhi Fire Service Rules, 2010.
+                    </p>
+                    <h3 style="font-size: x-large;">Issued on <span style="color: rgb(58, 154, 2);">{{currentDate | date:'dd-MM-yyyy'}}</span> at New Delhi</h3> 
+                    <p>Remarks: <span style="color: rgb(58, 154, 2);">"Remarks to be captured during workflow"</span></p> 
+                    <p class="director-signature">Director<br>(DELHI FIRE SERVICE)</p> 
+         </div> 
+        </div> -->
+        <div *ngIf="isVisible"   ng-controller="CertificateController" id="fireNocLetter" style="margin-top: 40px;">
+            <div class="certificate-container">
+                <h2>  
+                </h2>
+                 <h2>FORM ‘H’: FORM FOR ISSUING FIRE SAFETY CERTIFICATE</h2>
+                 <h2>[See sub-rule (1) of rule 35]</h2>
+                 <h3>GOVERNMENT OF NATIONAL CAPITAL<br> 
+                    TERRITORY OF DELHI HEADQUARTERS:<br>
+                     DELHI FIRE SERVICE, CONNAUGHT PLACE<br>
+                      NEW DELHI-110001</h3>
+                      <div class="container">
+                        <p>Request Id: <span class="item">{{planGenId}}</span></p>
+                        <p>Dated: <span class="item">{{currentDate | date:'dd-MM-yyyy'}}</span></p>
+                    </div><br><br><br>
+                        <h2>FIRE SAFETY CERTIFICATE</h2><br><br><br><br> 
+                        <p >Certified that the 
+                        <span style="color: rgb(58, 154, 2);">{{letterDetails.buildName}} </span>At 
+                        <span style="color: rgb(58, 154, 2);"> {{letterDetails.propAddrs}}</span>comprised of 
+                        <span style="color: rgb(58, 154, 2);">Pg-12, 2.2.5 -> Basement-1, Basement-2 (Label Name),Stilt(if yes),Floor-1, Floor-2
+                            (Label Name) basement(s)
+                        </span>owned/occupied by
+                        <span style="color: rgb(58, 154, 2);">{{letterDetails.applicantNam}}</span>
+                        have complied with the fire prevention and fire
+                        safety requirements in accordance with rule 33 of the Delhi Fire Service Rules,
+                         2010 and verified by the officers concerned of Fire Service on 
+                         <span>"Inspection Date"
+                        </span>{{letterDetails.inspectionDate}} in the presence of
+                        <span style="color: rgb(58, 154, 2);">"{{letterDetails.archName}}, COA No.{{letterDetails.licNo}}"</span>
+                                  and that the
+                                  building/premises is fit for occupancy class
+                                   <span style="color: rgb(58, 154, 2);">Type of Occupancy (As per clause 1.4.75 of UBBL 2016) *</span> 
+                                   with effect from <span style="color: rgb(58, 154, 2);"></span> 
+                                   for a period of <span style="color: rgb(58, 154, 2);">"03"</span>
+                                    years in accordance with rule 36 unless renewed under rule 37
+                                     or sooner cancelled under Rule 40 and subject to compliance
+                                      of the conditions under rule 38 of the Delhi Fire Service Rules, 2010.
+                        </p> 
+                        <!-- <p>At 
+                            <span style="color: rgb(58, 154, 2);"> {{letterDetails.propAddrs}}</span> 
+                           
+                        </p> -->
+                        <!-- <p>comprised of <span style="color: rgb(58, 154, 2);">Pg-12, 2.2.5 -> Basement-1, Basement-2 (Label Name),Stilt(if yes),Floor-1, Floor-2
+                            (Label Name) basement(s),
+                        </span></p>  -->
+                         <!-- (name of the 
+                             company/name of the owner/occupier)  -->
+                        <!-- <p>owned/occupied by 
+                            <span style="color: rgb(58, 154, 2);">{{letterDetails.applicantNam}}</span>
+                            
+                             have complied with the fire prevention and fire
+                              safety requirements in accordance with rule 33 of the Delhi Fire Service Rules,
+                               2010 and verified by the officers concerned of Fire Service on 
+                               <span>"Inspection Date"
+                               </span>{{letterDetails.inspectionDate}} in the presence of
+                                <span style="color: rgb(58, 154, 2);">"{{letterDetails.archName}}, COA No.{{letterDetails.licNo}}"</span>
+                                  and that the
+                                  building/premises is fit for occupancy class
+                                   <span style="color: rgb(58, 154, 2);">Type of Occupancy (As per clause 1.4.75 of UBBL 2016) *</span> 
+                                   with effect from <span style="color: rgb(58, 154, 2);"></span> 
+                                   for a period of <span style="color: rgb(58, 154, 2);">"03"</span>
+                                    years in accordance with rule 36 unless renewed under rule 37
+                                     or sooner cancelled under Rule 40 and subject to compliance
+                                      of the conditions under rule 38 of the Delhi Fire Service Rules, 2010.
+                            </p> -->
+                            <h3 style="font-size: x-large;">Issued on <span style="color: rgb(58, 154, 2);">{{currentDate | date:'dd-MM-yyyy'}}</span> at New Delhi</h3> 
+                            <p>Remarks: <span style="color: rgb(58, 154, 2);">"Remarks to be captured during workflow"</span></p> 
+                            <p class="director-signature">Director<br>(DELHI FIRE SERVICE)</p> 
+                 </div> 
+                </div>
+        

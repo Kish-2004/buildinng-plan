@@ -1,0 +1,40 @@
+.custom-upload-file-button {
+  height: 50px;
+}
+
+.customeForms .custom-upload-file-button label {
+  color: white;
+  background: #17263a;
+  border: 1px solid #17263a;
+}
+
+.custom-upload-file-button input {
+  height: inherit;
+  padding-top: 10px;
+  margin-left: -2px !important;
+}
+
+.remove-row-icon {
+  right: 40px;
+  top: 13px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 0;
+}
+
+.add-row-icon {
+  right: 10px !important;
+}
+
+
+.custom-radio-style {
+  background-color: whitesmoke;
+  border-bottom: 3px solid grey;
+  border-top-right-radius: 4px;
+  border-top-left-radius: 4px;
+  line-height: 50px;
+  padding: 0 16px;
+}
+.cdk-overlay-container:empty{
+  display: none !important;
+}

@@ -1,0 +1,115 @@
+<div>
+  <!-- <div *ngIf="townObj" class="custome-table2 table-responsive"> -->
+  <div *ngIf="townObj" class="">
+    <h2 class="text-center">Town Planning</h2>
+
+    <table class="d-initial d-xl-table table table-hover custome-table2 table-responsive-xl">
+      <thead>
+        <tr>
+          <th scope="col" class="text-primary">#</th>
+          <th scope="col" class="text-primary">Status</th>
+          <th scope="col" class="text-primary">Sent Date</th>
+          <th scope="col" class="text-primary">Received Date</th>
+          <th scope="col" class="text-primary">Observation</th>
+          <th scope="col" class="text-primary">Remark</th>
+          <th scope="col" class="text-primary">File Name</th>
+          <th scope="col" class="text-primary">File</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1</th>
+
+          <td>
+            
+            <p class=""><span [ngSwitch]="townObj.statusOfInternalDepartment">
+                <span *ngSwitchCase="'P'">Submit</span>
+                <span *ngSwitchCase="'A'">Approved</span>
+                <span *ngSwitchCase="'R'">Rejected</span>
+                <span *ngSwitchCase="'NS'">Not Submit</span>
+                <span *ngSwitchDefault>Not Submitted</span>
+              </span>
+            </p>
+          </td>
+          <td>
+            {{townObj.sentDate}}
+          </td>
+          <td>
+            {{townObj.receivedDate}}
+          </td>
+          <td>
+            {{townObj.observation}}
+          </td>
+          <td>
+            {{townObj.remarks}}
+          </td>
+          <td>
+            {{townObj.docFileName || 'N/A'}}
+          </td>
+          <td>
+            <button *ngIf="townObj.docByteStream" (click)="downloadFile(townObj.docByteStream, townObj.docFileName)"
+              mat-raised-button class="btn-sm" color="primary">{{townObj.docByteStream ? 'Download File' : 'No File'}}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+
+  </div>
+
+  <!-- <div *ngIf="lawObj" class="custome-table2 table-responsive"> -->
+  <div *ngIf="lawObj" class="">
+    <h2 class="text-center">Law Department</h2>
+
+    <table class="d-initial d-xl-table table table-hover custome-table2 table-responsive-xl">
+      <thead>
+        <tr>
+          <th scope="col" class="text-primary">#</th>
+          <th scope="col" class="text-primary">Status</th>
+          <th scope="col" class="text-primary">Sent Date</th>
+          <th scope="col" class="text-primary">Received Date</th>
+          <th scope="col" class="text-primary">Observation</th>
+          <th scope="col" class="text-primary">Remark</th>
+          <th scope="col" class="text-primary">File Name</th>
+          <th scope="col" class="text-primary">File</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1</th>
+
+          <td>
+            
+            <p class=""><span [ngSwitch]="lawObj.statusOfInternalDepartment">
+              <span *ngSwitchCase="'P'">Submit</span>
+              <span *ngSwitchCase="'A'">Approved</span>
+              <span *ngSwitchCase="'R'">Rejected</span>
+              <span *ngSwitchCase="'NS'">Not Submit</span>
+              <span *ngSwitchDefault>Not Submitted</span>
+            </span>
+          </p>
+          </td>
+          <td>
+            {{lawObj.sentDate}}
+          </td>
+          <td>
+            {{lawObj.receivedDate}}
+          </td>
+          <td>
+            {{lawObj.observation}}
+          </td>
+          <td>
+            {{lawObj.docFileName || 'N/A'}}
+          </td>
+          <td>
+            <button *ngIf="lawObj.docByteStream" (click)="downloadFile(lawObj.docByteStream, lawObj.docFileName)"
+              mat-raised-button class="btn-sm" color="primary">{{lawObj.docByteStream ? 'Download File' : 'No
+              File'}}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+
+  </div>
+</div>

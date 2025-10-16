@@ -1,0 +1,154 @@
+:host {
+    text-align: center;
+    padding: 40px 0;
+    background: #EBF0F5;
+  }
+  
+  h1 {
+    color: #88B04B;
+    font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: #404F5E;
+    font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+    font-size: 20px;
+    margin: 0;
+  }
+  
+  i {
+    color: #9ABC66;
+    font-size: 100px;
+    line-height: 200px;
+    margin-left: -15px;
+  }
+  
+  .card {
+    background: white;
+    padding: 60px;
+    border-radius: 4px;
+    box-shadow: 0 2px 3px #C8D0D8;
+    margin: auto auto;
+  }
+  
+  .mat-success {
+    background-color: green;
+    color:  #fff;
+  }
+  
+  .myInput {
+    height: 40px !important;
+    padding: 10px !important;
+  }
+  
+  mat-form-field {
+    width: 100% !important;
+    height: 78px;
+  }
+  .heading{
+    font-weight: bold !important;
+  }
+  :host {
+    .mat-tab-group {
+      flex-direction: row;
+    }
+  
+    .mat-tab-header {
+      background-color: blue;
+    }
+  
+    .mat-tab-labels {
+      flex-direction: column;
+      background-color: blue;
+    }
+  }
+  
+  .card-header {
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #17263a;
+    color: #fff;
+  }
+  
+  .custom-upload-file-button {
+    height: 50px;
+  
+    input[type="file"] {
+      height: inherit;
+      padding-top: 10px;
+      margin-left: -2px !important;
+  
+      &::-webkit-file-upload-button {
+        display: none;
+      }
+  
+      &::file-selector-button {
+        display: none;
+      }
+    }
+  
+    &:hover {
+      label {
+        background-color: #dde0e3;
+        cursor: pointer;
+      }
+    }
+  }
+  
+  .add-row-icon {
+    right: 10px;
+    top: 13px;
+    cursor: pointer;
+    background-color: white;
+    box-shadow: 1px 0px 5px #a9a9a9;
+    padding: 0;
+    line-height: 0;
+  }
+  
+  .document-add-icon {
+    right: 10px;
+    top: 12px;
+  
+  }
+  
+  table {
+    width: 100%;
+  }
+  
+  .receipt-Table tbody{
+    height: 2px!important;
+    line-height: 2px!important;
+  }
+  .receipt-Table tr, .receipt-Table td{
+    //text-align:left;
+   // background: #fff !important;
+    padding: 5px!important;
+  
+  }
+  .receipt-Table td{
+    border: 1px solid rgba(0,0,0,.125) !important;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  
+  .example-container {
+    height: 500px;
+    max-width: 100%;
+    overflow: auto;
+  }
+  
+  .spinner {
+    max-height: 50px;
+    margin-left: 40%;
+  }
+  .card-header {
+    background-color: rgb(228, 245, 252) !important;
+    top: 15px;
+    right: 10px;
+    border: unset;
+    z-index: 9999;
+}
+  

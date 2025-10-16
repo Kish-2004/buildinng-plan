@@ -1,0 +1,76 @@
+<div class="p-3">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+    <p class="ml-4 mt-2">Loading...</p>   
+  </div>
+
+  <ng-container *ngIf="!spinerLoader">
+    <h2>Addition Alteration Dashboard</h2>
+    <hr>
+    <div class="table-responsive table-responsive-lg dashboard">
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 table custome-table dashboardTable">
+
+        <!-- Serial No Column -->
+        <ng-container matColumnDef="SNo">
+          <th mat-header-cell *matHeaderCellDef class="header">SNo</th>
+          <td mat-cell *matCellDef="let element; let i = index">
+            {{ (paginatorRef.pageIndex * paginatorRef.pageSize) + (i + 1) }}
+          </td>
+        </ng-container>
+
+        <!-- Request ID Column -->
+        <ng-container matColumnDef="RequestID"> 
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-capitalize header">Request ID</th>
+          <td mat-cell *matCellDef="let element">
+            <a class="cursor-pointer" (click)="getRouterLink(element.buildingPlanReqDetailId,element.buildingPlanReqDetailGenId,element.moduleType)">
+              {{ element.buildingPlanReqDetailId || 'NA' }}
+            </a>
+          </td>
+        </ng-container>
+
+        <!-- Plan Type -->
+        <ng-container matColumnDef="PlanType">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-capitalize header">Plan Type</th>
+          <td mat-cell *matCellDef="let element"> {{ element.planTypeName || 'NA' }} </td>
+        </ng-container>
+
+        <!-- Building Type -->
+        <ng-container matColumnDef="buildingType">
+          <th mat-header-cell *matHeaderCellDef class="text-capitalize header">Building Type</th>
+          <td mat-cell *matCellDef="let element"> {{ element.buildingTypeName || 'NA' }} </td>
+        </ng-container>
+
+        <!-- Building Sub Type -->
+        <ng-container matColumnDef="buildingSubType">
+          <th mat-header-cell *matHeaderCellDef class="text-capitalize header">Building Sub Type</th>
+          <td mat-cell *matCellDef="let element"> {{ element.buildingSubTypeName || 'NA' }} </td>
+        </ng-container>
+
+        <!-- Plot Area -->
+        <ng-container matColumnDef="plotArea">
+          <th mat-header-cell *matHeaderCellDef class="text-capitalize header">Plot Area</th>
+          <td mat-cell *matCellDef="let element"> {{ element.plotArea || 'NA' }} </td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="Status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-capitalize header">Status</th>
+          <td mat-cell *matCellDef="let element"> {{ element.status || 'NA' }} </td>
+        </ng-container>
+
+        <!-- Permit Fee Date -->
+        <ng-container matColumnDef="permitFeeDate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-capitalize header">Permit Fee Date</th>
+          <td mat-cell *matCellDef="let element"> {{ element.releaseDate || 'NA' }} </td>
+        </ng-container>
+
+        <!-- Table Header & Row Definitions -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons #paginatorRef></mat-paginator>
+  </ng-container>
+</div>

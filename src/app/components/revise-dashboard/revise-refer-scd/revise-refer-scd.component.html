@@ -1,0 +1,151 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+<div class="card">
+  <div class="card-header">{{TITLE}}</div>
+
+  <div *ngIf="VIEW_DATA" class="card-body user-custome-tabs  customeForms">
+    <form [formGroup]="myForm" (ngSubmit)="submitForm()">
+      <div formArrayName="commonConfirmDocument">
+
+        <div *ngFor="let heading of SUB_TYPES">
+          <h3 class="d-flex justify-content-center heading">{{heading}} </h3>
+          <div [formGroupName]="i" *ngFor="let control of jsonFormData; let i = index">
+
+            <div *ngIf="i>=0?func(jsonFormData[i], heading):false" class=" mt-3">
+              <div class="row">
+
+                <div class="col-12 col-md-6 col-lg-3 text-wrap">
+                  <p>{{i}} {{control.description}}
+                  </p>
+                </div>
+                <div *ngIf="control.type == 'input'" class="d-flex col-12 col-md-6 col-lg-3">
+                  <mat-form-field appearance="fill" *ngIf="VIEW_DATA.length > 0">
+                    <mat-label>{{control.name}}</mat-label>
+                    <input matInput [value]="VIEW_DATA[i]?.estimationCost" readonly>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="fill" *ngIf="VIEW_DATA.length == 0">
+                    <mat-label>{{control.name}}</mat-label>
+                    <input matInput placeholder={{control.name}}>
+                  </mat-form-field>
+                </div>
+
+
+                <div *ngIf="control.type == 'file'" class="d-flex col-12 col-md-6 col-lg-3 ">
+
+                  <div *ngIf="VIEW_DATA[i]?.deptConfirmation == 'V' || VIEW_DATA[i]?.deptConfirmation == 'N'" class="">
+
+                    <div class=" ">
+                      <button class="" mat-raised-button color="primary" [disabled]="!VIEW_DATA[i]?.docUUID"
+                        (click)="getDocByteStream(control.name, VIEW_DATA[i]?.docUUID)" type="button">
+                        {{VIEW_DATA[i]?.docUUID ? 'Download File' : 'No File'}}
+                      </button>
+                    </div>
+                  </div>
+                  <div *ngIf="VIEW_DATA[i]?.deptConfirmation != 'V' && VIEW_DATA[i]?.deptConfirmation != 'N'"
+                    class="justify-content-between">
+
+
+                    <div class="col-8" class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                      <label class="input-group-text" for="uploadPhotoIO{{i}}">Upload File</label>
+                      <input type="file" (change)="uploadFile($event, i, 'commonConfirmDocument')" class="form-control" id="uploadPhotoIO{{i}}">
+                    </div>
+                    <div class="d-flex flex-derection-column align-items-center">
+                      <mat-icon class="col-4" class="darkIcon"
+                        (click)="getDocByteStream(control.name, VIEW_DATA[i]?.docUUID)">download</mat-icon>
+                      <span class="text-danger">Old File</span>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div class="d-flex col-12 col-md-6 col-lg-3">
+                  <mat-form-field *ngIf="VIEW_DATA[i]?.docUUID">
+                    <mat-select (selectionChange)="updateDeptType($event, i)" placeholder="Type" required
+                      formControlName="deptConfirmation">
+                      <mat-option [value]="">-- Select --</mat-option>
+                      <mat-option [value]="pt?.id" *ngFor="let pt of DEPT_OPTIONS">{{pt?.name}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="d-flex col-12 col-md-6 col-lg-3">
+                  <mat-form-field *ngIf="VIEW_DATA[i]?.docUUID" appearance="fill">
+                    <mat-label>Remarks</mat-label>
+                    <textarea formControlName="deptRemark" matInput autosize rows="1"></textarea>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <mat-divider></mat-divider>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <br>
+      <br>
+
+
+
+      <div formArrayName="otherPlanDocumentDetails">
+        <div class="container-fluid" *ngIf="OTHER_FILE.length > 0">
+          <h3 class="d-flex justify-content-center heading">Other Documents</h3>
+          <div [formGroupName]="i" *ngFor="let heading of OTHER_FILE; let i = index">
+            <div *ngIf="OTHER_FILE[i]?.docUUID" class="row mb-2">
+
+              <div class="mt-3 col-12 col-md-6 col-lg-3 text-wrap">
+                <p>Other File {{i}}
+                </p>
+              </div>
+              <div *ngIf="OTHER_FILE[i]?.deptConfirmation != 'V' && OTHER_FILE[i]?.deptConfirmation != 'N'"
+                class=" col-12 col-md-6 col-lg-3 text-wrap">
+
+
+                <div class="col-8" class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                  <label class="input-group-text" for="uploadPhotoIO{{i}}">Upload File</label>
+                  <input type="file" (change)="uploadFile($event, i, 'otherPlanDocumentDetails')" class="form-control" id="uploadPhotoIO{{i}}">
+                </div>
+                <div class="d-flex flex-derection-column align-items-center ">
+                  <mat-icon class="col-4" class="darkIcon" (click)="getDocByteStream('OtherFile'+i, OTHER_FILE[i]?.docUUID)" type="button">download</mat-icon>
+                  <span class="text-danger">Old File</span>
+                </div>
+                <!-- (click)="getDocByteStream(control.name, VIEW_DATA[i]?.docUUID)" -->
+              </div>
+              <div class="d-flex col-12 col-md-6 col-lg-3"
+                *ngIf="OTHER_FILE[i]?.deptConfirmation == 'V' || OTHER_FILE[i]?.deptConfirmation == 'N'">
+                <div>
+                  <button class="" mat-raised-button color="primary" [disabled]="!OTHER_FILE[i].docUUID"
+                    (click)="getDocByteStream('OtherFile'+i, OTHER_FILE[i]?.docUUID)" type="button">
+                    {{OTHER_FILE[i]?.docUUID ? 'Download File' : 'No File'}}
+                  </button>
+                </div>
+              </div>
+              <div class="d-flex col-12 col-md-6 col-lg-3">
+                <mat-form-field class="w-100">
+                  <mat-select (selectionChange)="updateDeptType($event, i)" placeholder="Type" required
+                    formControlName="deptConfirmation">
+                    <mat-option [value]="">-- Select --</mat-option>
+                    <mat-option [value]="pt.id" *ngFor="let pt of DEPT_OPTIONS">{{pt.name}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="d-flex col-12 col-md-6 col-lg-3">
+                <mat-form-field appearance="fill">
+                  <mat-label>Remarks</mat-label>
+                  <textarea formControlName="deptRemark" matInput autosize rows="1"></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center">
+        <button mat-raised-button color="none" type="button" class="mr-5 border" (click)="backButton()">back</button>
+        <button mat-raised-button color="primary" *ngIf="tempFilterData>0">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>

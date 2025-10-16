@@ -1,0 +1,30 @@
+.noData {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+}
+
+.dmrc-finalSubmit-view h1 {
+    font-size: 18px;
+}
+
+@media (min-width: 992px) {
+    .dmrc-finalSubmit-view h1 {
+        font-size: 28px;
+    }
+
+    .setHeight {
+        height: 45px;
+    }
+}
+
+.springLoader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+.modal-backdrop.fade,
+.modal-backdrop.show{
+    display: none !important
+    ;
+}

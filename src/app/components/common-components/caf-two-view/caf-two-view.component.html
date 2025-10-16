@@ -1,0 +1,601 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf="!renderTwo && spinerLoader">
+  Loading Caf Two Details.
+</div>
+<div class="container customeForms">
+  <div class="" *ngIf="renderTwo && !spinerLoader">
+
+    <h3 class="heading-title" *ngIf="saralTwoView.listOwnerShipDocFileDoc.length">Ownership Document Details</h3>
+    <hr>
+    <div class="col-lg-8 col-12" *ngFor="let file of saralTwoView.listOwnerShipDocFileDoc; index as i">
+      <div class="" *ngIf="file">
+        <div class="d-flex mb-2">
+          <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{file.docContentType}}</h3>
+          <div class="w-100">
+            <div class="input-group custom-upload-file-button">
+              <!-- Aman -- Start -->
+              <span class="me-3">
+                {{ file.docFileName }}
+              </span>
+            </div>
+          </div>
+          <!-- Preview Button -->
+          <a (click)="viewDocument($event, file.docUUID, file.docFileName)">
+            <button class="btn btn-secondary ms-2 preview">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </a>
+          <!-- Download Button -->
+          <a (click)="downloadFileDocUUIDPdf(file.docFileName, file.docUUID, 'pdf')">
+            <button class="btn btn-primary ms-2 download">
+              <mat-icon>download</mat-icon>
+            </button>
+          </a>
+          <!-- Aman -- End -->
+        </div>
+      </div>
+    </div>
+
+    <h3 class="heading-title">Supervision II</h3>
+    <hr>
+    <div class="ml-2" *ngIf="saralTwoView.superVisorDetails">
+      <div>
+        <div class="row mb-5">
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill">
+              <mat-label>Licence Number</mat-label>
+              <select matNativeControl [disabled]="true">
+                <option>{{saralTwoView.superVisorDetails.licenseNum}}</option>
+              </select>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Name</mat-label>
+              <input matInput placeholder="Name" [value]="saralTwoView.superVisorDetails.supervisorName"
+                [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Address</mat-label>
+              <input matInput placeholder="Address" [value]="saralTwoView.superVisorDetails.address" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Landline Number</mat-label>
+              <input matInput placeholder="Landline Number" type="number"
+                [value]="saralTwoView.superVisorDetails.suplandLineNum" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Mobile Number</mat-label>
+              <input matInput placeholder="Mobile Number" type="number"
+                [value]="saralTwoView.superVisorDetails.supmobileNum" [disabled]="true" maxlength="10">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Email ID</mat-label>
+              <input matInput placeholder="Email ID" [value]="saralTwoView.superVisorDetails.supemailId"
+                [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Alternate Email Id</mat-label>
+              <input matInput placeholder="Alternate Email Id"
+                [value]="saralTwoView.superVisorDetails.supalternateEmailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Registration Valid up to Month</mat-label>
+              <input matInput placeholder="Registration" type="text"
+                [value]="saralTwoView.superVisorDetails.regValidMonth" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Registration Valid up to Year</mat-label>
+              <input matInput placeholder="Registration" type="text"
+                [value]="saralTwoView.superVisorDetails.regValidYear" [disabled]="true">
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="heading-title">Architect/Engineer/Supervisor Details</h3>
+    <hr>
+    <div class="ml-2">
+      <div>
+        <div class="row mb-5">
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>council Arch. RegNo.</mat-label>
+              <input matInput placeholder="Name of the owner" [value]="saralTwoView.createdBy" disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Name</mat-label>
+              <input matInput placeholder="Name of the owner"
+                [value]="architectLicenceNumberData?.firstName + architectLicenceNumberData?.lastName" disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Address</mat-label>
+              <input matInput placeholder="Address" [value]="architectLicenceNumberData?.address" disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Landline Number</mat-label>
+              <input matInput placeholder="Landline Number" value="{{architectLicenceNumberData?.landLineNo}}" disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Mobile Number</mat-label>
+              <input matInput placeholder="Mobile Number" type="number" value="{{architectLicenceNumberData?.mobileNo}}"
+                disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Email ID</mat-label>
+              <input matInput placeholder="Email ID" value="{{architectLicenceNumberData?.email}}" disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Alternate Email Id</mat-label>
+              <input matInput placeholder="Alternate Email Id" value="{{architectLicenceNumberData?.alternateEmail}}"
+                disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Registration Valid up to Month</mat-label>
+              <input matInput placeholder="Registration Valid up to Month"
+                value="{{architectLicenceNumberData?.validMonth}}" disabled>
+            </mat-form-field>
+          </div>
+          <div class="col-xl-4 col-lg-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Registration Valid up to Year</mat-label>
+              <input matInput placeholder="Registration Valid up to Year"
+                value="{{architectLicenceNumberData?.validYear}}" disabled>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="heading-title">Structural Engineer Details</h3>
+    <hr>
+    <div class="ml-2" *ngIf="saralTwoView.structuraldetails">
+      <div>
+        <div class="row mb-5">
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill">
+              <mat-label>Licence Number</mat-label>
+              <select matNativeControl [disabled]="true">
+                <option>{{saralTwoView.structuraldetails.licenseNum}}</option>
+              </select>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Name</mat-label>
+              <input matInput placeholder="Name" [value]="saralTwoView.structuraldetails.sesupervisorName"
+                [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Address</mat-label>
+              <input matInput placeholder="Address" [value]="saralTwoView.structuraldetails.address" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Landline Number</mat-label>
+              <input matInput placeholder="Landline Number" type="number"
+                [value]="saralTwoView.structuraldetails.sesuplandLineNum" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Mobile Number</mat-label>
+              <input matInput placeholder="Mobile Number" type="number"
+                [value]="saralTwoView.structuraldetails.sesupmobileNum" [disabled]="true" maxlength="10">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Email ID</mat-label>
+              <input matInput placeholder="Email ID" [value]="saralTwoView.structuraldetails.sesupemailId"
+                [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Alternate Email Id</mat-label>
+              <input matInput placeholder="Alternate Email Id"
+                [value]="saralTwoView.structuraldetails.sealternateEmailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Registration Valid up to Month</mat-label>
+              <input matInput placeholder="Registration" type="text"
+                [value]="saralTwoView.structuraldetails.regValidMonth" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Registration Valid up to Year</mat-label>
+              <input matInput placeholder="Registration" type="text"
+                [value]="saralTwoView.structuraldetails.regValidYear" [disabled]="true">
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="heading-title">NOC Details</h3>
+    <hr>
+    <div class="ml-2" *ngIf="saralTwoView.djbDetails">
+      <div>
+        <div class="row mb-5">
+          <h3 class="font-weight-bold">Delhi Jal Board Details</h3>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-label class="d-block">Do you have water connection?</mat-label>
+            <mat-radio-group aria-label="Select an option" [(ngModel)]="saralTwoView.djbDetails.isWaterConnection"
+              class="w-100" [disabled]="true">
+              <mat-radio-button [value]="'Yes'" class="m-0">Yes</mat-radio-button>
+              <mat-radio-button [value]="'No'" class="m-0">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12" *ngIf="saralTwoView.djbDetails.isWaterConnection=='No'">
+            <mat-form-field appearance="fill">
+              <mat-label>Number Of DJB connections</mat-label>
+              <select matNativeControl [disabled]="true">
+                <option>{{saralTwoView.djbDetails.noOfConn}}</option>
+              </select>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12" *ngIf="saralTwoView.djbDetails.isWaterConnection=='Yes'">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Number of Connections</mat-label>
+              <input matInput placeholder="Connection Number" [value]="saralTwoView.djbDetails.connectionNumber"
+                [disabled]="true">
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-5" *ngIf="saralTwoView.djbDetails.isTree!=null">
+          <h3 class="font-weight-bold">Tree(s) Details</h3>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-label class="d-block">Do You have Tree inside or outside the plot?</mat-label>
+            <mat-radio-group aria-label="Select an option" [(ngModel)]="saralTwoView.djbDetails.isTree" class="w-100"
+              [disabled]="true">
+              <mat-radio-button [value]="'Y'" class="m-0">Yes</mat-radio-button>
+              <mat-radio-button [value]="'N'" class="m-0">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+
+        <ng-container *ngIf="saralTwoView.djbDetails.isTree=='Y'">
+          <h3 class="font-weight-bold">Tree Photograph Inside</h3>
+          <div class="col-lg-8 col-12" *ngFor="let file of saralTwoView.djbDetails?.isTreePhotographInside; index as i">
+            <div class="" *ngIf="file">
+              <div class="d-flex mb-2">
+                <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{i+1}}. {{file.docName}}</h3>
+                <div class="w-100">
+                  <div class="input-group custom-upload-file-button">
+                    <!-- Aman -- Start -->
+                    <span class="me-3">
+                      {{ file.docFileName }}
+                    </span>
+                  </div>
+                </div>
+                <!-- Preview Button -->
+                <a (click)="viewDocument($event, file.docUUID, file.docFileName)">
+                  <button class="btn btn-secondary ms-2 preview">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                </a>
+                <!-- Download Button -->
+                <a (click)="downloadFileDocUUIDPdf(file.docFileName, file.docUUID, 'pdf')">
+                  <button class="btn btn-primary ms-2 download">
+                    <mat-icon>download</mat-icon>
+                  </button>
+                </a>
+                <!-- Aman -- End -->
+              </div>
+            </div>
+          </div>
+          <h3 class="font-weight-bold">Tree Photograph Outside</h3>
+          <div class="col-lg-8 col-12"
+            *ngFor="let file of saralTwoView.djbDetails?.isTreephotoGraphOutside; index as i">
+            <div class="" *ngIf="file">
+              <div class="d-flex mb-2">
+                <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{i+1}}. {{file.docName}}</h3>
+                <div class="w-100">
+                  <div class="input-group custom-upload-file-button">
+                    <!-- Aman -- Start -->
+                    <span class="me-3">
+                      {{ file.docFileName }}
+                    </span>
+                  </div>
+                </div>
+                <!-- Preview Button -->
+                <a (click)="viewDocument($event, file.docUUID, file.docFileName)">
+                  <button class="btn btn-secondary ms-2 preview">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                </a>
+                <!-- Download Button -->
+                <a (click)="downloadFileDocUUIDPdf(file.docFileName, file.docUUID, 'pdf')">
+                  <button class="btn btn-primary ms-2 download">
+                    <mat-icon>download</mat-icon>
+                  </button>
+                </a>
+                <!-- Aman -- End -->
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <h3 class="heading-title">Labour Department Details</h3>
+    <hr>
+    <div class="ml-2" *ngIf="saralTwoView.labourDetails">
+      <div>
+        <div class="row mb-5">
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Tentative Date Of Start Of Construction</mat-label>
+              <input matInput placeholder="Connection date" type="text"
+                [value]="saralTwoView.labourDetails.startOfConstructionDate" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Tentative Date Of End Of Construction</mat-label>
+              <input matInput placeholder="Connection date" type="text"
+                [value]="saralTwoView.labourDetails.endOfConstructionDate" [disabled]="true">
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="heading-title">Geo-Cordinate Details</h3>
+    <hr>
+    <div class="ml-2" *ngIf="saralTwoView.geoCordinate">
+      <div class="row mb-5">
+        <div class="col-0 col-lg-3"></div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Site Elevation (AMSL)</mat-label>
+            <input matInput placeholder="latitude" type="number" [value]="saralTwoView.geoCordinate.siteElevation"
+              [disabled]="true">
+          </mat-form-field>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Building Height (AGL)</mat-label>
+            <input matInput placeholder="latitude" type="number" [value]="saralTwoView.geoCordinate.buildingHeight"
+              [disabled]="true">
+          </mat-form-field>
+        </div>
+        <div class="row align-items-center justify-content-center mb-2">
+          <div class="col-md-2 d-none d-md-block">
+            <mat-label class="fw-bold">S.No</mat-label>
+          </div>
+          <div class="col-md-4 col-6">
+            <mat-label class="fw-bold">Latitude(N)</mat-label>
+          </div>
+          <div class="col-md-4 col-6">
+            <mat-label class="fw-bold">Longitude(N)</mat-label>
+          </div>
+        </div>
+        <div *ngFor="let cor of saralTwoView.geoCordinate.cordinates; index as i">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-md-2 d-none d-md-block">
+              <mat-label class="fw-bold">{{i+1}}</mat-label>
+            </div>
+            <div class="col-md-4 col-6">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Latitude(N)</mat-label>
+                <input matInput placeholder="latitude" type="number" [value]="cor.latitude" [disabled]="true">
+              </mat-form-field>
+            </div>
+            <div class="col-md-4 col-6">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Longitude(N)</mat-label>
+                <input matInput placeholder="longitude" type="number" [value]="cor.longitude" [disabled]="true">
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="heading-title" *ngIf="saralTwoView.photoGraphDetails.length">Building Photograph Details</h3>
+    <hr>
+    <div class="col-lg-8 col-12" *ngFor="let file of saralTwoView.photoGraphDetails; index as i">
+      <div class="" *ngIf="file">
+        <div class="d-flex mb-2">
+          <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{file.docName}}</h3>
+          <div class="w-100">
+            <div class="input-group custom-upload-file-button">
+              <!-- Aman -- Start -->
+              <span class="me-3">
+                {{ file.docFileName }}
+              </span>
+            </div>
+          </div>
+          <!-- Preview Button -->
+          <a (click)="viewDocument($event, file.docUUID, file.docFileName)">
+            <button class="btn btn-secondary ms-2 preview">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </a>
+          <!-- Download Button -->
+          <a (click)="downloadFileDocUUIDPdf(file.docFileName, file.docUUID, 'pdf')">
+            <button class="btn btn-primary ms-2 download">
+              <mat-icon>download</mat-icon>
+            </button>
+          </a>
+          <!-- Aman -- End -->
+        </div>
+      </div>
+    </div>
+
+    <h3 *ngIf="moduleType=='8'" class="heading-title">History</h3>
+    <div *ngIf="moduleType=='8'" class="row">
+      <div class="input-group custom-upload-file-button" *ngFor="let data of linkData">
+        <ng-container *ngIf="data['requestVersionId'] === 0; else reviseText">
+          <a (click)="openSanction(data)" class="align-items-center cursor-pointer">
+            {{data['moduleType']==6? 'Click here to see the Plinth Intimation. Request Id:' : 'Click here to see the
+            fresh/upto 500 sqm sanction. Request Id:'}} {{ data['buildingPlanDetailId'] }}
+          </a>
+        </ng-container>
+        <ng-template #reviseText>
+          <a (click)="openSanction(data)" class="align-items-center cursor-pointer">
+            Click here to see Revise {{ data['requestVersionId'] }} - Sanction Request Id: {{
+            data['buildingPlanDetailId'] }}
+          </a>
+        </ng-template>
+      </div>
+    </div>
+
+    <h3 *ngIf="moduleType=='10'" class="heading-title">History</h3>
+    <div *ngIf="moduleType=='10'" class="row">
+      <div class="input-group custom-upload-file-button" *ngFor="let data of linkData">
+        <ng-container *ngIf="data['requestVersionId'] === 0; else reviseText">
+          <a (click)="openSanction(data)" class="align-items-center cursor-pointer">
+            {{'Click here to see the fresh sanction. Request Id:'}} {{ data['buildingPlanDetailId'] }}
+          </a>
+        </ng-container>
+        <ng-template #reviseText>
+          <a (click)="openSanction(data)" class="align-items-center cursor-pointer">
+            Click here to see Rejection Reapply {{ data['requestVersionId'] }} - Sanction Request Id: {{
+            data['buildingPlanDetailId'] }}
+          </a>
+        </ng-template>
+      </div>
+    </div>
+
+    <div *ngIf="moduleType=='9' || moduleType=='13'">
+      <h3 class="heading-title">History</h3>
+      <div class="input-group custom-upload-file-button" *ngFor="let data of linkData">
+        <ng-container *ngIf="data['requestVersionId'] === 0; else reviseText">
+          <a (click)="openCompletionHistory(data)" class="align-items-center cursor-pointer">
+            {{data['moduleType']==6? 'Click here to see the Plinth Intimation. Request Id:' : 'Click here to see the
+            fresh/upto 500 sqm sanction. Request Id:'}} {{ data['buildingPlanDetailId'] }}
+          </a>
+        </ng-container>
+        <ng-template #reviseText>
+          <a (click)="openCompletionHistory(data)" class="align-items-center cursor-pointer">
+            Click here to see Revise {{ data['requestVersionId'] }} - Sanction Request Id: {{
+            data['buildingPlanDetailId'] }}
+          </a>
+        </ng-template>
+      </div>
+    </div>
+
+    <h3 *ngIf="saralTwoView.moduleId=='2'" class="heading-title">History</h3>
+    <div *ngIf="saralTwoView.moduleId=='2'" class="row">
+      <div class="input-group my-2" *ngFor="let history of linkData">
+        <ng-container *ngIf="history['requestVersionId'] === 0; else saralReviseText">
+          <a (click)="openSaralReviseHistory(history)"
+            class="align-items-center cursor-pointer text-animation text-decoration-none">
+            {{'Click here to see the SARAL Sanction. Request Id:'}}
+            <span class="text-danger text-underline">{{ history['buildingPlanDetailId'] }}</span>
+          </a>
+        </ng-container>
+        <ng-template #saralReviseText>
+          <a (click)="openSaralReviseHistory(history)" class="align-items-center cursor-pointer text-decoration-none">
+            Click here to see the Saral Revise{{ history['requestVersionId'] }} - Sanction Request ID: <span
+              class="text-danger text-underline">{{ history['buildingPlanDetailId'] }}</span>
+          </a>
+        </ng-template>
+      </div>
+    </div>
+
+    <div *ngIf="!reviseDashboardRelease && !isRevisedSanctionUrl">
+      <div class="container mt-4" *ngIf="nocHistory!=null && nocHistory!=''">
+        <hr>
+        <div class="row">
+          <h2 class="heading-title d-flex justify-content-between align-items-center cursor-pointer"
+            (click)="nocHistoryExtendable()">
+            NOC History
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_down"
+              *ngIf="!nocHistoryExtend"></mat-icon>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_up"
+              *ngIf="nocHistoryExtend"></mat-icon>
+          </h2>
+          <div *ngIf="nocHistory" class="">
+            <table class="d-initial d-xl-table table table-hover custome-table2 table-responsive-xl"
+              *ngIf="nocHistoryExtend">
+              <thead>
+                <tr>
+                  <th scope="col">SNo</th>
+                  <th scope="col">Assigned By</th>
+                  <th scope="col">Assigned On</th>
+                  <th scope="col">Assigned To</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Completed By</th>
+                  <th scope="col">Completed On</th>
+                  <th scope="col">Remarks</th>
+                  <th scope="col">Processing Time</th>
+                </tr>
+              </thead>
+              <tbody class="tbodyu">
+                <ng-container *ngFor="let user of nocHistory; index as i" class="ng-container">
+                  <tr *ngIf="user.status!='START'">
+                    <td scope="row">{{i+1}}</td>
+                    <td>{{user.assignedBy}}</td>
+                    <td>{{user.assignedOn}}</td>
+                    <td>{{user.assignedTo}}</td>
+                    <td>{{user.status}}</td>
+                    <td>{{user.completedBy}}</td>
+                    <td>{{user.completedOn}}</td>
+                    <td>{{user.remarks}}</td>
+                    <td>{{user.processingTime}}</td>
+                  </tr>
+                  <tr *ngIf="user.status=='START'" class="ngif">
+                    <th scope="row">{{i+1}}</th>
+                    <td>{{user.assignedBy}}</td>
+                    <td>{{user.assignedOn}}</td>
+                    <td>{{user.assignedTo}}</td>
+                    <td>{{user.status}}</td>
+                    <td>{{user.completedBy}}</td>
+                    <td>{{user.completedOn}}</td>
+                    <td>{{user.remarks}}</td>
+                    <td>{{user.processingTime}}</td>
+                  </tr>
+                </ng-container>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <hr>
+      </div>
+    </div>
+
+  </div>
+</div>

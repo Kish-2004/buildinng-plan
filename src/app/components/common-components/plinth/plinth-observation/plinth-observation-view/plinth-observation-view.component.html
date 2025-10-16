@@ -1,0 +1,162 @@
+
+<div
+  *ngIf="(plinthObservationViewData  && plinthObservationViewData?.remarks !== null) && isDeemdSchedular?.fileName!='Photo Attachment Document'"
+  class="inspection-header mb-3">
+  <h3 class="heading-title py-2">Plinth Inspection and Observation</h3>
+  <div class="customeForms row pt-3 px-2">
+
+    <div class="col-lg-6 col-12 pb-5">
+      <h3><strong>Inspection Date</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-11">
+          <ng-container>
+            <div class="d-flex align-items-center mb-2">
+              <div class="w-100 long-text-break">
+                <mat-form-field appearance="fill" class="w-100">
+                  <input matInput placeholder="date of the commencement" [value]="(plinthObservationViewData?.inspectionDate
+                    ) ? (plinthObservationViewData?.inspectionDate | date: 'dd/MM/yyyy') : 'NA'" [disabled]="true">
+                </mat-form-field>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12 pb-5">
+      <h3><strong>Inspection Document</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-11">
+          <ng-container>
+            <div class="d-flex align-items-center mb-2">
+              <div class="w-100 long-text-break">
+                Inspection Document
+              </div>
+              <a (click)="downloadFile('Inspection Document', plinthObservationViewData?.inspectionDocumentUUID)">
+                <button class="btn btn-primary ms-2 download">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12 pb-5">
+      <h3><strong>Inspection Photograph</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-11">
+          <ng-container *ngFor="let photograph of plinthObservationViewData?.inspectionPhotographList; index as i">
+            <div class="d-flex align-items-center mb-4">
+              <div class="w-100 long-text-break">
+                {{ photograph.fileName}}
+              </div>
+              <a (click)="downloadFile(photograph.fileName, photograph.docUuid)">
+                <button class="btn btn-primary ms-2 download">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12 pb-5" *ngIf="plinthObservationViewData?.foundDeviationReasonList != null">
+      <h3><strong>Any observation/Deviation Found</strong> <span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-12">
+
+          <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+            <mat-radio-button
+              [checked]="plinthObservationViewData?.foundDeviationReasonList[0]['deviationFound'] !== 'N'"
+              [value]="'YES'">Yes</mat-radio-button>
+            <mat-radio-button
+              [checked]="plinthObservationViewData?.foundDeviationReasonList[0]['deviationFound'] == 'N'"
+              [value]="'NO'">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="plinthObservationViewData?.foundDeviationReasonList != null">
+      <div *ngIf="plinthObservationViewData?.foundDeviationReasonList[0]['deviationFound'] == 'Y'" class="col-12 pb-3">
+        <h3><strong>List of Observation/Deviation</strong> <span class="text-danger"> *</span> </h3>
+        <ng-container>
+          <div *ngFor="let item of plinthObservationViewData?.foundDeviationReasonList; let i = index">
+            <mat-checkbox [checked]="true" [disabled]="true"> {{item.deviationId === 9999 ? 'Other' :
+              item.deviation}}</mat-checkbox>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+
+    <div class="col-12 pb-3"> 
+      <ng-container *ngFor="let deviationRemarks of plinthObservationViewData?.foundDeviationReasonList; let i = index">
+        <div
+          *ngIf="deviationRemarks.deviationId == 9999 && plinthObservationViewData?.foundDeviationReasonList[0]['deviationFound'] == 'Y'">
+          <h3><strong>Observation/Deviation Remarks</strong> <span class="text-danger"> *</span> </h3>
+          <mat-form-field appearance="fill" class="custome-textArea w-100 ">
+            <textarea class="scroll" matInput [value]="deviationRemarks?.deviation" [disabled]="true"></textarea>
+          </mat-form-field>
+        </div>
+      </ng-container>
+
+
+    </div>
+
+    <div class="col-12 pb-3">
+      <h3><strong>Remarks</strong> <span class="text-danger"> *</span> </h3>
+
+      <mat-form-field appearance="fill" class="custome-textArea w-100 ">
+        <textarea class="scroll" matInput
+          [value]="(plinthObservationViewData?.remarks) ? plinthObservationViewData?.remarks : 'NA'"
+          [disabled]="true"></textarea>
+      </mat-form-field>
+
+    </div>
+
+  </div>
+</div>
+
+
+<div class="inspection-header mb-3" *ngIf="isDeemdSchedular?.fileName=='Photo Attachment Document'">
+  <h3 class="heading-title py-2">Plinth Inspection and Observation</h3>
+  <div class="customeForms row pt-3 px-2">
+    <!-- <div class="col-12 col-md-6">
+    </div>
+    <div class="col-12 col-md-6 mt-3">
+    </div> -->
+    <div class="col-lg-6 col-12 pb-5">
+      
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Deemed Schedule Date</mat-label>
+        <input matInput placeholder="Connection date" type="text"
+          [value]="isDeemdSchedular.createdDtm|date:'dd/MM/YYYY'" [disabled]="true">
+      </mat-form-field>
+
+    </div>
+
+    <div class="col-lg-6 col-12 pb-5">
+      <h3><strong>Plinth Inspection Report</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-11">
+          <ng-container>
+            <div class="d-flex align-items-center mb-2">
+              <div class="w-100 long-text-break">
+                Plinth Inspection Report
+              </div>
+              <a (click)="downloadFile('Inspection Document', isDeemdSchedular?.docUuid)">
+                <button class="btn btn-primary ms-2 download">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

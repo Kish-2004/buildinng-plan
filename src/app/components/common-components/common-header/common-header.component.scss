@@ -1,0 +1,38 @@
+header{
+    // background-image: linear-gradient(to right, rgb(255 255 255 / 60%), rgb(215 236 255 / 60%)), url(/assets/img/login/login-background.jpg);
+    background-color: #001530;
+    color: #fff;
+    z-index: 100000000000;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+
+    .navbar-dark {
+        .navbar-brand {
+            .fs-2 {
+                font-weight: 500;
+
+                span:nth-child(1) {
+                    color: #0CF;
+                }
+
+                span:nth-child(2) {
+                    color: #FFF53C;
+                }
+
+                span:nth-child(3) {
+                    color: #0F0;
+                }
+            }
+        }
+
+        .collapse {
+            .right {
+                .fs-3 {
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+}

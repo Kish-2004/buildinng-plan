@@ -1,0 +1,348 @@
+<div class="card" *ngIf="showTabs">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+  </div>
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-md-6 col-12">
+          <p class="m-0">Chief inspector of factory NOC form</p>
+      </div>
+      <div class="col-md-6 col-12 text-md-end">
+          <p class="m-0">Request ID:- {{requestId}}</p>
+      </div>
+  </div>
+    </div>
+  <div class="card-body user-custome-tabs customeForms">
+    <mat-tab-group class="custome-main-tabs" (selectedTabChange)="onTabChanged($event)" [selectedIndex]="selectedIndex">
+
+      <mat-tab label="Part 1" [disabled]="spinerLoader">
+        <form [formGroup]="form1" (ngSubmit)="form1Submit()" disable>
+          <div class="professional-details user-details mt-3">
+            <div class="container">
+              <div class="row align-items-center mb-2">
+                <h3 class="font-weight-bold">Application for permission to construct, extend or take into use any building as a Factory</h3>
+                <hr>
+                
+                <mat-label class="col-lg-5 col-12 mt-2">
+                  District  <span class="text-danger">*</span>
+                </mat-label>
+                <div class="col-lg-7 col-12 mt-2">
+                  <mat-form-field appearance="fill">
+                    <mat-select placeholder="Select" formControlName="district" required>
+                      <mat-option *ngFor="let plan of district" [value]="plan.value">{{
+                        plan.viewValue
+                        }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <mat-label class="col-lg-5 col-12 mt-2">
+                  Situation Of The Factory  <span class="text-danger">*</span>
+                </mat-label>
+                <div class="col-lg-7 col-12 mt-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Situation Of The Factory </mat-label>
+                    <input matInput placeholder="Situation Of The Factory " maxlength="300" formControlName="situation">
+                  </mat-form-field>
+                </div>
+
+
+                <mat-label class="col-lg-5 col-12 mt-2">
+                  Nearest Police Station  <span class="text-danger">*</span>
+                </mat-label>
+                <div class="col-lg-7 col-12 mt-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Nearest Police Station  </mat-label>
+                    <input matInput placeholder="Nearest Police Station  " maxlength="300" formControlName="policeStation">
+                  </mat-form-field>
+                </div>
+
+                <mat-label class="col-lg-5 col-12 mt-2">
+                  Nearest Railway Station  <span class="text-danger">*</span>
+                </mat-label>
+                <div class="col-lg-7 col-12 mt-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Nearest railway station or steamer ghat  </mat-label>
+                    <input matInput placeholder="Nearest railway station or steamer ghat  " maxlength="300" formControlName="railwayStation">
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row align-items-center mb-2">
+                <mat-label class="col-12 col-lg-5 ">
+                  Particulars of plants to be installed *
+                </mat-label>
+                <div formArrayName="particularsOfPlantsToBeInstalled" class="col-12 col-lg-7  mb-2 ml-auto"
+                  *ngFor="let otherDocument of getListValues(form1,'particularsOfPlantsToBeInstalled').controls; let i = index">
+                  <div [formGroupName]="i">
+                    <div class="mb-2 d-flex">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile2+{{i}}">Upload-pdf</label>
+                        <input accept=".pdf" type="file" class="form-control " id="inputGroupFile2+{{i}}"
+                          (change)="uploadFile($event,form1,'particularsOfPlantsToBeInstalled','PLANT', i)">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <input type="hidden" name="docName" formControlName="docName">
+
+                        <span class="position-absolute add-row-icon"
+                          (click)="addMoreDocument(form1,'particularsOfPlantsToBeInstalled')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+
+                        <span class="position-absolute add-row-icon"
+                          (click)="removeDocument(form1,'particularsOfPlantsToBeInstalled', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <button class="btn btn-primary ml-1" (click)="fileDownload('particularsOfPlantsToBeInstalled',i)"
+                        *ngIf="form1.value.particularsOfPlantsToBeInstalled[i].docByteStream" type="button">
+                        <mat-icon class="">download</mat-icon>
+                      </button>
+                    </div>
+                    <div
+                      *ngIf="(form1.value.particularsOfPlantsToBeInstalled[i]['docByteStream'] === '') && fileNotFound ">
+                      <span class="text-danger ml-2"><small>Please Upload file</small> </span>
+                    </div>
+                    <div
+                      *ngIf="(form1.value.particularsOfPlantsToBeInstalled[i]['docByteStream'] === null) && fileSizeValidate ">
+                      <span class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row align-items-center mb-2">
+                <mat-label class="col-12 col-lg-5 ">
+                  Demolish Certificate
+                </mat-label>
+                <div formArrayName="demolishCertificate" class="col-12 col-lg-7  mb-2 ml-auto"
+                  *ngFor="let otherDocument of getListValues(form1,'demolishCertificate').controls; let i = index">
+                  <div [formGroupName]="i">
+                    <div class="mb-2 d-flex">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile+{{i}}">Upload-pdf</label>
+                        <input accept=".pdf" type="file" class="form-control " id="inputGroupFile+{{i}}"
+                          (change)="uploadFile($event,form1,'demolishCertificate','DEMOLISH', i)">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <input type="hidden" name="docName" formControlName="docName">
+
+                        <span class="position-absolute add-row-icon"
+                          (click)="addMoreDocument(form1,'demolishCertificate')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+
+                        <span class="position-absolute add-row-icon"
+                          (click)="removeDocument(form1,'demolishCertificate', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <button class="btn btn-primary ml-1" (click)="fileDownload('demolishCertificate',i)"
+                        *ngIf="form1.value.demolishCertificate[i].docByteStream" type="button">
+                        <mat-icon class="">download</mat-icon>
+                      </button>
+                    </div>
+                    <div
+                      *ngIf="(form1.value.demolishCertificate[i]['docByteStream'] === '') && fileNotFound ">
+                      <span class="text-danger ml-2"><small>Please Upload file</small> </span>
+                    </div>
+                    <div
+                      *ngIf="(form1.value.demolishCertificate[i]['docByteStream'] === null) && fileSizeValidate ">
+                      <span class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row align-items-center mb-2">
+                <mat-label class="col-12 col-lg-5 ">
+                  Vacant Plot Certificate
+                </mat-label>
+                <div formArrayName="vacantPlotCertificate" class="col-12 col-lg-7  mb-2 ml-auto"
+                  *ngFor="let otherDocument of getListValues(form1,'vacantPlotCertificate').controls; let i = index">
+                  <div [formGroupName]="i">
+                    <div class="mb-2 d-flex">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload-pdf</label>
+                        <input accept=".pdf" type="file" class="form-control " id="inputGroupFile3+{{i}}"
+                          (change)="uploadFile($event,form1,'vacantPlotCertificate','VACANT', i)">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <input type="hidden" name="docName" formControlName="docName">
+
+                        <span class="position-absolute add-row-icon"
+                          (click)="addMoreDocument(form1,'vacantPlotCertificate')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+
+                        <span class="position-absolute add-row-icon"
+                          (click)="removeDocument(form1,'vacantPlotCertificate', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <button class="btn btn-primary ml-1" (click)="fileDownload('vacantPlotCertificate',i)"
+                        *ngIf="form1.value.vacantPlotCertificate[i].docByteStream" type="button">
+                        <mat-icon class="">download</mat-icon>
+                      </button>
+                    </div>
+                    <div
+                      *ngIf="(form1.value.vacantPlotCertificate[i]['docByteStream'] === '') && fileNotFound ">
+                      <span class="text-danger ml-2"><small>Please Upload file</small> </span>
+                    </div>
+                    <div
+                      *ngIf="(form1.value.vacantPlotCertificate[i]['docByteStream'] === null) && fileSizeValidate ">
+                      <span class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- [disabled]="form1.invalid" -->
+          <div class="col-md-12 text-center mt-1 mb-4">
+            <button mat-raised-button color="none" (click)="preStep()" type="button" class="me-3">Back</button>
+            <button mat-raised-button color="primary" type="submit">Next</button>
+          </div>
+        </form>
+      </mat-tab>
+
+
+      <mat-tab label="Part 2" [disabled]="spinerLoader || form2disable">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="form2" (ngSubmit)="form2Submit()">
+              <div class="professional-details container user-details my-5">
+                <div class="row mt-2">
+                  <mat-label class="col-lg-5 col-12 mt-2">
+                    Remarks / additional information <span class="text-danger">*</span>-
+                  </mat-label>
+                  <div class="col-lg-7 col-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea">
+                      <mat-label>Remarks </mat-label>
+                      <textarea matInput placeholder="Max 200 characters" formControlName="remarks"
+                        maxlength="200"></textarea>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                <mat-label class="col-12 col-lg-12 ">
+                  Required Drawing/document for CIF NOC(.pdf/.dwg)*
+                </mat-label>
+                <div formArrayName="docDetails" class="col-12 mt-3"
+                    *ngFor="let otherDocument of getListValues(form2,'docDetails').controls; index as i">
+                    <div [formGroupName]="i" class="row">
+                      
+                      <div class="col-xl-7 col-lg-12 col-sm-12 col-12">
+                        <div class="row">
+                          <div class="col-sm-5 col-12 mt-2">
+                            <mat-label>Document Type</mat-label>
+                            <mat-form-field appearance="fill">
+                              <mat-select (selectionChange)="selectOption($event)" 
+                                panelClass="dropdownWidth" placeholder="Select"
+                                formControlName="docContentType" required>
+                                <mat-option *ngFor="let type of documentType"  [disabled]="type.isDisabled" [value]="type.value">{{
+                                  type.viewValue
+                                  }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <span *ngIf="form2.value.docDetails.length-1 == i && errorMessage !== ''" class="text-danger ml-2" style="white-space: nowrap;"><small>{{errorMessage}}</small> </span>
+                          </div>
+
+                          <div class="col-sm-7 col-12 mt-2">
+                            <mat-label>Document Name</mat-label>
+                            <mat-form-field appearance="fill">
+                              <mat-label>File Name</mat-label>
+                              <input matInput placeholder="File Name" maxlength="40" 
+                                formControlName="docFileName" required>
+                            </mat-form-field>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-xl-5 col-lg-12 col-sm-12 col-12 mt-2">
+                        <mat-label>Document Upload</mat-label>
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload- .dwg/pdf</label>
+                          <input type="file" class="form-control " id="inputGroupFile3+{{i}}"
+                            (change)="uploadDocumentType($event,form2,'docDetails','DOCUMENT', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <span class="position-absolute add-row-icon" (click)="addMoreDocument(form2,'docDetails')"
+                            *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="position-absolute add-row-icon" (click)="removeDocument(form2,'docDetails', i)"
+                            *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div> 
+
+                        <span *ngIf="(form2.value.docDetails[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                        <span *ngIf="(form2.value.docDetails[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                        <span *ngIf="(form2.value.docDetails[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+
+                    </div>
+                </div>
+              </div>
+
+                <div class="row">
+                  <div class="col-md-12 my-3">
+                    <mat-card class="example-card">
+                      <mat-card-header>
+                        <mat-card-title>NOTE : This application shall be accompanied by the following documents:</mat-card-title>
+                      </mat-card-header>
+                      <mat-card-content class="mt-3">
+                        <ol>
+                          <li class="mb-2"> A flow chart of the manufacturing process supplemented by a description of process in its various stages. </li>
+                          <li class="mb-2"> Plans, in duplicate drawn to scale, showing:-
+                            <ol type="a">
+                              <li class="mb-2">The site of the factory and immediate surrounding including adjacent buildings and other structures, roads, drains etc., and</li>
+                              <li class="mb-2">The plan elevation and necessary cross sections of the various buildings, indicating all relevant details relating to the natural lighting, ventilation and means of escape, in case of fire. The plans shall also clearly indicate the position of the plant and machinery, aisles and passage ways;</li>
+                              </ol></li>
+                          <li class="mb-2">Such other particulates as the Chief Inspector may require</li>
+                        </ol>
+                      </mat-card-content>
+                    </mat-card>
+
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12 my-3">
+                    <mat-card class="example-card">
+                      <mat-card-header>
+                        <mat-card-title>The address of the competent authority </mat-card-title>
+                      </mat-card-header>
+                      <mat-card-content class="mt-3">
+                        <address>
+                          <span class="d-block">Chief Inspector of Factories</span>
+                         <span class="d-block">Labour Department, Govt. of NCT of Delhi</span>
+                          <span class="d-block">5 Shyam Nath Marg</span>
+                          <span class="d-block">New Delhi-110054</span>
+                          <span class="d-block">Phone No. - </span>
+                          <span class="d-block">Email Id - <a href="mailto:ciflab.delhi@nic.com">ciflab.delhi@nic.com</a></span>
+                        </address>
+                      </mat-card-content>
+                    </mat-card>
+
+                  </div>
+                </div>              
+
+                <div class="d-flex justify-content-end mt-3 mb-4">
+                  <button mat-raised-button color="none" (click)="preStep()" type="button" class="me-3">Back</button>
+                  <button mat-raised-button color="primary" type="submit">Submit</button>
+                </div>
+
+
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+
+    </mat-tab-group>
+  </div>
+</div>

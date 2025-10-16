@@ -1,0 +1,16 @@
+<mat-card *ngIf="modalData.id=='view-status'" style="padding: 0px; background-color: rgb(228, 245, 252) !important;">
+    <form>
+        <mat-card-header style="background-color: #001530; padding-bottom: 13px;">
+            <mat-card-title style="color: white;">{{modalData?.title}}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content style="padding-top: 3%;">
+            <div class="row mt-3">
+            <span class="text-danger"><b>Your registration is going to expire please renew before the due date.</b></span>
+            </div>
+        </mat-card-content>
+        <mat-card-actions align="end" style="margin-right: 28px; margin-bottom: 20px;">
+            <button *ngIf="checkExpiry" id="action" mat-button (click)="getClose()" style="margin-right: 30px;">Skip</button>
+            <button id="action" mat-button (click)="proceed()">Proceed</button>
+          </mat-card-actions>
+    </form>
+</mat-card>

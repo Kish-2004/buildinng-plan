@@ -1,0 +1,108 @@
+<div class="table-responsive table-responsive-lg dashboard">
+    <table mat-table [dataSource]="dataSource" (matSortChange)="sortChange($event)" matSort
+    class="mat-elevation-z8 table  custome-table dashboardTable ">
+
+    <!-- Position Column -->
+
+    <ng-container matColumnDef="SNo">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="SNo" class="header">
+        SNo
+      </th>
+      <td mat-cell *matCellDef="let element;let i = index;">
+        {{ (paginatorRef.pageIndex * paginatorRef.pageSize) + (i + 1) }}</td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="TempID">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="TempID" class="text-capitalize header">
+
+        Temp ID
+      </th>
+      <!-- <td mat-cell *matCellDef="let element"><a
+          [routerLink]="getRouterLink(element.moduleType, element.status, element.buildingPlanReqDetailGenId, element.obpRequestType, element.moduleName)"
+          
+          [queryParams]="{reqGenID: element.buildingPlanReqDetailGenId, reqId: element.buildingPlanReqDetailId, modID: element.moduleType}">
+          {{element.buildingPlanReqDetailId}}</a></td> -->
+          <!-- <td mat-cell *matCellDef="let element" (click)="setLink(element)">
+            <a [routerLink]="link" [queryParams]="queryParams">{{element.buildingPlanReqDetailId}}</a>
+          </td>   -->
+          <td mat-cell *matCellDef="let element" >
+            <a (click)="openDialog(element.tempId)" style="cursor: pointer;text-decoration: underline; color: blue;">{{element.tempId}}</a>
+          </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="OwnerType">
+      <th mat-header-cell *matHeaderCellDef sortActionDescription="OwnerType" class="text-capitalize header">
+        Owner Type
+      </th>
+      <td mat-cell *matCellDef="let element"> {{element.ownerType}} </td>
+    </ng-container>
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="OwnerName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="OwnerName"
+        class="text-capitalize header">
+        Owner Name
+      </th>
+      <td mat-cell *matCellDef="let element"> {{element.ownerName}} </td>
+    </ng-container>
+    <ng-container matColumnDef="Mobile">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Mobile"
+        class="text-capitalize header">
+       Mobile
+      </th>
+      <td mat-cell *matCellDef="let element"> {{element.mobileNum}} </td>
+    </ng-container>
+    <ng-container matColumnDef="Address">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Address" class="text-capitalize header">
+        Address
+      </th>
+      <td mat-cell *matCellDef="let element"> {{element.address}} </td>
+    </ng-container>
+
+
+    <!-- <ng-container matColumnDef="PlotArea">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="PlotArea" class="header">
+        Plot Area
+      </th>
+      <td mat-cell *matCellDef="let element"> {{element.plotArea}} </td>
+    </ng-container>
+    <ng-container matColumnDef="RiskCategory">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="RiskCategory"
+        class="text-capitalize header">
+        Risk Type
+      </th>
+      <td mat-cell *matCellDef="let element">{{element.riskType}} </td>
+    </ng-container>
+    <ng-container matColumnDef="RequestType">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="RequestType"
+        class="text-capitalize header">
+        Request Type
+      </th>
+      <td mat-cell *matCellDef="let element"> {{element.requestCategory}} </td>
+    </ng-container>
+    <ng-container matColumnDef="Status">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Status" class="text-capitalize header">
+        Status
+      </th>
+      <td mat-cell *matCellDef="let element">{{element.status}}</td>
+    </ng-container>
+    <ng-container matColumnDef="Created Date">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Created Date"
+        class="text-capitalize header">
+        Created Date
+      </th>
+     
+      <td mat-cell *matCellDef="let element">{{element.createdDtm| date: 'dd/MM/yyyy'}}</td>
+    </ng-container> -->
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  </div>
+  <!-- <mat-paginator [pageSizeOptions]="[5,10, 25, 50]" showFirstLastButtons #paginatorRef>
+  </mat-paginator> -->
+
+  <mat-paginator  [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons #paginatorRef>
+</mat-paginator>
+    

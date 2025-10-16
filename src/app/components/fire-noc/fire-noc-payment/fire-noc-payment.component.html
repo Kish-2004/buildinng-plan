@@ -1,0 +1,26 @@
+<div class="card pb-5">
+    <!-- *ngIf="this.allStoredData.seDeatils.requestType=='F'" -->
+    <!-- <div class="springLoader" *ngIf="spinerLoader">
+        <mat-spinner></mat-spinner>
+    </div> -->
+    <div class="card-header d-flex justify-content-between">
+        <span>Fire Noc Dashboard</span>
+        <!-- <span>User-ID : {{loginId}}</span> -->
+    </div>
+    <div class="card-body user-custome-tabs customeForms  noc-dashboard">
+        <mat-tab-group dynamicheight class="custome-main-tabs">
+            <mat-tab label="Application Form">
+                <div class="professional-details user-details">
+                  <!-- <app-fire-noc-view (getRegistrationStatus)="paymentStatus($event)"></app-fire-noc-view> -->
+                  <app-fire-noc-view ></app-fire-noc-view>
+                </div>
+            </mat-tab>
+            <!-- *ngIf="getPaymentStatus" -->
+            <mat-tab *ngIf="getPaymentStatus"   label="Payment">
+                <div class="professional-details user-details">
+                    <app-fire-noc-payment-form></app-fire-noc-payment-form>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>

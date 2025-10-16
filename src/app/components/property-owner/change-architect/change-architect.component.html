@@ -1,0 +1,117 @@
+<!-- Aman -- Start -->
+<mat-card *ngIf="modalData.id === 'view-status' || modalData.id === 'temp'" style="padding: 0px;" class="architect-card">
+  <mat-card-header class="card-header">
+    <mat-card-title style="color: white;">Change Architect</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="card-content">
+    <div class="row mb-5">
+      <h3 class="heading-title">Architect's Personal Details</h3>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Name of the Architect <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Name of the Architect" [value]="archName || 'NA'" disabled>
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>COA Registration No. <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="COA Registration No." [value]="architectLoginId || 'NA'" disabled>
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Mobile Number" [value]="archDetail?.mobileNo || 'NA'" disabled>
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Email <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Email" [value]="archDetail?.email || 'NA'" disabled>
+        </mat-form-field>
+      </div>
+    </div>
+    <button mat-raised-button class="me-2" type="button" (click)="updateArch()">Change Architect</button>
+    <div class="pt-3" *ngIf="changeArch">
+      <form [formGroup]="archiectDetailsForm" (ngSubmit)="modalData.id === 'view-status' ? archiectDetailSubmit() : archiectTempDetailSubmit()">
+        <div class="container">
+          <h2><strong>Professional Personal Details</strong></h2>
+          <hr>
+          <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Select Professional</mat-label>
+                <mat-select formControlName="architectNo" (selectionChange)="changeArchitectDetail($event)">
+                  <mat-select-filter [array]="clubbedProfiles" (filteredReturn)="filteredArchitect = $event"></mat-select-filter>
+                  <mat-option *ngFor="let i of filteredArchitect" [disabled]="i[0] === architectLoginId" [value]="i">{{i}}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Name of the Professional</mat-label>
+                <input matInput name="nameArchitect" id="nameArchitect" placeholder="Should be less than 50 characters"
+                       appUppercaseInput formControlName="nameArchitect" readonly>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>COA Registration Number</mat-label>
+                <input matInput name="COARegistrationNo" id="COARegistrationNo"
+                       placeholder="Should be less than 50 characters" appUppercaseInput
+                       formControlName="COARegistrationNo" readonly>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Validation</mat-label>
+                <input matInput name="Validation" placeholder="Should be less than 50 characters"
+                       appUppercaseInput formControlName="validation" readonly>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Mobile Number</mat-label>
+                <input matInput placeholder="Should be a valid number" formControlName="mobileNumberArchitect" readonly>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Landline Number</mat-label>
+                <input matInput placeholder="Should be a valid number" formControlName="landLineNo" readonly>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Email ID</mat-label>
+                <input matInput type="email" placeholder="Email - abc@gmail.com" maxlength="50"
+                       formControlName="emailIdArchitect" readonly>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Alternate Email ID</mat-label>
+                <input matInput type="email" placeholder="Email - abc@gmail.com" maxlength="50"
+                       formControlName="alternateEmail" readonly>
+              </mat-form-field>
+            </div>
+            <div class="col-xxl-6 col-lg-12 col-12">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Address</mat-label>
+                <textarea matInput formControlName="address"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 text-center mt-1">
+          <button mat-raised-button class="me-2" type="button" (click)="cancel()">Cancel</button>
+          <button mat-raised-button color="primary" type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </mat-card-content>
+  <mat-card-actions align="end" class="card-actions">
+    <button id="action" mat-button (click)="getClose()">CLOSE</button>
+  </mat-card-actions>
+</mat-card>
+<!-- Aman -- End -->

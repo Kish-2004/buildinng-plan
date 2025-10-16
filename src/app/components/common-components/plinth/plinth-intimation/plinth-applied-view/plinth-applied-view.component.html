@@ -1,0 +1,119 @@
+
+<div *ngIf="plinthInspectionViewData && plinthInspectionViewData.appendixDoc !== null" class="inspection-header mb-3">
+  <h3 class="heading-title py-2">Plinth Inspection Documents</h3>
+  <div class="customeForms row pt-3 px-2">
+
+    <div class="col-lg-6 col-12 pb-4">    
+      <h3><strong>Upload form C1</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-11">
+            <div class="d-flex align-items-center mb-2">
+              <div class="w-100 long-text-break">
+                {{ plinthInspectionViewData?.appendixDoc.docFileName}}
+              </div>
+              <a (click)="downloadFile(plinthInspectionViewData?.appendixDoc.docFileName, plinthInspectionViewData?.appendixDoc.docUUID)">
+                <button class="btn btn-primary ms-2 download">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12 pb-4">
+      <h3><strong>Upload building plans indicating Plinth Constructed duly signed by owner and licensed
+          professional</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-11">
+          <div class="d-flex align-items-center mb-2">
+            <div class="w-100 long-text-break">
+              {{ plinthInspectionViewData?.plinthLevelDoc.docFileName}}
+            </div>
+            <a (click)="downloadFile(plinthInspectionViewData?.plinthLevelDoc.docFileName, plinthInspectionViewData?.plinthLevelDoc.docUUID)">
+              <button class="btn btn-primary ms-2 download">
+                <mat-icon class="">download</mat-icon>
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12 pb-4">
+      <h3><strong>Upload Building Photographs with setback Details</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">
+        <div class="col-md-11">
+          <ng-container *ngFor="let photograph of plinthInspectionViewData?.buildingPhotosDocList; index as i">
+            <div class="d-flex align-items-center mb-4">
+              <div class="w-100 long-text-break">
+                {{ photograph.docFileName}}
+              </div>
+              <a (click)="downloadFile(photograph.docFileName, photograph.docUUID)">
+                <button class="btn btn-primary ms-2 download">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </ng-container>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12 pb-4">
+      <h3><strong>Copy of Sanction Plan</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">      
+          <div class="col-md-11">
+            <div class="d-flex align-items-center mb-2">
+              <div class="w-100 long-text-break">
+                {{ plinthInspectionViewData?.sactionPlanDoc.docFileName}}
+              </div>
+              <a (click)="downloadFile(plinthInspectionViewData?.sactionPlanDoc.docFileName, plinthInspectionViewData?.sactionPlanDoc.docUUID)">
+                <button class="btn btn-primary ms-2 download">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </div>
+
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-12 pb-4">
+      <h3><strong>Copy of Sanction letter</strong><span class="text-danger"> *</span> </h3>
+      <div class="row">      
+        <div class="col-md-11">
+          <div class="d-flex align-items-center mb-2">
+            <div class="w-100 long-text-break">
+              {{ plinthInspectionViewData?.sanctionLetterDoc.docFileName}}
+            </div>
+            <a (click)="downloadFile(plinthInspectionViewData?.sanctionLetterDoc.docFileName, plinthInspectionViewData?.sanctionLetterDoc.docUUID)">
+              <button class="btn btn-primary ms-2 download">
+                <mat-icon class="">download</mat-icon>
+              </button>
+            </a>
+          </div>
+        </div>
+
+    </div>
+      <!-- <div class="row">
+
+        <div class="col-md-11">
+          <div class="d-flex align-items-center mb-2">
+            <div class="w-100 long-text-break">
+              {{ plinthInspectionViewData?.sanctionLetterDoc.docFileName}}
+            </div>
+            <a (click)="downloadFile(plinthInspectionViewData?.sanctionLetterDoc.docFileName, plinthInspectionViewData?.sanctionLetterDoc.docUUID)">
+              <button class="btn btn-primary ms-2 download">
+                <mat-icon class="">download</mat-icon>
+              </button>
+            </a>
+          </div>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+
+</div>

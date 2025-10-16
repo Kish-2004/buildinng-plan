@@ -1,0 +1,241 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+  <p class="ml-4 mt-2"> Loading...</p>   
+</div>
+<div class="card">
+ <div class="card-body user-custome-tabs customeForms  noc-dashboard">
+    <mat-tab-group dynamicheight class="custome-main-tabs mt-0">
+      <mat-tab label="Plan Released Request">
+        <div class="professional-details user-details mt-3">        
+          <span class="mb-4">
+            <span *ngIf="moduleTypes == 3">
+              <app-upto-release (riskType)="riskType($event)"></app-upto-release> 
+            </span>
+            
+            <span *ngIf="moduleTypes == 4 || moduleTypes == 8">
+              <app-sanction-release (riskType)="riskType($event)"></app-sanction-release> 
+            </span>
+          </span>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Plinth Intimation">
+        <div class="professional-details user-details pb-5 pt-3">      
+            <form [formGroup]="plinthInsrtionForm" (ngSubmit)="plinthFoemOneSubmit()">
+              <div class="row">
+                <div class="col-lg-6 mt-3 d-flex justify-content-between">
+                 <strong>Upload form C1 <span class="text-danger">*</span></strong> 
+                 
+                <button 
+                (click)="downloadFile(getRiskType ?'InspectionReportUptoPlinthLevel':'IntimationOfCompletion', 'docx')"
+                  type = "button" class="btn btn-primary ml-1 download align-self-start">
+                  <mat-icon>download</mat-icon>
+                </button>
+                </div>
+                <div class="col-lg-6">   
+                    <div class="row">  
+                      <div formArrayName="plinthConeForm" class="col-12 mt-3"
+                      *ngFor="let otherDocument of getListValues(plinthInsrtionForm, 'plinthConeForm').controls; index as i">  
+                      <!-- <pre>{{plinthInsrtionForm.value.plinthConeForm[i] | json}}</pre>    -->
+                        <div [formGroupName]="i" class="row"> 
+                          <div class="col-12">                            
+                            <div class="d-flex align-items-start">
+                              <div class="input-group custom-upload-file-button position-relative">
+                                <label class="input-group-text" for="inputGroupFile5+{{i}}">Upload-pdf</label>
+                                <input accept=".pdf" type="file" class="form-control " id="inputGroupFile5+{{i}}"  
+                                (change)="uploadFile($event, plinthInsrtionForm, 'plinthConeForm', i,'appendix')">
+                                <input type="hidden" name="docFileName" formControlName="docFileName">
+                                <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                              </div>
+                              <button (click)="FileDownload(plinthInsrtionForm.value.plinthConeForm[i]['docFileName'], plinthInsrtionForm.value.plinthConeForm[i]['docUUID'])" class="btn btn-primary py-2 ml-1"
+                                *ngIf="plinthInsrtionForm.value.plinthConeForm[i].docUUID" type="button">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                            <span *ngIf="(plinthInsrtionForm.value.plinthConeForm[i]['docUUID']  === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.plinthConeForm[i]['docByteStream']  === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.plinthConeForm[i]['docByteStream']  === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>  
+
+                          </div>           
+                        </div>
+                      </div>
+                    </div>      
+                </div>
+               </div>
+
+              <div class="row">
+                <div class="col-lg-6 pt-4">
+                 <strong>Upload building plans indicating Plinth Constructed duly signed by owner and licensed professional </strong> <span class="text-danger">*</span>
+                </div>
+                <div class="col-lg-6">   
+                    <div class="row">  
+                      <div formArrayName="buildingPlans" class="col-12 mt-3"
+                      *ngFor="let otherDocument of getListValues(plinthInsrtionForm, 'buildingPlans').controls; index as i">  
+                        <div [formGroupName]="i" class="row"> 
+                          <div class="col-12">                            
+                            <div class="d-flex align-items-start">
+                              <div class="input-group custom-upload-file-button position-relative">
+                                <label class="input-group-text" for="inputGroupFile1+{{i}}">Upload-pdf</label>
+                                <input accept=".pdf" #myInputVariable type="file" class="form-control " id="inputGroupFile1+{{i}}"  
+                                (change)="uploadFile($event, plinthInsrtionForm, 'buildingPlans', i,'plinth')">
+                                <input type="hidden" name="docFileName" formControlName="docFileName">
+                                <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                              </div>
+                              <button (click)="FileDownload(plinthInsrtionForm.value.buildingPlans[i]['docFileName'], plinthInsrtionForm.value.buildingPlans[i]['docUUID'])" class="btn btn-primary py-2 ml-1"
+                                *ngIf="plinthInsrtionForm.value.buildingPlans[i].docUUID" type="button">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                            <span *ngIf="(plinthInsrtionForm.value.buildingPlans[i]['docUUID']  === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.buildingPlans[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.buildingPlans[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span> 
+                          </div>           
+                        </div>
+                      </div>
+                    </div>      
+                </div>
+               </div>
+              <div class="row">
+                <div class="col-lg-6 pt-4">
+                 <strong>Upload Building Photographs with setback Details </strong><span class="text-danger">*</span> 
+                </div>
+                <div class="col-lg-6">   
+                    <div class="row">  
+                      <div formArrayName="buildingPhotographs" class="col-12 mt-3"
+                      *ngFor="let otherDocument of getListValues(plinthInsrtionForm, 'buildingPhotographs').controls; index as i">  
+                        <div [formGroupName]="i" class="row"> 
+                          <div class="col-12">                            
+                            <div class="d-flex align-items-start">
+                              <div class="input-group custom-upload-file-button position-relative">
+                                <label class="input-group-text" for="inputGroupFile2+{{i}}">Upload-pdf</label>
+                                <input accept=".pdf" type="file" class="form-control " id="inputGroupFile2+{{i}}"  
+                                (change)="uploadFile($event, plinthInsrtionForm, 'buildingPhotographs', i,'photos')">
+                                <input type="hidden" name="docFileName" formControlName="docFileName">
+                                <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                                <span class="position-absolute add-row-icon"  *ngIf="plinthInsrtionForm.value.buildingPhotographs[i].docUUID && i<=0" (click)="addMoreDocument(plinthInsrtionForm,'buildingPhotographs')">
+                                  <mat-icon class="darkIcon">add</mat-icon>
+                                </span>
+                                <span class="position-absolute remove-row-icon ABC" *ngIf="plinthInsrtionForm.value.buildingPhotographs[i].docFileName && i == 0 " (click)="removeDocument('buildingPhotographs', i)">
+                                  <mat-icon class="darkIcon" >close</mat-icon>
+                                </span>
+                                <span class="position-absolute add-row-icon DEF" *ngIf="i>0" (click)="removeDocument('buildingPhotographs', i)">
+                                  <mat-icon class="darkIcon">close</mat-icon>
+                                </span>
+                              </div>
+                              <button (click)="FileDownload(plinthInsrtionForm.value.buildingPhotographs[i]['docFileName'], plinthInsrtionForm.value.buildingPhotographs[i]['docUUID'])" class="btn btn-primary py-2 ml-1"
+                                *ngIf="plinthInsrtionForm.value.buildingPhotographs[i].docUUID" type="button">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                            <span *ngIf="(plinthInsrtionForm.value.buildingPhotographs[i]['docUUID'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.buildingPhotographs[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.buildingPhotographs[i]['docByteStream']  === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>  
+
+                          </div>           
+                        </div>
+                      </div>
+                    </div>      
+                </div>
+               </div>
+
+               <div class="row">
+                <div class="col-lg-6 pt-4">
+                 <strong>Copy of Sanction Plan </strong><span class="text-danger">*</span> 
+                </div>
+                <div class="col-lg-6">   
+                    <div class="row">  
+                      <div formArrayName="sanctionPlan" class="col-12 mt-3"
+                      *ngFor="let otherDocument of getListValues(plinthInsrtionForm, 'sanctionPlan').controls; index as i">  
+                        <div [formGroupName]="i" class="row"> 
+                          <div class="col-12">                            
+                            <div class="d-flex align-items-start">
+                              <div class="input-group custom-upload-file-button position-relative">
+                                <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload-pdf</label>
+                                <input accept=".pdf" type="file" class="form-control " id="inputGroupFile3+{{i}}"  
+                                (change)="uploadFile($event, plinthInsrtionForm, 'sanctionPlan', i,'sanction Plan')">
+                                <input type="hidden" name="docFileName" formControlName="docFileName">
+                                <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                              </div>
+                              <button (click)="FileDownload(plinthInsrtionForm.value.sanctionPlan[i]['docFileName'], plinthInsrtionForm.value.sanctionPlan[i]['docUUID'])" class="btn btn-primary py-2 ml-1"
+                                *ngIf="plinthInsrtionForm.value.sanctionPlan[i].docUUID" type="button">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                            <span *ngIf="(plinthInsrtionForm.value.sanctionPlan[i]['docUUID']  === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.sanctionPlan[i]['docByteStream']  === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.sanctionPlan[i]['docByteStream']  === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>  
+
+                          </div>           
+                        </div>
+                      </div>
+                    </div>      
+                </div>
+               </div>
+
+               <div class="row">
+                <div class="col-lg-6 pt-4">
+                 <strong>Copy of Sanction letter </strong><span class="text-danger">*</span> 
+                </div>
+                <div class="col-lg-6">   
+                    <div class="row">  
+                      <div formArrayName="sanctionLetter" class="col-12 mt-3"
+                      *ngFor="let otherDocument of getListValues(plinthInsrtionForm, 'sanctionLetter').controls; index as i">  
+                        <div [formGroupName]="i" class="row"> 
+                          <div class="col-12">                            
+                            <div class="d-flex align-items-start">
+                              <div class="input-group custom-upload-file-button position-relative">
+                                <label class="input-group-text" for="inputGroupFile4+{{i}}">Upload-pdf</label>
+                                <input accept=".pdf" type="file" class="form-control " id="inputGroupFile4+{{i}}"  
+                                (change)="uploadFile($event, plinthInsrtionForm, 'sanctionLetter', i,'sanction Letter')">
+                                <input type="hidden" name="docFileName" formControlName="docFileName">
+                                <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                              </div>
+                              <button (click)="FileDownload(plinthInsrtionForm.value.sanctionLetter[i]['docFileName'], plinthInsrtionForm.value.sanctionLetter[i]['docUUID'])" class="btn btn-primary py-2 ml-1"
+                                *ngIf="plinthInsrtionForm.value.sanctionLetter[i].docUUID" type="button">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+
+                            <span *ngIf="(plinthInsrtionForm.value.sanctionLetter[i]['docUUID']  === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.sanctionLetter[i]['docByteStream']  === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(plinthInsrtionForm.value.sanctionLetter[i]['docByteStream']  === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>  
+
+                          </div>           
+                        </div>
+                      </div>
+                    </div>      
+                </div>
+               </div>
+
+               <div class="d-flex justify-content-end mt-4 my-3">
+                <button  (click)="clearForm($event, plinthInsrtionForm)"mat-raised-button color="basic" type="button" 
+                  class="mr-3">Clear</button>
+                <button mat-raised-button color="primary" type="submit">Submit</button>
+              </div>
+            </form>
+            <p class="text-danger font-weight-bold">Notes:- The max file size should be less then 5MB.</p>
+        
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+
+
+  </div>
+
+
+  <!-- <app-upto-release></app-upto-release> -->
+
+  <!-- <div class="container">
+    <div class="card">
+        <div class="bg-dark text-white card-header py-2">
+          <div class="d-flex align-items-center justify-content-between">
+            <h1 class="m-0">Intimation for plinth</h1>         
+          </div>
+        </div>
+    </div>
+    <div class="card-body py-2">
+     
+       
+    </div>
+</div> -->

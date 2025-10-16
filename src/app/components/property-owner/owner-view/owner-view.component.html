@@ -1,0 +1,303 @@
+<div class="margin-bottom-90" *ngIf="showHeaderAndFooter">
+    <app-loginHeader></app-loginHeader>
+</div>
+
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+</div>
+
+<div class="card position-relative">
+    <div class="professional-details user-details pb-5">
+        <div class="container pb-5">
+            <div class="row border rounded">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col-sm-6 col-12">
+                            <p class="m-0">Registration Details</p>
+                        </div>
+                        <div class="col-sm-6 col-12 text-sm-end">
+                            <p class="m-0">Login ID:- {{loginId}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body my-4 registrationForm">
+                    <h2><strong>Personal Details</strong></h2>
+                    <hr>
+                    <div class="row">
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Salutation <span class="text-danger">*</span></mat-label>
+                                <select matNativeControl [disabled]="true">
+                                    <option>
+                                        {{allStoredData?.['cmnOwnwerPersonalDetails']['salutation'] || 'NA'}}</option>
+                                </select>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>First name <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="allStoredData?.['cmnOwnwerPersonalDetails']['firstName'] || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Middle name </mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="allStoredData?.['cmnOwnwerPersonalDetails']['middleName'] || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Last name <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="allStoredData?.['cmnOwnwerPersonalDetails']['lastName'] || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Landline Number</mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="allStoredData?.['cmnOwnwerPersonalDetails']['landlineNo'] || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="allStoredData?.['cmnOwnwerPersonalDetails']['mobileNumber'] || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Email <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="allStoredData?.['cmnOwnwerPersonalDetails']['emailId'] || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Alternate Email</mat-label>
+                                <input matInput placeholder="Alternate Email"
+                                    [value]="allStoredData?.['cmnOwnwerPersonalDetails']['altEmailId'] || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" >
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Photograph <span class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Photograph</mat-label>
+                                        <input matInput placeholder="Photograph"
+                                            [value]="allStoredData?.['Documents']['photoGraph']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoGraph']?.fileName, allStoredData?.['Documents']['photoGraph']['docUuid'], allStoredData?.['Documents']['photoGraph']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['photoGraph']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoGraph']?.fileName, allStoredData?.['Documents']['photoGraph']['docUuid'], allStoredData?.['Documents']['photoGraph']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-xxl-4 col-xl-6 col-lg-6  my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Document Name</mat-label>
+                                        <input matInput placeholder="Document Name"
+                                            [value]="allStoredData?.['Documents']['aadharCard']?.docName" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-4 col-xl-6 col-lg-6 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Aadhar Number</mat-label>
+                                        <input matInput placeholder="Aadhar Number"
+                                            [value]="allStoredData?.['cmnOwnwerPersonalDetails']['aadharNumber']" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12">
+                                    <div class="d-flex">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>File Name</mat-label>
+                                            <input matInput placeholder="File Name"
+                                                [value]="allStoredData?.['Documents']['aadharCard']?.fileName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['aadharCard']?.fileName, allStoredData?.['Documents']['aadharCard']['docUuid'], allStoredData?.['Documents']['aadharCard']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12" >
+                            <div class="row">
+                                <div class="col-xxl-4 col-xl-6 col-lg-6  my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Document Name</mat-label>
+                                        <input matInput placeholder="Document Name"
+                                            [value]="allStoredData?.['Documents']['pancard']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-4 col-xl-6 col-lg-6 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>PAN Number</mat-label>
+                                        <input matInput placeholder="PAN Number"
+                                            [value]="allStoredData?.['cmnOwnwerPersonalDetails']['pancard']" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12">
+                                    <div class="d-flex">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>File Name</mat-label>
+                                            <input matInput placeholder="File Name"
+                                                [value]="allStoredData?.['Documents']['pancard']?.fileName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['pancard']?.fileName, allStoredData?.['Documents']['pancard']['docUuid'], allStoredData?.['Documents']['pancard']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="py-2 px-3 border rounded text-justify shadow rounded">
+                        <h2><strong>Residential Address:</strong></h2>
+                        <hr>
+                        <div class="row mt-3">
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line1"
+                                        [value]="(allStoredData?.['residentialAddress']['address1']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line2"
+                                        [value]="(allStoredData?.['residentialAddress']['address2']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>City <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="City"
+                                        [value]="(allStoredData?.['residentialAddress']['city']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Pin Code"
+                                        [value]="(allStoredData?.['residentialAddress']['pin']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>State <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="State"
+                                        [value]="(allStoredData?.['residentialAddress']['state'])|| 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <h2><strong>Official Address:</strong></h2>
+                        <hr>
+                        <div class="row mt-3">
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line1"
+                                        [value]="(allStoredData?.['officialAddress']['address1']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line2"
+                                        [value]="(allStoredData?.['officialAddress']['address2']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>City <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="City"
+                                        [value]="(allStoredData?.['officialAddress']['city']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Pin Code"
+                                        [value]="(allStoredData?.['officialAddress']['pin']) || 'NA'" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>State <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="State"
+                                        [value]="(allStoredData?.['officialAddress']['state']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div *ngIf="showHeaderAndFooter">
+    <app-footer></app-footer>
+</div>

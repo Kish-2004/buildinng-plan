@@ -1,0 +1,67 @@
+// .myInput {
+//     height: 40px !important;
+//     padding: 10px !important;
+//   }
+//   mat-form-field{
+//     width: 100%!important;
+//     height: 78px;
+// }
+// .white-icon svg {
+//     fill: white;
+// }
+
+// :host {
+//     .mat-tab-group {
+//         flex-direction: row;
+//     }
+//     .mat-tab-header{
+//         background-color: blue;
+//     }
+//     .mat-tab-labels {
+//         flex-direction: column;
+//         background-color: blue;
+//     }
+// }
+// .card-header{
+//     font-size: 16px;
+//     font-weight: 500;
+//     background-color: #17263a;
+//     color: #fff;
+// }
+// .text-danger{
+//     color: red;
+// }
+// .custom-upload-file-button {
+//     height: 50px;
+// 	input[type="file"] {
+//         height: inherit;
+//         padding-top: 10px;
+// 		margin-left: -2px !important;
+// 		&::-webkit-file-upload-button {
+// 			display: none;
+// 		}
+// 		&::file-selector-button {
+// 			display: none;
+// 		}
+// 	}
+// }
+// .add-row-icon {
+//     right: -35px;
+//     top: 15px;
+//     cursor: pointer;
+//     &.right-0{
+//         right: 0px;        
+//     }
+// }
+.success-green-icon{
+    color: green !important;
+}
+
+// <!-- Aman -- Start -->
+.custom-header {
+  color: #ffffff;
+  font-weight: 500;
+  background-color: transparent !important; 
+  text-decoration: none !important;
+}
+// <!-- Aman -- End -->

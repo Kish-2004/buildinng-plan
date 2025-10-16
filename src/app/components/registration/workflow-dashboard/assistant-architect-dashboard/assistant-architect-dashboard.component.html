@@ -1,0 +1,1811 @@
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+</div>
+
+<div class="card position-relative mb-4">
+    
+    <div class="professional-details user-details pb-5">
+        
+        <div class="card-header">
+            <div class="row align-items-center">
+                <div class="col-sm-6 col-12">
+                    <p class="m-0">Registration Details</p>
+                </div>
+                <div class="col-sm-6 col-12 text-sm-end">
+                    <p class="m-0">Login ID:- {{loginId}}</p>
+                </div>
+            </div>
+        </div>
+        <form [formGroup]="SEDocumentForm">
+        <div class="card-body my-4">
+            <h2><strong>Personal Details</strong></h2>
+            <hr>
+            <div class="row">
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Salutation <span class="text-danger">*</span></mat-label>
+                        <select matNativeControl [disabled]="true">
+                            <!-- <option >{{(allStoredData?.['seDeatils']['salutation']) || 'NA'}}</option> -->
+                            <option>{{isSEUser?(allStoredData?.['seDeatils']['salutation']):(allStoredData?.['AES Deatils ']['firstName'].substring(0,4)) || 'NA'}}</option>
+                        </select>
+                    </mat-form-field>
+                </div>
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>First name <span class="text-danger">*</span></mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="(isSEUser?(allStoredData?.['seDeatils']['firstName']) : (allStoredData?.['AES Deatils ']['firstName'].substring(4))) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Middle name <span class="text-danger">*</span></mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="(isSEUser?(allStoredData?.['seDeatils']['middleName']) : (allStoredData?.['AES Deatils ']['middleName'])) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Last name <span class="text-danger">*</span></mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="(isSEUser?(allStoredData?.['seDeatils']['lastName']) : (allStoredData?.['AES Deatils ']['lastName'])) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Relation Type <span class="text-danger">*</span></mat-label>
+                        <select matNativeControl [disabled]="true">
+                            <option>{{isSEUser?(allStoredData?.['seDeatils']['relation']) : (allStoredData?.['AES Deatils ']['relationOf']) || 'NA'}}</option>
+                        </select>
+                    </mat-form-field>
+                </div>
+
+
+
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Son of/Wife of/Daughter of <span class="text-danger">*</span></mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="isSEUser?(allStoredData?.['seDeatils']['relationName']) : (allStoredData?.['AES Deatils ']['relation']) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Date of Birth <span class="text-danger">*</span></mat-label>
+                        <input matInput placeholder="Date of Birth"
+                            [value]="isSEUser?(allStoredData?.['seDeatils']['birthDate']) : (allStoredData?.['AES Deatils ']['birthDate']) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Landline Number</mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="isSEUser?(allStoredData?.['seDeatils']['landlineNo']) : (allStoredData?.['AES Deatils ']['landlineNo'])  || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="isSEUser?(allStoredData?.['seDeatils']['mobileNo']) : (allStoredData?.['AES Deatils ']['mobileNo']) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Email <span class="text-danger">*</span></mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="isSEUser?(allStoredData?.['seDeatils']['emailId']) : (allStoredData?.['AES Deatils ']['emailId']) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+                <div class="col-xxl-4 col-xl-4 col-sm-6 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Alternate Email</mat-label>
+                        <input matInput placeholder="First name"
+                            [value]="isSEUser?(allStoredData?.['seDeatils']['altEmailId']) : (allStoredData?.['AES Deatils ']['altEmailId']) || 'NA'" [disabled]="true">
+                    </mat-form-field>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <h3 class="mb-2 font-weight-bold">Aadhar Card <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="py-2 px-3 border rounded text-justify shadow rounded">
+                        <div class="row">
+                            <div  *ngIf="!isRenewal" class="col-xl-6 col-md-6 col-sm-4 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Document Name</mat-label>
+                                    <input matInput placeholder="Document Name"
+                                        [value]="isSEUser?(allStoredData?.['Documents']['Aadhar']?.docName):(allStoredData?.['Documents']['eadhaar']?.docName)" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div *ngIf="isRenewal" class="col-xl-6 col-md-6 col-sm-4 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Document Name</mat-label>
+                                    <input matInput placeholder="Document Name"
+                                        [value]="isSEUser?(allStoredData?.['Documents']['Aadhar']?.docName):(allStoredData?.['Documents']['eadharCard']?.docName)" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            
+
+                            <div class="col-xl-6 col-md-6 col-sm-8 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Aadhar Number</mat-label>
+                                    <input matInput placeholder="Aadhar Number"
+                                        [value]="isSEUser?(allStoredData?.['seDeatils']['aadharNumber']):(allStoredData?.['AES Deatils ']['aadharNumber'])" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-12">
+
+                                <div *ngIf="allStoredData?.['Documents']['Aadhar'] || allStoredData?.['Documents']['eadhaar']"  class="row">
+                                    <div class="col-xl-6 col-12 my-2">
+  <div class="row align-items-center mt-2 gx-2 gy-2">
+
+    <!-- Aman -- Start -->
+    <!-- File Info & Upload Date -->
+    <div class="col-md-7 col-12">
+      <div class="w-100 long-text-break">
+       <span class="text-primary fw-semibold d-block text-truncate">File Name: 
+    {{ isSEUser ? allStoredData?.['Documents']['Aadhar']?.fileName : allStoredData?.['Documents']['eadhaar']?.fileName }}
+  </span>
+        <span class="no-wrap-text small text-muted">
+          Uploaded On: 
+          {{ allStoredData?.['Documents']?.['eadhaar']?.createdDtm?.split('T')[0] || 
+             allStoredData?.['Documents']?.['Aadhar']?.createdDtm?.split('T')[0] }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+      <!-- Preview Button -->
+      <button mat-raised-button color="accent" type="button"
+              (click)="viewDocument($event,
+                isSEUser ? allStoredData?.['Documents']['Aadhar']?.docUuid : allStoredData?.['Documents']['eadhaar']?.docUuid,
+                allStoredData?.['Documents']['eadhaar']?.docType)">
+        <mat-icon>visibility</mat-icon>
+        Preview
+      </button>
+
+      <!-- Download Button -->
+      <button mat-raised-button color="primary" type="button"
+              (click)="downloadPdfFile($event,
+                isSEUser ? allStoredData?.['Documents']['Aadhar']?.fileName : allStoredData?.['Documents']['eadhaar']?.fileName,
+                isSEUser ? allStoredData?.['Documents']['Aadhar']?.docUuid : allStoredData?.['Documents']['eadhaar']?.docUuid,
+                allStoredData?.['Documents']['eadhaar']?.docType)">
+        <mat-icon>download</mat-icon>
+        Download
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Aman -- End -->
+                                    <div *ngIf="showVerificationByEadhar && !isRenewal" class="col-xl-6 my-2 col-12">
+                                        <div class="row">
+                                            <div class="col-md-4 col-sm-6 col-12">
+                                                <mat-form-field appearance="fill">
+                                                    <mat-label>Document Type</mat-label>
+                                                    <mat-select formControlName="aadharDocumentType" (selectionChange)="onChangeDocument()">
+                                                        <mat-option *ngFor="let i of fileType"  [value]="i.value">{{
+                                                            i.viewValue
+                                                            }}</mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                            <div class="col-md-8 col-12">
+                                                <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                                    <mat-label>Remarks</mat-label>
+                                                    <textarea placeholder="Max 1000 characters" maxlength="1000"
+                                                        matInput autosize rows="1" formControlName="aadharDocumentRemark"></textarea>
+                                                </mat-form-field>
+                                                <span *ngIf="allStoredData?.['Documents']?.['eadhaar']?.rejectionRemarks || allStoredData?.['Documents']?.['Aadhar']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                                    <small>{{allStoredData?.['Documents']?.['eadhaar']?.rejectionRemarks || allStoredData?.['Documents']?.['Aadhar']?.rejectionRemarks}}</small>
+                                                  </span>
+                                                  <!-- <span *ngIf="allStoredData?.['Documents']?.['Aadhar']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                                    <small>{{allStoredData?.['Documents']?.['eadhaar']?.rejectionRemarks}}</small>
+                                                  </span> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="isRenewal" class="row">
+                                    <!-- Aman -- Start -->
+                                    <!-- First column for the document name and download button -->
+                                    <div class="col-xl-6 col-12 my-2">
+  <div class="row align-items-center gx-2 gy-2 mt-2">
+    
+    <!-- File name & upload date -->
+    <div class="col-md-7 col-12">
+      <div class="w-100 long-text-break">
+        <!-- File Name (non-clickable) -->
+        <span class="text-primary fw-semibold d-block text-truncate">
+          {{ isSEUser 
+              ? allStoredData?.['Documents']?.['eadharCard']?.fileName 
+              : allStoredData?.['Documents']?.['eadharCard']?.fileName }}
+        </span>
+
+        <!-- Upload Date -->
+        <span class="no-wrap-text small text-muted">
+          Uploaded On: {{ allStoredData?.['Documents']?.['eadharCard']?.createdDtm?.split('T')[0] }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+
+      <!-- Preview Button -->
+      <button mat-raised-button color="accent" type="button"
+        (click)="viewDocument($event,
+          isSEUser 
+            ? allStoredData?.['Documents']?.['eadharCard']?.docUuid 
+            : allStoredData?.['Documents']?.['eadharCard']?.docUuid,
+          allStoredData?.['Documents']?.['eadharCard']?.docType)">
+        <mat-icon>visibility</mat-icon>
+        Preview
+      </button>
+
+      <!-- Download Button -->
+      <button mat-raised-button color="primary" type="button"
+        (click)="downloadPdfFile($event,
+          isSEUser 
+            ? allStoredData?.['Documents']?.['eadharCard']?.fileName 
+            : allStoredData?.['Documents']?.['eadharCard']?.fileName,
+          isSEUser 
+            ? allStoredData?.['Documents']?.['eadharCard']?.docUuid 
+            : allStoredData?.['Documents']?.['eadharCard']?.docUuid,
+          allStoredData?.['Documents']?.['eadharCard']?.docType)">
+        <mat-icon>download</mat-icon>
+        Download
+      </button>
+
+    </div>
+  </div>
+</div>
+<!-- Aman -- End -->
+                                
+                                    <!-- Second column for document type and remarks -->
+                                    <div *ngIf="allStoredData?.['Documents']['eadharCard']?.remarks != 'V'" class="col-xl-6 col-12 my-2">
+                                        <div class="row">
+                                            <div class="col-md-6 col-sm-6 col-12">
+                                                <mat-form-field appearance="fill">
+                                                    <mat-label>Document Type</mat-label>
+                                                    <mat-select formControlName="renewalaadharDocumentType" (selectionChange)="onChangeDocument()">
+                                                        <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                
+                                            <div class="col-md-6 col-12">
+                                                <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                                    <mat-label>Remarks</mat-label>
+                                                    <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1" formControlName="aadharDocumentRemark"></textarea>
+                                                </mat-form-field>
+                                                <span *ngIf="allStoredData?.['Documents']?.['eadharCard']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                                    <small>{{ allStoredData?.['Documents']?.['eadharCard']?.rejectionRemarks }}</small>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+                                    <!-- Third column for displaying the uploaded date -->
+        
+                                </div>                                                                                           
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <h3 class="mb-2 font-weight-bold">PAN Card <span class="text-danger" *ngIf="verifyMandatory">*</span> </h3>
+                    <div class="py-2 px-3 border rounded text-justify shadow rounded">
+                        <div class="row">
+                            <div *ngIf="!isRenewal" class="col-xl-6 col-md-6 col-sm-4 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Document Name</mat-label>
+                                    <input matInput placeholder="Document Name"
+                                        [value]="(allStoredData?.['Documents']['PanCard']?.docName)" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div *ngIf="isRenewal"  class="col-xl-6 col-md-6 col-sm-4 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Document Name</mat-label>
+                                    <input matInput placeholder="Document Name"
+                                        [value]="(allStoredData?.['Documents']['panCardFile']?.docName)" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xl-6 col-md-6 col-sm-8 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>PAN Number</mat-label>
+                                    <input matInput placeholder="PAN Number"
+                                        [value]="isSEUser?(allStoredData?.['seDeatils']['panNumber']):(allStoredData?.['AES Deatils ']['panNumber'])" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="mt-2 col-12">
+
+
+<!-- Aman -- Start-->
+                                <div *ngIf="allStoredData?.['Documents']['PanCard']" class="row">
+  <div class="col-xl-6 col-12 my-2">
+    <div class="row align-items-center gx-2 gy-2 mt-2">
+      <div class="col-md-7 col-12">
+        <div class="w-100 long-text-break">
+          <span class="text-primary fw-semibold d-block text-truncate">File Name: 
+            {{ allStoredData?.['Documents']['PanCard']?.fileName }}
+          </span>
+          <span class="no-wrap-text small text-muted">
+            Uploaded On: {{ allStoredData?.['Documents']?.['PanCard']?.createdDtm?.split('T')[0] }}
+          </span>
+        </div>
+      </div>
+      <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+        <!-- Preview -->
+        <button mat-raised-button color="accent" type="button"
+          (click)="viewDocument($event,
+            allStoredData?.['Documents']['PanCard']?.docUuid,
+            allStoredData?.['Documents']['PanCard']?.docType)">
+          <mat-icon>visibility</mat-icon>
+          Preview
+        </button>
+
+        <!-- Download -->
+        <button mat-raised-button color="primary" type="button"
+          (click)="downloadPdfFile($event,
+            allStoredData?.['Documents']['PanCard']?.fileName,
+            allStoredData?.['Documents']['PanCard']?.docUuid,
+            allStoredData?.['Documents']['PanCard']?.docType)">
+          <mat-icon>download</mat-icon>
+          Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showVerificationByPanCard && !isRenewal" class="col-xl-6 my-2 col-12">
+    <div class="row">
+      <div class="col-md-4 col-sm-6 col-12">
+        <mat-form-field appearance="fill">
+          <mat-label>Document Type</mat-label>
+          <mat-select formControlName="panCardDocumentType" (selectionChange)="onChangeDocument()">
+            <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-8 col-12">
+        <mat-form-field appearance="fill" class="w-100 custome-textArea">
+          <mat-label>Remarks</mat-label>
+          <textarea placeholder="Max 1000 characters" maxlength="1000"
+            matInput autosize rows="1" formControlName="panCardDocumentRemark"></textarea>
+        </mat-form-field>
+        <span *ngIf="allStoredData?.['Documents']?.['PanCard']?.rejectionRemarks !== ''" class="text-danger ml-2">
+          <small>{{ allStoredData?.['Documents']?.['PanCard']?.rejectionRemarks }}</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Aman -- End-->
+<!-- Aman -- Start-->
+                               <div *ngIf="isRenewal" class="row">
+  <div class="col-xl-6 col-12 my-2">
+    <div class="row align-items-center gx-2 gy-2 mt-2">
+      <div class="col-md-7 col-12">
+        <div class="w-100 long-text-break">
+          <span class="text-primary fw-semibold d-block text-truncate">File Name: 
+            {{ allStoredData?.['Documents']['panCardFile']?.fileName }}
+          </span>
+          <span class="no-wrap-text small text-muted">
+            Uploaded On: {{ allStoredData?.['Documents']['panCardFile']?.createdDtm?.split('T')[0] }}
+          </span>
+        </div>
+      </div>
+      <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+        <!-- Preview -->
+        <button mat-raised-button color="accent" type="button"
+          (click)="viewDocument($event,
+            allStoredData?.['Documents']['panCardFile']?.docUuid,
+            allStoredData?.['Documents']['panCardFile']?.docType)">
+          <mat-icon>visibility</mat-icon>
+          Preview
+        </button>
+
+        <!-- Download -->
+        <button mat-raised-button color="primary" type="button"
+          (click)="downloadPdfFile($event,
+            allStoredData?.['Documents']['panCardFile']?.fileName,
+            allStoredData?.['Documents']['panCardFile']?.docUuid,
+            allStoredData?.['Documents']['panCardFile']?.docType)">
+          <mat-icon>download</mat-icon>
+          Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="allStoredData?.['Documents']?.['panCardFile']?.remarks != 'V'" class="col-xl-6 my-2 col-12">
+    <div class="row">
+      <div class="col-md-4 col-sm-6 col-12">
+        <mat-form-field appearance="fill">
+          <mat-label>Document Type</mat-label>
+          <mat-select formControlName="renewalpanCardDocumentType" (selectionChange)="onChangeDocument()">
+            <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-8 col-12">
+        <mat-form-field appearance="fill" class="w-100 custome-textArea">
+          <mat-label>Remarks</mat-label>
+          <textarea placeholder="Max 1000 characters" maxlength="1000"
+            matInput autosize rows="1" formControlName="panCardDocumentRemark"></textarea>
+        </mat-form-field>
+        <span *ngIf="allStoredData?.['Documents']?.['panCardFile']?.rejectionRemarks !== ''" class="text-danger ml-2">
+          <small>{{ allStoredData?.['Documents']?.['panCardFile']?.rejectionRemarks }}</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Aman -- End-->
+
+                            </div>
+
+                            <!-- <div class="col-xl-4 col-md-6 col-sm-12  my-2 col-12">
+                                <div class="d-flex">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>File Name</mat-label>
+                                        <input matInput placeholder="File Name"
+                                            [value]="allStoredData?.['Documents']['PanCard']?.fileName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                    <a
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['PanCard']?.fileName, allStoredData?.['Documents']['PanCard']['docUuid'], allStoredData?.['Documents']['PanCard']?.['docType'])">
+                                        <button class="btn btn-primary mt-1 ms-2 download">
+                                            <mat-icon class="">download</mat-icon>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="py-2 px-3 border rounded text-justify shadow rounded">
+                <h2><strong>Residential Address:</strong></h2>
+                <hr>
+                <div class="row mt-3">
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="Address Line1"
+                                [value]="(allStoredData?.['residentialAddress']['address1']) ? allStoredData?.['residentialAddress']['address1'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="Address Line2"
+                                [value]="(allStoredData?.['residentialAddress']['address2']) ? allStoredData?.['residentialAddress']['address2'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>City <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="City"
+                                [value]="(allStoredData?.['residentialAddress']['city']) ? allStoredData?.['residentialAddress']['city'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="Pin Code"
+                                [value]="(allStoredData?.['residentialAddress']['pin']) ? allStoredData?.['residentialAddress']['pin'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>State <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="State"
+                                [value]="(allStoredData?.['residentialAddress']['state']) ? allStoredData?.['residentialAddress']['state'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <h2><strong>Official Address:</strong></h2>
+                <hr>
+                <div class="row mt-3">
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="Address Line1"
+                                [value]="(allStoredData?.['officialAddress']['address1']) ? allStoredData?.['officialAddress']['address1'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="Address Line2"
+                                [value]="(allStoredData?.['officialAddress']['address2']) ? allStoredData?.['officialAddress']['address2'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>City <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="City"
+                                [value]="(allStoredData?.['officialAddress']['city']) ? allStoredData?.['officialAddress']['city'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="Pin Code"
+                                [value]="(allStoredData?.['officialAddress']['pin']) ? allStoredData?.['officialAddress']['pin'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>State <span class="text-danger">*</span></mat-label>
+                            <input matInput placeholder="State"
+                                [value]="(allStoredData?.['officialAddress']['state']) ? allStoredData?.['officialAddress']['state'] : 'NA'"
+                                [disabled]="true">
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+
+
+            <h2 class="mt-4"><strong>Professional Details:</strong></h2>
+            <hr>
+
+            <div class="row mt-3">
+
+                 <!-- Aman -- Start -->
+<div class="mt-2 col-12" *ngIf="allStoredData?.['Documents']['BTech']">
+  <h3 class="mb-0 font-weight-bold">
+    Degree (Bachelor of Engineer) <span class="text-danger" *ngIf="verifyMandatory">*</span>
+  </h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['BTech']?.fileName }}
+            </span>
+            <span class="no-wrap-text small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['BTech']?.createdDtm?.split('T')[0] }}
+            </span>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['BTech']?.docUuid, allStoredData?.['Documents']['BTech']?.docType)">
+            <mat-icon>visibility</mat-icon>
+            Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['BTech']?.fileName, allStoredData?.['Documents']['BTech']?.docUuid, allStoredData?.['Documents']['BTech']?.docType)">
+            <mat-icon>download</mat-icon>
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showVerificationByBTECh" class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="bTechDocumentType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="bTechDocumentRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['BTech']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['BTech']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Aman -- End -->
+
+<!-- Aman -- Start -->
+<div class="mt-2 col-12" *ngIf="allStoredData?.['Documents']?.['MTech']">
+  <h3 class="mb-0 font-weight-bold">M. Tech Degree</h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['MTech']?.fileName }}
+            </span>
+            <span class="no-wrap-text small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['MTech']?.createdDtm?.split('T')[0] }}
+            </span>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['MTech']?.docUuid, allStoredData?.['Documents']['MTech']?.docType)">
+            <mat-icon>visibility</mat-icon>
+            Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['MTech']?.fileName, allStoredData?.['Documents']['MTech']?.docUuid, allStoredData?.['Documents']['MTech']?.docType)">
+            <mat-icon>download</mat-icon>
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="mTechDocumentType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="mTechDocumentRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['MTech']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['MTech']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Aman -- End -->
+
+<!-- Aman -- Start -->
+<div class="mt-2 col-12" *ngIf="allStoredData?.['Documents']?.['PhdDegree']">
+  <h3 class="mb-0 font-weight-bold">Phd Degree <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['PhdDegree']?.fileName }}
+            </span>
+            <span class="no-wrap-text small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['PhdDegree']?.createdDtm?.split('T')[0] }}
+            </span>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['PhdDegree']?.docUuid, allStoredData?.['Documents']['PhdDegree']?.docType)">
+            <mat-icon>visibility</mat-icon>
+            Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['PhdDegree']?.fileName, allStoredData?.['Documents']['PhdDegree']?.docUuid, allStoredData?.['Documents']['PhdDegree']?.docType)">
+            <mat-icon>download</mat-icon>
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="phdDegreeDocumentType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="phdDegreeDocumentRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['PhdDegree']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['PhdDegree']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Aman -- End -->
+
+
+                <!-- <div class="mt-2 col-12" *ngIf="!isSEUser">
+                    <h3 class="mb-0 font-weight-bold">Indenminity Bond <span class="text-danger">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['indenminityBond']?.fileName, allStoredData?.['Documents']['indenminityBond']['docUuid'], allStoredData?.['Documents']['indenminityBond']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['indenminityBond']?.fileName}}</a>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['indenminityBond']?.fileName, allStoredData?.['Documents']['indenminityBond']['docUuid'], allStoredData?.['Documents']['indenminityBond']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="highSchoolDegreeDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="highSchoolDegreeDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> -->
+
+               <!-- Aman -- Start -->
+
+<!-- High School Certificate -->
+<div class="mt-2 col-12" *ngIf="allStoredData?.['Documents']['HighSchoolDegree']">
+  <h3 class="mb-0 font-weight-bold">
+    High School Certificate <span class="text-danger" *ngIf="verifyMandatory">*</span>
+  </h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['HighSchoolDegree']?.fileName }}
+            </span>
+            <div class="small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['HighSchoolDegree']?.createdDtm?.split('T')[0] }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['HighSchoolDegree']?.docUuid, allStoredData?.['Documents']['HighSchoolDegree']?.docType)">
+            <mat-icon>visibility</mat-icon> Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['HighSchoolDegree']?.fileName, allStoredData?.['Documents']['HighSchoolDegree']?.docUuid, allStoredData?.['Documents']['HighSchoolDegree']?.docType)">
+            <mat-icon>download</mat-icon> Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showVerificationBySchool" class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="highSchoolDegreeDocumentType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="highSchoolDegreeDocumentRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['HighSchoolDegree']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['HighSchoolDegree']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Diploma -->
+<div class="mt-2 col-12" *ngIf="!isSEUser && allStoredData?.['Documents']['diploma']">
+  <h3 class="mb-0 font-weight-bold">
+    Diploma <span class="text-danger" *ngIf="verifyMandatory">*</span>
+  </h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['diploma']?.fileName }}
+            </span>
+            <div class="small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['diploma']?.createdDtm?.split('T')[0] }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['diploma']?.docUuid, allStoredData?.['Documents']['diploma']?.docType)">
+            <mat-icon>visibility</mat-icon> Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['diploma']?.fileName, allStoredData?.['Documents']['diploma']?.docUuid, allStoredData?.['Documents']['diploma']?.docType)">
+            <mat-icon>download</mat-icon> Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showDiplomaType" class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="diplomaType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="diplomaRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['diploma']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['diploma']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Senior Secondary School Certificate -->
+<div class="mt-2 col-12" *ngIf="!isSEUser && allStoredData?.['Documents']?.['seniorSecondary']">
+  <h3 class="mb-0 font-weight-bold">
+    Senior Secondary School Certificate <span class="text-danger" *ngIf="verifyMandatory">*</span>
+  </h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['seniorSecondary']?.fileName }}
+            </span>
+            <div class="small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['seniorSecondary']?.createdDtm?.split('T')[0] }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['seniorSecondary']?.docUuid, allStoredData?.['Documents']['seniorSecondary']?.docType)">
+            <mat-icon>visibility</mat-icon> Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['seniorSecondary']?.fileName, allStoredData?.['Documents']['seniorSecondary']?.docUuid, allStoredData?.['Documents']['seniorSecondary']?.docType)">
+            <mat-icon>download</mat-icon> Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="highSchoolDegreeDocumentType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="highSchoolDegreeDocumentRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['seniorSecondary']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['seniorSecondary']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Photograph -->
+<div class="mt-2 col-12">
+  <h3 class="mb-0 font-weight-bold">
+    Photograph <span class="text-danger" *ngIf="verifyMandatory">*</span>
+  </h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['Photograph']?.fileName }}
+            </span>
+            <div class="small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['Photograph']?.createdDtm?.split('T')[0] }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['Photograph']?.docUuid, allStoredData?.['Documents']['Photograph']?.docType)">
+            <mat-icon>visibility</mat-icon> Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['Photograph']?.fileName, allStoredData?.['Documents']['Photograph']?.docUuid, allStoredData?.['Documents']['Photograph']?.docType)">
+            <mat-icon>download</mat-icon> Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showVerificationByPhotoGraph" class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="photographDocumentType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="PhotographDocumentRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['Photograph']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['Photograph']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Experience Certificate -->
+<div *ngIf="allStoredData?.['Documents']['Experience']" class="mt-2 col-12">
+  <h3 class="mb-0 font-weight-bold">
+    Experience Certificate <span class="text-danger" *ngIf="verifyMandatory && !this.loginId.startsWith('CA')">*</span>
+  </h3>
+  <div class="row">
+    <div class="col-xl-6 my-2 col-12">
+      <div class="row align-items-center gx-2 gy-2 mt-2">
+        <div class="col-md-7 col-12">
+          <div class="w-100 long-text-break">
+            <span class="text-primary fw-semibold d-block text-truncate">
+              {{ allStoredData?.['Documents']['Experience']?.fileName }}
+            </span>
+            <div class="small text-muted">
+              Uploaded On: {{ allStoredData?.['Documents']['Experience']?.createdDtm?.split('T')[0] }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 d-flex justify-content-md-end justify-content-start flex-wrap gap-2">
+          <button mat-raised-button color="accent" type="button"
+            (click)="viewDocument($event, allStoredData?.['Documents']['Experience']?.docUuid, allStoredData?.['Documents']['Experience']?.docType)">
+            <mat-icon>visibility</mat-icon> Preview
+          </button>
+          <button mat-raised-button color="primary" type="button"
+            (click)="downloadPdfFile($event, allStoredData?.['Documents']['Experience']?.fileName, allStoredData?.['Documents']['Experience']?.docUuid, allStoredData?.['Documents']['Experience']?.docType)">
+            <mat-icon>download</mat-icon> Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showVerificationByExperience" class="col-xl-6 my-2 col-12">
+      <div class="row">
+        <div class="col-md-4 col-sm-6 col-12">
+          <mat-form-field appearance="fill">
+            <mat-label>Document Type</mat-label>
+            <mat-select formControlName="experienceDocumentType" (selectionChange)="onChangeDocument()">
+              <mat-option *ngFor="let i of fileType" [value]="i.value">{{ i.viewValue }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-8 col-12">
+          <mat-form-field appearance="fill" class="w-100 custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize rows="1"
+              formControlName="experienceDocumentRemark"></textarea>
+          </mat-form-field>
+          <span *ngIf="allStoredData?.['Documents']?.['Experience']?.rejectionRemarks !== ''" class="text-danger ml-2">
+            <small>{{ allStoredData?.['Documents']?.['Experience']?.rejectionRemarks }}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Aman -- End -->
+
+
+                <!-- <div class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Photo ID. Proof <span class="text-danger">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoIdProof']?.fileName, allStoredData?.['Documents']['photoIdProof']['docUuid'], allStoredData?.['Documents']['photoIdProof']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['photoIdProof']?.fileName}}</a>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoIdProof']?.fileName, allStoredData?.['Documents']['photoIdProof']['docUuid'], allStoredData?.['Documents']['photoIdProof']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="photoIdProofDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="photoIdProofDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> -->
+
+                <div *ngIf="allStoredData?.['Documents']['Undertaking']"  class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Undertaking <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['Undertaking']?.fileName, allStoredData?.['Documents']['Undertaking']['docUuid'], allStoredData?.['Documents']['Undertaking']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['Undertaking']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['Undertaking']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['Undertaking']?.fileName, allStoredData?.['Documents']['Undertaking']['docUuid'], allStoredData?.['Documents']['Undertaking']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="showVerificationByUndertaking && !isRenewal" class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="undertakingDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="undertakingDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['Undertaking']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['Undertaking']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div *ngIf="isRenewal" class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Renewal Undertaking <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['renewalEUndertaking']?.fileName, allStoredData?.['Documents']['renewalEUndertaking']['docUuid'], allStoredData?.['Documents']['renewalEUndertaking']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['renewalEUndertaking']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['renewalEUndertaking']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['renewalEUndertaking']?.fileName, allStoredData?.['Documents']['renewalEUndertaking']['docUuid'], allStoredData?.['Documents']['renewalEUndertaking']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="allStoredData?.['Documents']['renewalEUndertaking']?.remarks != 'V'" class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="renewalundertakingDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="undertakingDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['renewalEUndertaking']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['renewalEUndertaking']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="allStoredData?.['Documents']['renewalEUndertaking']?.remarks == 'V'" class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="undertakingDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="undertakingDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['renewalEUndertaking']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['renewalEUndertaking']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-2 col-12" *ngIf="allStoredData?.['Documents']['councilOfArchitectCertificate']">
+                    <h3 class="mb-0 font-weight-bold">Council Of Architect Certificate <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['councilOfArchitectCertificate']?.fileName, allStoredData?.['Documents']['councilOfArchitectCertificate']['docUuid'], allStoredData?.['councilOfArchitectCertificate']['Undertaking']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['councilOfArchitectCertificate']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['councilOfArchitectCertificate']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['councilOfArchitectCertificate']?.fileName, allStoredData?.['Documents']['councilOfArchitectCertificate']['docUuid'], allStoredData?.['Documents']['councilOfArchitectCertificate']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="showVerificationByCouncilArchitect" class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="councilOfArchitectDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="councilOfArchitectDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['councilOfArchitectCertificate']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['councilOfArchitectCertificate']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 row" *ngIf="allStoredData?.['Documents']['councilOfArchitectCertificate']">
+                    <div class="col-xl-4 col-md-6 col-sm-8 my-2 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Council Of Architect Registration No.</mat-label>
+                            <input matInput placeholder="Council Of Architect Registration No."
+                                [value]="(allStoredData?.['AES Deatils ']['loginId'])" [disabled]="true">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-md-6 col-sm-8 my-2 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Valid up to Month</mat-label>
+                            <input matInput placeholder="Council Of Architect Registration No."
+                                [value]="validMonth" [disabled]="true">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-md-6 col-sm-8 my-2 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Valid up to Year</mat-label>
+                            <input matInput placeholder="Council Of Architect Registration No."
+                                [value]="(allStoredData?.['AES Deatils ']['validYear'])" [disabled]="true">
+                        </mat-form-field>
+                    </div>
+
+                </div>
+
+                <div *ngIf="isRenewal" class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Indenminity Bond <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['indenminityBond']?.fileName, allStoredData?.['Documents']['indenminityBond']['docUuid'], allStoredData?.['Documents']['indenminityBond']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['indenminityBond']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['indenminityBond']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['indenminityBond']?.fileName, allStoredData?.['Documents']['indenminityBond']['docUuid'], allStoredData?.['Documents']['indenminityBond']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="idenMinityBond" class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="indeminityDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="indeminityDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['indenminityBond']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['indenminityBond']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div *ngIf="isRenewal && allStoredData?.['Documents']['annualStructuralStabilityCertificate']" class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Annual Structural Stability Certificate <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['annualStructuralStabilityCertificate']?.fileName, allStoredData?.['Documents']['annualStructuralStabilityCertificate']['docUuid'], allStoredData?.['Documents']['annualStructuralStabilityCertificate']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['annualStructuralStabilityCertificate']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['annualStructuralStabilityCertificate']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['annualStructuralStabilityCertificate']?.fileName, allStoredData?.['Documents']['annualStructuralStabilityCertificate']['docUuid'], allStoredData?.['Documents']['annualStructuralStabilityCertificate']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="annualStructuralStabilityCertificate" class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="annualStructuralStabilityDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="annualStructuralStabilityDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['annualStructuralStabilityCertificate']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['annualStructuralStabilityCertificate']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div *ngIf="isRenewal && allStoredData?.['Documents']['structuralStabilityCertificateDetails']" class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Details (Structural Stability Certificate)<span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['structuralStabilityCertificateDetails']?.fileName, allStoredData?.['Documents']['structuralStabilityCertificateDetails']['docUuid'], allStoredData?.['Documents']['structuralStabilityCertificateDetails']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['structuralStabilityCertificateDetails']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['structuralStabilityCertificateDetails']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['structuralStabilityCertificateDetails']?.fileName, allStoredData?.['Documents']['structuralStabilityCertificateDetails']['docUuid'], allStoredData?.['Documents']['structuralStabilityCertificateDetails']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="structuralStabilityCertificateDetails" class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="structuralStabilityDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="structuralStabilityDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['structuralStabilityCertificateDetails']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['structuralStabilityCertificateDetails']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                
+
+
+
+                <div *ngIf="!isRenewal" class="col-12">
+                    <div class="row">
+                        <h3 class="mb-0 font-weight-bold">Short Profile of Experience <span class="text-danger">*</span>
+                        </h3>
+                        <div class="col-xl-6 col-lg-6  col-12">
+                            <mat-form-field appearance="fill" class="custome-textArea">
+                                <mat-label>Short Profile of Experience</mat-label>
+                                <textarea matInput [disabled]="true"
+                                    [value]="isSEUser? (allStoredData?.['seDeatils']['shortProfileRemark']):(allStoredData?.['AES Deatils ']?.shortProfileRemark) || 'NA'"></textarea>
+                            </mat-form-field>
+                        </div>
+
+                        <div *ngIf="(isRegistrationType=='SE')" class="col-xl-6 col-lg-6  col-12">
+                            <div class="row">
+                                <div class="col-xl-6 col-lg-6 col-md-6 col-12">
+                                    <mat-label class="d-block mb-2">Earlier Registered with MCD? </mat-label>
+                                    <mat-radio-group aria-label="Select an option" class="w-100">
+                                        <mat-radio-button class="m-0 me-4" [value]="'Yes'" [disabled]="true"
+                                            [checked]="allStoredData?.['seDeatils']['earlierRegister'] == 'yes'">Yes
+                                        </mat-radio-button>
+                                        <mat-radio-button class="m-0" [value]="'No'" [disabled]="true"
+                                            [checked]="allStoredData?.['seDeatils']['earlierRegister'] == 'no'">No</mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+
+                                <div class="col-xl-6 col-lg-6 col-md-6 col-12">
+                                    <mat-label class="d-block mb-2">Have you ever been debarred from any
+                                        organisation?
+                                    </mat-label>
+                                    <mat-radio-group aria-label="Select an option" class="w-100">
+                                        <mat-radio-button class="m-0 me-4" [value]="'Yes'" [disabled]="true"
+                                            [checked]="allStoredData?.['seDeatils']['dedebarredOrgnisation'] == 'yes'">Yes
+                                        </mat-radio-button>
+                                        <mat-radio-button class="m-0" [value]="'No'" [disabled]="true"
+                                            [checked]="allStoredData?.['seDeatils']['dedebarredOrgnisation'] == 'no'">No</mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div *ngIf="(isRegistrationType=='SE')&&(allStoredData?.['seDeatils']['earlierRegister'] == 'yes')" class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Registration Certificate <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['RegistrationCertificate']?.fileName, allStoredData?.['Documents']['RegistrationCertificate']['docUuid'], allStoredData?.['Documents']['RegistrationCertificate']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['RegistrationCertificate']?.fileName}}</a>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['RegistrationCertificate']?.fileName, allStoredData?.['Documents']['RegistrationCertificate']['docUuid'], allStoredData?.['Documents']['RegistrationCertificate']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12" *ngIf="allStoredData?.['seDeatils']['earlierRegister'] == 'yes'">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="registrationCertificateDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="registrationCertificateDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['RegistrationCertificate']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['RegistrationCertificate']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div *ngIf="(isRegistrationType=='SE')&&(allStoredData?.['seDeatils']['dedebarredOrgnisation'] == 'yes')" class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Debar Certificate <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['DebarLetter']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['Experience']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12" *ngIf="allStoredData?.['seDeatils']['dedebarredOrgnisation'] == 'yes'">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="debarLetterDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="debarLetterDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['DebarLetter']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['DebarLetter']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div *ngIf="(isRegistrationType !='SE') && allStoredData?.['AES Deatils ']['debarredOrganisation'] == 'yes'" class="mt-2 col-12">
+                    <h3 class="mb-0 font-weight-bold">Debar Certificate <span class="text-danger" *ngIf="verifyMandatory">*</span></h3>
+                    <div class="row">
+                        <div class="col-xl-6  my-2 col-12">
+                            <div class="row mt-2">
+                                <div class="col-7">
+                                    <div class="w-100 long-text-break mt-2">
+                                        <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])"
+                                            class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['DebarLetter']?.fileName}}</a>
+                                            <div>
+                                                Uploaded On:- {{allStoredData?.['Documents']['Experience']?.createdDtm.split('T')[0]}}
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <button class="" mat-raised-button color="primary"
+                                        (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])"
+                                        type="button">
+                                        Download File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 my-2 col-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6 col-12" *ngIf="allStoredData?.['AES Deatils ']['debarredOrganisation'] == 'yes'">
+                                    <mat-form-field appearance="fill">
+                                        <mat-label>Document Type</mat-label>
+                                        <mat-select formControlName="debarLetterDocumentType" (selectionChange)="onChangeDocument()">
+                                            <mat-option *ngFor="let i of fileType" [value]="i.value">{{
+                                                i.viewValue
+                                                }}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-8 col-12">
+                                    <mat-form-field appearance="fill" class="w-100 custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea placeholder="Max 1000 characters" maxlength="1000" matInput autosize
+                                            rows="1" formControlName="debarLetterDocumentRemark"></textarea>
+                                    </mat-form-field>
+                                    <span *ngIf="allStoredData?.['Documents']?.['DebarLetter']?.rejectionRemarks !== ''" class="text-danger ml-2">
+                                        <small>{{allStoredData?.['Documents']?.['DebarLetter']?.rejectionRemarks}}</small>
+                                      </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+
+                <!-- Change -- Aman-- Start-->
+<div class="container-fluid"> <!-- Use container-fluid for full width -->
+    <!-- <hr> -->
+    <h2 class="heading-title d-flex justify-content-between align-items-center cursor-pointer" (click)="workFlowExtendable()">
+      Workflow History
+      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_down" *ngIf="!workFlowExtend"></mat-icon>
+      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_up" *ngIf="workFlowExtend"></mat-icon>
+    </h2>
+    <div *ngIf="workFlowExtend" class="">
+      <div class="table-responsive"> <!-- Ensure this div is present to make the table responsive -->
+        <table class="table table-hover custome-table2 w-100"> <!-- Added w-100 for full width -->
+          <thead>
+            <tr>
+              <th scope="col" class="text-black">SNo</th>
+              <th scope="col" class="text-black">Assigned By</th>
+              <th scope="col" class="text-black">Assigned On</th>
+              <th scope="col" class="text-black">Assigned To</th>
+              <th scope="col" class="text-black">Status</th>
+              <th scope="col" class="text-black">Completed By</th>
+              <th scope="col" class="text-black">Completed On</th>
+              <th scope="col" class="text-black">Remarks</th>
+              <th scope="col" class="text-black">Processing Time</th>
+            </tr>
+          </thead>
+          <tbody class="tbodyu">
+            <ng-container *ngFor="let user of workflowDate; index as i" class="ng-container">
+              <tr *ngIf="user.status != 'START'">
+                <td scope="row">{{ i + 1 }}</td>
+                <td>{{ user.assignedBy }}</td>
+                <td>{{ user.assignedOn | date: 'medium' }}</td>
+                <td>{{ user.assignedTo }}</td>
+                <td>{{ user.status }}</td>
+                <td>{{ user.completedBy }}</td>
+                <td>{{ user.completedOn | date: 'medium' }}</td>
+                <td>{{ user.remarks }}</td>
+                <td>{{ user.processingTime }}</td>
+              </tr>
+              <tr *ngIf="user.status == 'START'" class="ngif">
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ user.assignedBy }}</td>
+                <td>{{ user.assignedOn | date: 'medium' }}</td>
+                <td>{{ user.assignedTo }}</td>
+                <td>{{ user.status }}</td>
+                <td>{{ user.completedBy }}</td>
+                <td>{{ user.completedOn | date: 'medium' }}</td>
+                <td>{{ user.remarks }}</td>
+                <td>{{ user.processingTime }}</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <hr>
+  </div>
+
+                  <div class="container-fluid" *ngIf="dataSource"> <!-- Use container-fluid for full width -->
+  <!-- <hr> -->
+  <h2 class="heading-title d-flex justify-content-between align-items-center cursor-pointer">
+    Payment Details
+  </h2>
+  <div class="table-responsive"> <!-- Ensure this div is present to make the table responsive -->
+    <table class="table table-hover custome-table2 w-100"> <!-- Added w-100 for full width -->
+      <thead>
+        <tr>
+          <th scope="col" class="text-black" style="width: 30%;">Sr. No.</th>
+          <th scope="col" class="text-black" style="width: 30%;">Fee Type </th>
+          <th scope="col" class="text-black" style="width: 30%;">Amount </th>
+          <th scope="col" class="text-black" style="width: 30%;">Date </th>
+        </tr>
+      </thead>
+      <tbody class="tbodyu">
+        <ng-container *ngFor="let user of dataSource; index as i" class="ng-container">
+          <tr *ngIf="user.status != 'START'">
+            <td scope="row">{{ i + 1 }}</td>
+            <td>{{ user.feeType }}</td>
+            <td>{{ user.amount }}</td>
+            <td>{{ user.transactionDtm | date: 'medium' }}</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+        <!--Change -- Aman -- End-->
+
+                <div class="container">
+                     <div>
+                        <h3 class="heading-title">Remarks</h3>
+                        <div class=" row Hello">
+                            <div class="row">
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <mat-form-field appearance="fill" class="custome-textArea">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea matInput placeholder="remark" 
+                                            formControlName="remarks" required maxlength="5000"></textarea>
+                                    </mat-form-field>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div> 
+
+                    <!-- Change -- Aman -- Start -->
+                    <div *ngIf="!disabledButton"  class="d-flex justify-content-center justify-content-sm-between mb-5 mt-3 flex-wrap ">
+                        <!-- <button *ngIf="!user.role.includes('22-17') && !user.role.includes('22-18') && !user.role.includes('22-19')" mat-raised-button class="bg-warning mb-2 mb-sm-2 mb-md-0 " (click)="workflowReferBack('REFER BACK','FRESH','Department')">Refer Back</button>
+                        <button *ngIf="user.role.includes('22-17') || user.role.includes('22-18') || user.role.includes('22-19')" mat-raised-button class="bg-warning mb-2 mb-sm-2 mb-md-0 " (click)="workflowReferBack('REWORK','FRESH','Department')">Rework</button>
+                        <button *ngIf="!user.role.includes('22-17') && !user.role.includes('22-18') && !user.role.includes('22-19')" mat-raised-button class="bg-danger text-light mb-2 mb-sm-2 mb-md-0 " (click)="onApprovalSubmit('SUBMIT REJECTION','FRESH')">Reject</button>
+                        <button *ngIf="!user.role.includes('22-19')" mat-raised-button class="bg-success text-light" (click)="onApprovalSubmit('SUBMIT','FRESH')">Submit</button>
+                        <button *ngIf="user.role.includes('22-19')" mat-raised-button class="bg-success text-light" (click)="onApprovalSubmit('APPROVE','FRESH')">Approve</button> -->
+                        <button *ngIf="deptActivityData?.referBack && !isDocument" mat-raised-button class="bg-warning mb-2 mb-sm-2 mb-md-0 " (click)="workflowReferBack('REFER BACK','FRESH','Department')">Refer Back</button>
+                        <button *ngIf="deptActivityData?.rework" mat-raised-button class="bg-warning mb-2 mb-sm-2 mb-md-0 " (click)="workflowReferBack('REWORK','FRESH','Department')">Rework</button>
+                        <button *ngIf="deptActivityData?.submitRejection" mat-raised-button class="bg-danger text-light mb-2 mb-sm-2 mb-md-0 " (click)="onApprovalSubmit('SUBMIT REJECTION','FRESH')">Reject</button>
+                        <button *ngIf="deptActivityData?.reject" mat-raised-button class="bg-danger text-light mb-2 mb-sm-2 mb-md-0 " (click)="onApprovalSubmit('APPROVE REJECTION','FRESH')">Reject</button>
+                        <button *ngIf="deptActivityData?.submit && isDocument" mat-raised-button class="bg-success text-light" (click)="onApprovalSubmit('SUBMIT','FRESH')">Submit</button>
+                        <button *ngIf="deptActivityData?.approve && isDocument" mat-raised-button class="bg-success text-light" (click)="onApprovalSubmit('APPROVE','FRESH')">Approve</button>
+                    </div>
+                    <!-- Change -- Aman -- End -->
+                </div>
+
+        </div> 
+    
+ 
+        </div>
+        </form>
+    </div>
+</div>

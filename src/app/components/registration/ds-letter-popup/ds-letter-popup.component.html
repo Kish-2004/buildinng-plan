@@ -1,0 +1,64 @@
+<mat-card *ngIf="modalData.id=='view-status'" style="padding: 0px; background-color: rgb(228, 245, 252) !important;">
+    <form>
+        <mat-card-header style="background-color: #001530; padding-bottom: 13px;">
+            <mat-card-title style="color: white;">Download Letters</mat-card-title>
+        </mat-card-header>
+        <mat-card-content style="padding-top: 3%;">
+            <!-- <div class="letter-text align-items-center">
+                <p class="m-0 me-2"><strong>Click here to download sanction letter</strong></p>
+                <div class="dropdown ml-5">
+                    <button class="btn bg-success text-light dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Download Letter
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item" *ngIf="SHOW_DIGITAL_LETTER" (click)="downloadFileDocUUIDPdf(storeLetter.fileName,storeLetter.docUUID, 'pdf')">Download Sanction Letter</a>
+                    </div>
+                </div>
+            </div> -->
+            
+            <div class="row pt-5">
+                <h3 class="heading-title "><b>Registration/Renewal Certificate</b></h3>
+                <div class="">
+                  <div class="table custome-table2 table-responsive-md">
+                    <div class="table-header">
+                      <div class="header__item">
+                        <span id="name" class="filter__link">Document Type</span>
+                      </div>
+                      <div class="header__item">
+                        <span id="wins" class="filter__link filter__link--number" href="">Document Name</span>
+                      </div>
+                      <div class="header__item">
+                        <span id="wins" class="filter__link filter__link--number" href="">Date</span>
+                      </div>
+                      <div class="header__item">
+                        <span id="draws" class="filter__link filter__link--number" href="">Download</span>
+                      </div>
+                    </div>
+                    <div class="table-content">
+                     
+                      <ng-container>
+                        <div class="table-row" *ngFor="let buildingPlanFor of scaleReportFile; index as i">
+                          <div class="table-data">{{buildingPlanFor.docType}}</div>
+                          <div class="table-data">{{ buildingPlanFor.fileName}}</div>
+                          <div class="table-data">{{ buildingPlanFor.createdDtm.split('T')[0]|date:'dd/MM/yyyy'}}</div>
+                          <div class="table-data">
+                            <span (click)="downloadFileDocUUIDPdf(buildingPlanFor.fileName,buildingPlanFor.docUUID, 'pdf')"
+                              class=" ms-2 download cursor-pointer">
+                              <mat-icon class="text-primary">download</mat-icon>
+                            </span>
+                          </div>
+                        </div>
+                      </ng-container>
+          
+          
+                    </div>
+                  </div>
+                </div>
+              </div>
+        </mat-card-content>
+        <mat-card-actions align="end" style="margin-right: 28px; margin-bottom: 20px;">
+            <button id="action" mat-button (click)="getClose()" style="margin-right: 30px;">CLOSE</button>
+          </mat-card-actions>
+    </form>
+</mat-card>
+

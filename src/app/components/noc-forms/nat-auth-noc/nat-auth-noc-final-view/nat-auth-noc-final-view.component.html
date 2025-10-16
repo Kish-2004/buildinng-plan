@@ -1,0 +1,622 @@
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+    <p class="ml-4 mt-2"> Loading...</p>
+</div>
+
+<div *ngIf="allStoredData?.saveSealOfFirm.length == 0 && !spinerLoader">
+    <h1 class="noData">No data found!</h1>
+</div>
+
+<div *ngIf="allStoredData?.saveSealOfFirm.length !== 0 && !spinerLoader" class="container nathAuthView">
+    <div class="row align-items-center">
+        <div class="col-md-6 col-12">
+            <h1 class="">Status: <span [ngSwitch]="getNocStatus?.obpAssignedNocDept?.statusOfNoc"> 
+                <span *ngSwitchCase="'R'">Rejected</span>
+                <span *ngSwitchCase="'P'">Pending</span>
+                <span *ngSwitchCase="'A'">Approved</span>
+                <span *ngSwitchCase="null">Submitted</span>
+                <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+                <span *ngSwitchDefault>Not Submitted</span>
+            </span>
+            </h1>
+        </div>
+        <div class="col-md-6 col-12 text-md-end">
+            <h1 class="requestAndStatus">Request ID : {{requestId}}</h1>
+        </div>
+    </div>
+    <h3 class="font-weight-bold mt-3">Nearest Monument</h3>
+    <hr>
+
+    <div class="row mb-4">
+        <div class="col-md-6 mt-3">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Property owned by</mat-label>
+                <select matNativeControl [disabled]="true">
+                    <option>{{(obpDepartmentAsiDetails?.propertyOwnedBy) ? obpDepartmentAsiDetails?.propertyOwnedBy :
+                        'NA'}}</option>
+                </select>
+            </mat-form-field>
+        </div>
+
+        <div *ngIf="obpDepartmentAsiDetails?.propertyOwnedBy == 'Other'" class="col-md-6 mt-3">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Other Owner</mat-label>
+                <select matNativeControl [disabled]="true">
+                    <option>{{(obpDepartmentAsiDetails?.propertyOwnedByOther) ? obpDepartmentAsiDetails?.propertyOwnedByOther :
+                        'NA'}}</option>
+                </select>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Name of Monument</mat-label>
+                <select matNativeControl [disabled]="true">
+                    <option>{{(obpDepartmentAsiDetails?.monumentName) ? obpDepartmentAsiDetails?.monumentName : 'NA'}}
+                    </option>
+                </select>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Locality</mat-label>
+                <input matInput placeholder="Locality"
+                    [value]="(obpDepartmentAsiDetails?.locality) ? obpDepartmentAsiDetails?.locality : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>District</mat-label>
+                <select matNativeControl [disabled]="true">
+                    <option>{{(obpDepartmentAsiDetails?.district) ? obpDepartmentAsiDetails?.district : 'NA'}}</option>
+                </select>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>State</mat-label>
+                <input matInput placeholder="State"
+                    [value]="(obpDepartmentAsiDetails?.state) ? obpDepartmentAsiDetails?.state : 'NA'" [disabled]="true">
+            </mat-form-field>
+        </div>
+    </div>
+
+    <h3 class="font-weight-bold mt-3">Site Details</h3>
+    <hr>
+    <div class="row mb-5">
+        <h3>Distance of the site of construction related activities from the protected
+            boundary of the monument </h3>
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Distance from the main monument</mat-label>
+                <input matInput placeholder="number"
+                    [value]="(obpDepartmentAsiDetails?.distanceFromMainMonument) ? obpDepartmentAsiDetails?.distanceFromMainMonument : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Distance from boundary wall of the monument</mat-label>
+                <input matInput placeholder="number"
+                    [value]="(obpDepartmentAsiDetails?.distanceFromProtectedBoundary) ? obpDepartmentAsiDetails?.distanceFromProtectedBoundary : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+        <div class="col-md-12">
+            <div class="row">
+                <h3>Details of work proposed </h3>
+                <div class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Nature of work proposed</mat-label>
+                        <select matNativeControl [disabled]="true">
+                            <option>{{(obpDepartmentAsiDetails?.natureOfWork.endsWith("tion")) ?  obpDepartmentAsiDetails?.natureOfWork : 'Other' }}</option>
+                        </select>
+                    </mat-form-field>
+                </div>
+
+              
+              <div *ngIf="otherSelected" class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Other Nature of work proposed</mat-label>
+                        <input matInput [value]="(obpDepartmentAsiDetails?.natureOfWork) ? obpDepartmentAsiDetails?.natureOfWork : 'NA'"
+                    [disabled]="true">
+                    </mat-form-field>
+                </div> 
+                
+                <div *ngIf="!otherSelected" class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Number of Storeys</mat-label>
+                        <input matInput [value]="(obpDepartmentAsiDetails?.numberOfStoreys) ? obpDepartmentAsiDetails?.numberOfStoreys : 'NA'"
+                    [disabled]="true">
+                    </mat-form-field>
+                </div>
+                
+                <div *ngIf="!otherSelected" class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Floor Area(In Square Meters/Storey-wise)</mat-label>
+                        <input matInput [value]="(obpDepartmentAsiDetails?.floorArea) ? obpDepartmentAsiDetails?.floorArea : 'NA'"
+                    [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div *ngIf="!otherSelected" class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Height (including mumty, parapet, water-storage rank etc)</mat-label>
+                        <input matInput [value]="(obpDepartmentAsiDetails?.heightIncluding) ? obpDepartmentAsiDetails?.heightIncluding : 'NA'"
+                    [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div *ngIf="!otherSelected" class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Height (excluding mumty, parapet, water-storage rank etc)</mat-label>
+                        <input matInput [value]="(obpDepartmentAsiDetails?.heightExcluding) ? obpDepartmentAsiDetails?.heightExcluding : 'NA'"
+                    [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div *ngIf="!otherSelected" class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Basement, if any proposed, with details</mat-label>
+                        <input matInput [value]="(obpDepartmentAsiDetails?.basement) ? obpDepartmentAsiDetails?.basement : 'NA'"
+                    [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Approx. date of the commencement</mat-label>
+                        <input matInput placeholder="DD/MM/YYYY"
+                            [value]="(obpDepartmentAsiDetails?.approxDateOfCommencement) ? (obpDepartmentAsiDetails?.approxDateOfCommencement | date: 'dd/MM/yyyy') : 'NA'"
+                            [disabled]="true">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Approx. duration for completion (in years)</mat-label>
+                        <select matNativeControl [disabled]="true">
+                            <option>{{(obpDepartmentAsiDetails?.approxDurationCompletion) ?
+                                obpDepartmentAsiDetails?.approxDurationCompletion : 'NA'}}</option>
+                        </select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+        <!-- <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Approx. duration for completion (in years)</mat-label>
+                <select matNativeControl [disabled]="true">
+                    <option>Duration in Year</option>
+                </select>
+            </mat-form-field>
+        </div> -->
+        <div class="col-md-12">
+            <div class="row">
+                <h3>Maximum height of the existing modern buildings in the close vicinity of
+                </h3>
+                <div class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Near the monument</mat-label>
+                        <input matInput placeholder="up to 3 decimal place"
+                            [value]="(obpDepartmentAsiDetails?.maxHeightCloseToMonument) ? (obpDepartmentAsiDetails?.maxHeightCloseToMonument) : 'NA'"
+                            [disabled]="true">
+                    </mat-form-field>
+                </div>
+                <div class="col-md-6">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Near the site of construction related activity</mat-label>
+                        <input matInput placeholder="up to 3 decimal place"
+                            [value]="(obpDepartmentAsiDetails?.maxHeightCloseToConstructionSite) ? (obpDepartmentAsiDetails?.maxHeightCloseToConstructionSite) : 'NA'"
+                            [disabled]="true">
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mt-3">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Whether the monument is located within the limits of</mat-label>
+                <select matNativeControl [disabled]="true">
+                    <option>{{(obpDepartmentAsiDetails?.nearByMunicipalCorporation) ?
+                        obpDepartmentAsiDetails?.nearByMunicipalCorporation : 'NA'}}</option>
+                </select>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-12">
+            <div class="row">
+                <h3>Does any Master Plan / Zonal Development Plan / Layout Plan
+                    approved by a concerned local authority exists for the
+                    city/town/village
+                </h3>
+                <div class="col-md-4">
+                    <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+                        <mat-radio-button [checked]="obpDepartmentAsiDetails?.isPlanApproved !== 'N'"
+                            [value]="'YES'">Yes</mat-radio-button>
+                        <mat-radio-button [checked]="obpDepartmentAsiDetails?.isPlanApproved == 'N'"
+                            [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mt-3">
+            <h3 class="setHeight">Status of modern constructions in the vicinity of the monument and the Proposed site
+                of
+                construction / reconstruction </h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Status</mat-label>
+                <input matInput placeholder="Status"
+                    [value]="(obpDepartmentAsiDetails?.statusOfNearbyModernConstructions) ? obpDepartmentAsiDetails?.statusOfNearbyModernConstructions : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+
+        <div class="col-lg-6 mt-3">
+            <h3 class="setHeight">Open space / park / green area close to the protected monument/ protected area</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Space</mat-label>
+                <input matInput placeholder="Space"
+                    [value]="(obpDepartmentAsiDetails?.isNearbyOpenSpace) ? obpDepartmentAsiDetails?.isNearbyOpenSpace : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+
+
+
+        <div class="col-lg-6 mt-2">
+            <h3 class="setHeight">Whether any road(s) Exists between the Monument and the Site of
+                Construction/Reconstruction</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>User</mat-label>
+                <input matInput placeholder="user"
+                    [value]="(obpDepartmentAsiDetails?.roadExist) ? obpDepartmentAsiDetails?.roadExist : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+
+        <div class="col-lg-6 mt-2">
+            <h3 class="setHeight">Remarks / additional information</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Remarks</mat-label>
+                <input matInput placeholder="Remarks / additional information"
+                    [value]="(obpDepartmentAsiDetails?.remarks) ? obpDepartmentAsiDetails?.remarks : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+    </div>
+
+    <h3 class="font-weight-bold mt-3">Upload Documents</h3>
+    <hr>
+    <div class="row mb-5">
+        <h3 class="w-100">Elevation Document Name</h3>
+        <ng-container *ngFor="let elevation of allStoredData.addElevationDocuments; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>File Name</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="elevation?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="elevation">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{elevation.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ elevation.fileName}}
+                    </div>
+                    <a (click)="downloadFile(elevation.fileName, elevation.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <h3 class="w-100"> Typical plan floor</h3>
+        <ng-container *ngFor="let floorPlan of allStoredData?.addTypicalFloorPlanDocuments; index as i">
+            <div class="col-md-6  my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>File Name</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="floorPlan?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="floorPlan">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{floorPlan.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ floorPlan.fileName}}
+                    </div>
+                    <a (click)="downloadFile(floorPlan?.fileName, floorPlan?.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <h3 class="w-100"> Upload signature</h3>
+        <ng-container *ngFor="let signature of allStoredData.addSignatureDocList; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Upload signature</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="signature?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="signature">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{signature.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ signature?.fileName}}
+                    </div>
+                    <a (click)="downloadFile(signature.fileName, signature.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <h3 class="w-100 mt-3 mt-md-0">If the Application is on the behalf of the
+            Organisation/Firm, the Signature should be of the head of
+            that</h3>
+
+        <ng-container *ngFor="let headSignature of allStoredData.addHeadSignatureDocuments; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Signature of Head</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="headSignature?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="headSignature">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{headSignature.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ headSignature?.fileName}}
+                    </div>
+                    <a (click)="downloadFile(headSignature.fileName, headSignature.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+
+
+        <h3 class="w-100  mt-3 mt-md-0"> Organisation/Firm</h3>
+        <ng-container *ngFor="let organisation of allStoredData.addSectionDocuments; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Organisation</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="organisation?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="organisation">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{organisation.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ organisation?.fileName}}
+                    </div>
+                    <a (click)="downloadFile(organisation?.fileName, organisation?.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+
+        <h3 class="w-100  mt-3 mt-md-0">Enclose Photographs showing the Monument and the Existing
+            Modern Constructions</h3>
+        <ng-container *ngFor="let photoDocs of allStoredData?.addPhotographDocuments; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Photographs</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="photoDocs?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="photoDocs">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{photoDocs.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ photoDocs?.fileName}}
+                    </div>
+                    <a (click)="downloadFile(photoDocs?.fileName, photoDocs?.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <h3 class="w-100  mt-3 mt-md-0"> Google Earth Images of the area under Reference showing the
+            Monument and the site of Construction Related Activities</h3>
+
+        <ng-container *ngFor="let gEarth of allStoredData?.addGoogleEarthDocuments; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Google earth Images</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="gEarth?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="gEarth">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{gEarth.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ gEarth?.fileName}}
+                    </div>
+                    <a (click)="downloadFile(gEarth?.fileName, gEarth?.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <h3 class="w-100  mt-3 mt-md-0">Ownership Documents duly Attested by an Authorized Officer
+            of the Government</h3>
+        <ng-container *ngFor="let ownerShipDocs of allStoredData?.addOwnershipDocuments; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Attested Ownership Documents</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="ownerShipDocs?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="ownerShipDocs">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{ownerShipDocs.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ ownerShipDocs?.fileName}}
+                    </div>
+                    <a (click)="downloadFile(ownerShipDocs?.fileName, ownerShipDocs?.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+
+
+        <!-- saveNocDrawingAsi -->
+        <h3 class="w-100  mt-3 mt-md-0">Drawing/ layout documents</h3>
+        <ng-container *ngFor="let layout of allStoredData?.saveNocDrawingAsi; index as i">
+            <div class="col-lg-4 col-md-6 my-2 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Drawing documents</mat-label>
+                    <select matNativeControl [disabled]="true">
+                        <option>{{(layout?.nocDocType) ? layout?.nocDocType : 'NA'}}</option>
+                    </select>
+                </mat-form-field>
+            </div>
+            <div class="col-lg-4 col-md-6  my-2 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>File Name</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="layout?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-lg-4 col-md-6  my-2 col-12">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">elevation.nocDocType</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ layout?.fileName}}
+                    </div>
+                    <a (click)="downloadFile(layout?.fileName, layout?.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <h3 class="w-100  mt-3 mt-md-0">Any Other Document</h3>
+        <ng-container *ngFor="let otherDocs of allStoredData?.addAnyOtherDocuments; index as i">
+            <div class="col-md-6 col-12 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>File Name</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="otherDocs?.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 col-12 my-2" *ngIf="otherDocs">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{otherDocs.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ otherDocs.fileName}}
+                    </div>
+                    <a (click)="downloadFile(otherDocs.fileName, otherDocs.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <h3 class="font-weight-bold mt-3">Declaration</h3>
+        <hr>
+        <div class="col-md-6 my-2">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Place</mat-label>
+                <input matInput placeholder="number" [value]="state" [disabled]="true">
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-6 my-2">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Date</mat-label>
+                <input matInput placeholder="number" [value]="currenDate | date: 'dd/MM/yyyy'" [disabled]="true">
+            </mat-form-field>
+        </div>
+        <h3 class="w-100">Seal of Firm (if any)</h3>
+        <ng-container *ngFor="let sealForm of allStoredData.saveSealOfFirm; index as i">
+            <div class="col-md-6 my-2">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>File Name</mat-label>
+                    <input matInput placeholder="Elevation Document" [value]="sealForm.docName" [disabled]="true">
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 my-2" *ngIf="sealForm">
+                <div class="d-flex align-items-center mb-2">
+                    <!-- <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{sealForm.nocDocType}}</h3>                -->
+                    <div class="w-100 long-text-break">
+                        {{ sealForm.fileName}}
+                    </div>
+                    <a (click)="downloadFile(sealForm.fileName, sealForm.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                            <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+        <div class="col-md-6 my-2">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Contact </mat-label>
+                <input matInput placeholder="number"
+                    [value]="(obpDepartmentAsiDetails?.contactNo) ? obpDepartmentAsiDetails?.contactNo : 'NA'"
+                    [disabled]="true">
+            </mat-form-field>
+        </div>
+
+
+        <div class="col-sm-12 mt-3 text-center">
+            <button *ngIf="hideBackBtn" (click)="backToPrevious()" mat-raised-button color="primary" type="button"
+                class="me-3">Back</button>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>

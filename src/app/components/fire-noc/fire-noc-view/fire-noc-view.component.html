@@ -1,0 +1,3052 @@
+<div class="saral-part-1-view user-custome-tabs container customeForms">
+  <div class="row align-items-center">
+
+    <div class="col-md-4 col-12">
+
+      <h1 class="">
+        Status: {{fireNocStatusDetails?.dfsStatusDesc}}
+        <span>
+          <!-- <span >Rejected</span>
+          <span >Pending</span>
+          <span >Approved</span> -->
+          <span></span>
+          <!-- {{USER.status+ "testing"}} -->
+          <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+          <!-- <span >Not Submitted</span> -->
+        </span>
+      </h1>
+    </div>
+    <div *ngIf="this.ownersDetails.paymentStatusId != null || this.ownersDetails.paymentStatusId == '139' && (USER.role.includes('22-30'))" class="dropdown"
+      class="col-md-4 col-12">
+      <button class="btn bg-success text-light dropdown-toggle" type="button" id="dropdownMenuButton"
+        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Download Letter
+      </button>
+      <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+        <a (click)="downloadLetter()" class="dropdown-item">Download Fire Noc Letter</a>
+      </div>
+    </div>
+    <div *ngIf="ownersDetails.dfsLetter != null" class="dropdown" class="col-md-4 col-12">
+      <button class="btn bg-success text-light dropdown-toggle" type="button" id="dropdownMenuButton"
+        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Download Letter
+      </button>
+      <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+        <a (click)="downloadFileDocUUIDPdf(ownersDetails.dfsLetter.docFileName, ownersDetails.dfsLetter.docUUID, 'pdf')"
+          class="dropdown-item">Download Fire Noc Letter</a>
+      </div>
+    </div>
+    <div class="col-md-4 col-12 text-md-end">
+      <h1>Request ID:- {{planGenId}}</h1>
+    </div>
+  </div>
+  <!-- Owner Details -->
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Owner Personal Details
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Name of the Owner<span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Name of the Owner" [value]="ownersDetails?.firstName||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Date of Birth <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Date of Birth" [value]="ownersDetails?.ownerDob||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Nationality<span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Nationality" [value]="ownersDetails?.nationality||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Landline Number</mat-label>
+        <input matInput placeholder="Landline Number" [value]="ownersDetails?.landlineNo||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Mobile Number" [value]="ownersDetails?.mobileNo||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Email <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Email" [value]="ownersDetails?.ownerEmail||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Alternate Email</mat-label>
+        <input matInput placeholder="Alternate Email" [value]="ownersDetails?.alternateEmail||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Aadhar Number</mat-label>
+        <input matInput placeholder="Aadhar Number"  [value]="('XXXXXXXX' + ownersDetails?.aadhaar_card_no.toString().substring(8))||'NA'" [disabled]="true">
+      </mat-form-field>
+
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <!-- <mat-form-field appearance="fill" class="w-100 ">
+          <mat-label>File Name</mat-label>
+          <input
+            matInput
+            placeholder="File Name"
+            [value]=""
+            [disabled]="true"
+          />
+        </mat-form-field> -->
+      <a class="col-2">
+        <button
+          (click)="downloadFileDocUUIDPdf(ownersDetails.aadharCard.docFileName, ownersDetails.aadharCard.docUUID, 'pdf')"
+          class="btn btn-primary ms-2 download">
+          <mat-icon class="">download</mat-icon>
+        </button>
+      </a>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>PAN Number</mat-label>
+        <input matInput placeholder="PAN Number" [value]="ownersDetails?.panNumber||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <!-- <mat-form-field appearance="fill" class="w-100 ">
+          <mat-label>File Name</mat-label>
+          <input
+            matInput
+            placeholder="File Name"
+            [value]=""
+            [disabled]="true"
+          />
+        </mat-form-field> -->
+      <a class="col-2">
+        <button (click)="downloadFileDocUUIDPdf(ownersDetails.
+        panCardFile.docFileName, ownersDetails.
+        panCardFile.docUUID, 'pdf')" class="btn btn-primary ms-2 download">
+          <mat-icon class="">download</mat-icon>
+        </button>
+      </a>
+    </div>
+    <div class=" col-lg-8 col-12 mt-1">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Profile Photo</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Owner Photo
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+            ownerPhoto.docFileName, ownersDetails.
+            ownerPhoto.docUUID, 'pdf')" class="d-flex align-items-center">
+              Profile photo
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+        ownerPhoto.docFileName, ownersDetails.
+        ownerPhoto.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class=" col-lg-8 col-12 mt-1">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Property Ownership Document/Title</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Property Ownership Document
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+            propertyOwnership.docFileName, ownersDetails.
+            propertyOwnership.docUUID, 'pdf')" class="d-flex align-items-center">
+              Property Ownership Document File
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+        propertyOwnership.docFileName, ownersDetails.
+        propertyOwnership.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Details -->
+
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Owner's Address
+    </h3>
+    <div class="row mt-3">
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line1" [value]="ownersDetails?.ownerAddress1||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line2" [value]="ownersDetails?.ownerAddress2||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>City <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="City" [value]="ownersDetails?.city||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Pin Code" [value]="ownersDetails?.pincode||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>State <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="State" [value]="ownersDetails?.state||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+    </div>
+    <h2><strong>Official Address:</strong></h2>
+    <hr>
+    <div class="row mt-3">
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line1" [value]="ownersDetails?.officAddress1||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line2" [value]="ownersDetails?.officAddress2||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>City <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="City" [value]="ownersDetails?.officeCity||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Pin Code" [value]="ownersDetails?.officePincode||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>State <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="State" [value]="ownersDetails?.officeState||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applicant's/User Persoanl details -->
+
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Applicant's/User Personal Details
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Name of the Applicant <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Name of the Applicant" [value]="applicantDetails?.firstName" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Date of Birth <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Date of Birth" [value]="applicantDetails?.applicantDob||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Nationality<span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Nationality" [value]="applicantDetails?.nationality||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Landline Number</mat-label>
+        <input matInput placeholder="Landline Number" [value]="applicantDetails?.landLineNo||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Mobile Number" [value]="applicantDetails?.mobileNumber||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Email <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Email" [value]="applicantDetails?.email||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Alternate Email</mat-label>
+        <input matInput placeholder="Alternate Email" [value]="applicantDetails?.altEmail||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Aadhar Number</mat-label>
+        <input matInput placeholder="Aadhar Number" [value]="('XXXXXXXX' + applicantDetails?.aadharNo.toString().substring(8))||'NA'" [disabled]="true">
+      </mat-form-field>
+
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <!-- <mat-form-field appearance="fill" class="w-100 ">
+          <mat-label>File Name</mat-label>
+          <input
+            matInput
+            placeholder="File Name"
+            [value]=""
+            [disabled]="true"
+          />
+        </mat-form-field> -->
+      <a class="col-2">
+        <button (click)="downloadFileDocUUIDPdf(applicantDetails.
+        aadharCard.docFileName, applicantDetails.
+        aadharCard.docUUID, 'pdf')" class="btn btn-primary ms-2 download">
+          <mat-icon class="">download</mat-icon>
+        </button>
+      </a>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>PAN Number</mat-label>
+        <input matInput placeholder="PAN Number" [value]="applicantDetails?.panNumber||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <!-- <mat-form-field appearance="fill" class="w-100 ">
+          <mat-label>File Name</mat-label>
+          <input
+            matInput
+            placeholder="File Name"
+            [value]=""
+            [disabled]="true"
+          />
+        </mat-form-field> -->
+      <a class="col-2">
+        <button (click)="downloadFileDocUUIDPdf(applicantDetails.
+        panCardFile.docFileName, applicantDetails.
+        panCardFile.docUUID, 'pdf')" class="btn btn-primary ms-2 download">
+          <mat-icon class="">download</mat-icon>
+        </button>
+      </a>
+    </div>
+    <div class=" col-lg-8 col-12 mt-1">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Applicant's Photo</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Applicant's Photo
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+            ownerPhoto.docFileName, applicantDetails.
+            ownerPhoto.docUUID, 'pdf')" class="d-flex align-items-center">
+              Applicant's Photo FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+        ownerPhoto.docFileName, applicantDetails.
+        ownerPhoto.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class=" col-lg-8 col-12 mt-1">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Rent/Lease Agreement</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Rent/Lease Agreement
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+            rentAgreement.docFileName, applicantDetails.
+            rentAgreement.docUUID, 'pdf')" class="d-flex align-items-center">
+              Rent/Lease Agreement FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+        rentAgreement.docFileName, applicantDetails.
+        rentAgreement.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applicant Address -->
+
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Applicant's Address
+    </h3>
+    <h2><strong>Residential Address:</strong></h2>
+    <div class="row mt-3">
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line1" [value]="applicantDetails?.resAddress1||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line2" [value]="applicantDetails?.resAddress2||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>City <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="City" [value]="applicantDetails?.city||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Pin Code" [value]="applicantDetails?.pinCode||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>State <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="State" [value]="applicantDetails?.state||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+    </div>
+    <h2><strong>Official Address:</strong></h2>
+    <hr>
+    <div class="row mt-3">
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line1" [value]="applicantDetails?.officeAddress1||'NA'"
+            [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Address Line2" [value]="applicantDetails?.officeAddress2||'NA'"
+            [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>City <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="City" [value]="applicantDetails?.officeCity||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Pin Code" [value]="applicantDetails?.officePinCode||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>State <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="State" [value]="applicantDetails?.officeState||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <!-- Architect's Personal details -->
+
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Architect's Personal Details
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Name of the Architect <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Name of the Architect" [value]="archName
+        ||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>COA Registration No. <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="COA Registration No." [value]="architectLoginId
+        ||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Mobile Number" [value]="archDetail?.mobileNo
+        ||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Email <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Email" [value]="archDetail?.email
+        ||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Structural Engineer Details -->
+
+  <div  class="row mb-5">
+    <h3 class="heading-title">
+      Structural Engineer Details
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Name of the Structural Engineer <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Name of the Structural Engineer" [value]="ownersDetails?.seName||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>License No. <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="License No." [value]="ownersDetails?.seLicNo||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>License Issued Date <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="License Issued Date" [value]="ownersDetails?.issuedDtm||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Mobile Number" [value]="ownersDetails?.seMobileNo||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Email <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Email" [value]="ownersDetails?.seEmailId||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class=" col-lg-8 col-12 mt-1">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Certificate</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Upload Certificate
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+            uploadCertificate.docFileName, ownersDetails.
+            uploadCertificate.docUUID, 'pdf')" class="d-flex align-items-center">
+              Upload Certificate FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+        uploadCertificate.docFileName, ownersDetails.
+        uploadCertificate.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Sanction Details -->
+
+  <div *ngIf="sanctionDetails" class="row mb-5">
+    <h3 class="heading-title">
+      Sanction Details 
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Sanction Plan ID </mat-label>
+        <input matInput placeholder="Sanction Plan ID" [value]="sanctionDetails?.sanctionPlanId||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Sanction Date </mat-label>
+        <input matInput placeholder="Sanction Date" [value]="sanctionDetails?.sanctionDate||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Sanction File No. </mat-label>
+        <input matInput placeholder="Sanction File No." [value]="sanctionDetails?.sanctionNo||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Sanction Letter Issuance Date </mat-label>
+        <input matInput placeholder="Sanction Letter Issuance Date"
+          [value]="sanctionDetails?.sanctionIssuanceDate||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+  </div>
+  <div class=" col-lg-8 col-12">
+    <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Sanction Plan</h2>
+    <div class="d-flex  mb-2">
+      <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+        Upload Sanction Plan
+      </h3>
+      <div class="w-100">
+        <div class="input-group custom-upload-file-button">
+          <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+          sanctionLetter.docFileName, sanctionDetails.
+          sanctionLetter.docUUID, 'pdf')" class="d-flex align-items-center">
+            Upload Sanction Plan FileName
+          </a>
+        </div>
+      </div>
+      <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+      sanctionLetter.docFileName, sanctionDetails.
+      sanctionLetter.docUUID, 'pdf')">
+        <span class="ms-2 download cursor-pointer">
+          <mat-icon class="text-primary">download</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class=" col-lg-8 col-12">
+    <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Sanction Letter</h2>
+    <div class="d-flex  mb-2">
+      <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+        Upload Sanction Letter
+      </h3>
+      <div class="w-100">
+        <div class="input-group custom-upload-file-button">
+          <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+          sanctionPlan.docFileName, sanctionDetails.
+          sanctionPlan.docUUID, 'pdf')" class="d-flex align-items-center">
+            Upload Sanction Letter FileName
+          </a>
+        </div>
+      </div>
+      <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+      sanctionPlan.docFileName, sanctionDetails.
+      sanctionPlan.docUUID, 'pdf')">
+        <span class="ms-2 download cursor-pointer">
+          <mat-icon class="text-primary">download</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="custom-radio-style mb-4">
+      <mat-label>If Completion Certificate Issued</mat-label>
+      <mat-radio-group [disabled]="true" class="w-100 ml-3">
+        <mat-radio-button class="mt-3" [checked]="(sanctionDetails?.certificate =='Y') ? 'YES' : ''" [value]="'YES'">Yes
+        </mat-radio-button>
+        <mat-radio-button class="mt-3" [checked]="(sanctionDetails?.certificate =='n') ? '' : 'NO'" [value]="'NO'">No
+        </mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+
+  <div class="row mb-5">
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>If Yes, Completion Plan Issued ID </mat-label>
+        <input matInput placeholder="If Yes, Completion Plan Issued ID" [value]="" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Completion Certificate Issuance Date </mat-label>
+        <input matInput placeholder="Completion Certificate Issuance Date"
+          [value]="sanctionDetails?.certificateIssuanceDate||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class=" col-lg-8 col-12">
+    <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Completion Certificate</h2>
+    <div class="d-flex  mb-2">
+      <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+        Upload Completion Certificate
+      </h3>
+      <div class="w-100">
+        <div class="input-group custom-upload-file-button">
+          <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+          completionCertificate.docFileName, sanctionDetails.
+          completionCertificate.docUUID, 'pdf')" class="d-flex align-items-center">
+            Upload Completion Certificate FileName
+          </a>
+        </div>
+      </div>
+      <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+      completionCertificate.docFileName, sanctionDetails.
+      completionCertificate.docUUID, 'pdf')">
+        <span class="ms-2 download cursor-pointer">
+          <mat-icon class="text-primary">download</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class=" col-lg-8 col-12">
+    <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Completion Plan</h2>
+    <div class="d-flex  mb-2">
+      <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+        Upload Completion Plan
+      </h3>
+      <div class="w-100">
+        <div class="input-group custom-upload-file-button">
+          <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+          completionPlan.docFileName, sanctionDetails.
+          completionPlan.docUUID, 'pdf')" class="d-flex align-items-center">
+            Upload Completion Plan FileName
+          </a>
+        </div>
+      </div>
+      <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+      completionPlan.docFileName, sanctionDetails.
+      completionPlan.docUUID, 'pdf')">
+        <span class="ms-2 download cursor-pointer">
+          <mat-icon class="text-primary">download</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- <div class="row mb-5">
+    <div class="custom-radio-style mb-4 col-xxl-4 col-xl-6 col-12">
+      <mat-label>If Addition/Alteration Plan Released</mat-label>
+      <mat-radio-group [disabled]="true" class="w-100 ml-3">
+        <mat-radio-button class="mt-3" [checked]="" [value]="'YES'" [checked]="">Yes</mat-radio-button>
+        <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>If Yes Addition/Alteration ID </mat-label>
+        <input matInput placeholder="If Yes Addition/Alteration ID " [value]="sanctionDetails?.altPlanId||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+  </div> -->
+
+  <!-- <div class="row mb-5">
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Addition/Alteration Date </mat-label>
+        <input matInput placeholder="Addition/Alteration Date " [value]="sanctionDetails?.altDate||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class=" col-lg-8 col-12">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap w-50">Upload Addition/Alteration Plan</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Upload Addition/Alteration Plan
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+            altPlanDoc.docFileName, sanctionDetails.
+            altPlanDoc.docUUID, 'pdf')" class="d-flex align-items-center">
+              Upload Addition/Alteration Plan FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+        altPlanDoc.docFileName, sanctionDetails.
+        altPlanDoc.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- <div class="row mb-5">
+    <div class=" col-lg-8 col-12">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Addition/Alteration Letter</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Upload Addition/Alteration Letter
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+            alterationLetter.docFileName, sanctionDetails.
+            alterationLetter.docUUID, 'pdf')" class="d-flex align-items-center">
+              Upload Addition/Alteration Letter FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+        alterationLetter.docFileName, sanctionDetails.
+        alterationLetter.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="row mb-5">
+    <div class="custom-radio-style mb-4 col-xxl-4 col-xl-6 col-12">
+      <mat-label>If Regularized</mat-label>
+      <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+        <mat-radio-button
+          class="mt-3"
+          [checked]="(sanctionDetails?.regularized ==='Y') ? 'YES' : ''"
+          [value]="'YES'"
+          >Yes {{sanctionDetails?.regularized}}</mat-radio-button
+        >
+        <mat-radio-button
+          class="mt-3"
+          [checked]="(sanctionDetails?.regularized ==='') ? 'NO' : ''"
+          [value]="'NO'"
+          >No</mat-radio-button
+        >
+      </mat-radio-group> -->
+      <mat-radio-group [disabled]="true" class="w-100 ml-3"
+        [value]="sanctionDetails?.regularized === 'Y' ? 'YES' : 'NO'">
+        <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+        <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>If Yes, Regularized ID </mat-label>
+        <input matInput placeholder="If Yes, Regularized ID" [value]="sanctionDetails?.regularizationId|| 'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Regularized Date </mat-label>
+        <input matInput placeholder="Regularized Date" [value]="sanctionDetails?.regularizationDate|| 'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class=" col-lg-8 col-12">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Regularization Plan</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Upload Regularization Plan
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+            regularizationPlan.docFileName, sanctionDetails.
+            regularizationPlan.docUUID, 'pdf')" class="d-flex align-items-center">
+              Upload Regularization Plan FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+        regularizationPlan.docFileName, sanctionDetails.
+        regularizationPlan.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class=" col-lg-8 col-12">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Regularization Letter</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Upload Regularization Letter
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+            regularizationLetter.docFileName, sanctionDetails.
+            regularizationLetter.docUUID, 'pdf')" class="d-flex align-items-center">
+              Upload Regularization Letter FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+        regularizationLetter.docFileName, sanctionDetails.
+        regularizationLetter.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class=" col-lg-8 col-12">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload As built drawing Verified by Architect</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Upload As built drawing Verified by Architect
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+            drawingVerified.docFileName, sanctionDetails.
+            drawingVerified.docUUID, 'pdf')" class="d-flex align-items-center">
+              Upload As built drawing Verified by Architect FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+        drawingVerified.docFileName, sanctionDetails.
+        drawingVerified.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class=" col-lg-8 col-12">
+      <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Upload Structure Stability Certificate</h2>
+      <div class="d-flex  mb-2">
+        <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+          Upload Structure Stability Certificate
+        </h3>
+        <div class="w-100">
+          <div class="input-group custom-upload-file-button">
+            <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+            structureStabilityCertificate.docFileName, sanctionDetails.
+            structureStabilityCertificate.docUUID, 'pdf')" class="d-flex align-items-center">
+              Upload Structure Stability Certificate FileName
+            </a>
+          </div>
+        </div>
+        <a (click)="downloadFileDocUUIDPdf(sanctionDetails.
+        structureStabilityCertificate.docFileName, sanctionDetails.
+        structureStabilityCertificate.docUUID, 'pdf')">
+          <span class="ms-2 download cursor-pointer">
+            <mat-icon class="text-primary">download</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Property Details -->
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Property Details
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Building Type</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{
+            propertyDetails?.type
+            || "NA"
+            }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Others</mat-label>
+        <input matInput placeholder="Others" [value]="propertyDetails?.other|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Building Sub-Type</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{
+            propertyDetails?.subType
+            || "NA"
+            }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Property No</mat-label>
+        <input matInput placeholder="Property No" [value]="propertyDetails?.propertyNo|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Plot Area</mat-label>
+        <input matInput placeholder="Plot Area" [value]="propertyDetails?.plotArea|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total No. of Floors</mat-label>
+        <input matInput placeholder="Property No" [value]="propertyDetails?.totalFloor
+        || 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+
+    <div *ngFor="let floor of floorDetails; let i = index" class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>{{floor.floorNumber}}</mat-label>
+        <input matInput placeholder="Property No" [value]="floor?.floorArea || 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total No. of Basements</mat-label>
+        <input matInput placeholder="Property No" [value]="propertyDetails?.
+        totalBasement || 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+
+    <div *ngFor="let floor of baseMentDetails; let i = index" class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>{{floor.basementNo}}</mat-label>
+        <input matInput placeholder="Property No" [value]="floor?.basementArea || 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+
+    <div *ngFor="let floor of baseMentDetails; let i = index" class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>{{floor.basementNo}} Purpose</mat-label>
+        <input matInput placeholder="Property No" [value]="floor?.basementPurpose || 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+
+  </div>
+
+  <!-- Property Address -->
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Property Address
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Zone</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{
+            propertyDetails?.propertyZone
+            || "NA"
+            }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Ward</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{
+            propertyDetails?.propertyWard
+            || "NA"
+            }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Colony</mat-label>
+        <input matInput placeholder="Colony" [value]="propertyDetails?.propertyColony|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Block</mat-label>
+        <input matInput placeholder="Block" [value]="propertyDetails?.propertyBlock|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Address Line1" [value]="propertyDetails?.address1|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+        <input matInput placeholder="Address Line2" [value]="propertyDetails?.address2|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>City</mat-label>
+        <input matInput placeholder="City" [value]="propertyDetails?.city|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Pin code</mat-label>
+        <input matInput placeholder="Pin code" [value]="propertyDetails?.pincode|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>State</mat-label>
+        <input matInput placeholder="State" [value]="propertyDetails?.state|| 'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Weather flooding point</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{
+            propertyDetails?.floodingPoint
+            || "NA"
+            }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+  </div>
+
+
+  <!-- Establishment Details -->
+
+  <div *ngIf="establishmentDetails" class="row mb-5">
+    <h3 class="heading-title">
+      Establishment Details
+    </h3>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Establishment Name/Coaching Name</mat-label>
+        <input matInput placeholder="Establishment Name/Coaching Name"
+          [value]="establishmentDetails?.coachingName||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Business Type</mat-label>
+        <input matInput placeholder="Business Type" [value]="establishmentDetails?.businessType||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Other</mat-label>
+        <input matInput placeholder="Other" [value]="establishmentDetails?.other||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="custom-radio-style mb-4 col-xxl-4 col-xl-6 col-12">
+      <mat-label>Whether Coaching Registered</mat-label>
+      <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+        <mat-radio-button class="mt-3" [checked]=""
+         [value]="'YES'" 
+         [checked]="">Yes</mat-radio-button>
+        <mat-radio-button class="mt-3" 
+        [checked]="" 
+        [value]="'NO'">No</mat-radio-button>
+      </mat-radio-group> -->
+      <mat-radio-group [disabled]="true" class="w-100 ml-3"
+        [value]="establishmentDetails?.whtCoachingRegstr === 'Y' ? 'YES' : 'NO'">
+        <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+        <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>If Yes, Coaching Registration Date</mat-label>
+        <input matInput placeholder="If Yes, Coaching Registration Date"
+          [value]="establishmentDetails?.whtCoachingRegstr||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Establishment Registartion No.</mat-label>
+        <input matInput placeholder="Establishment Registartion No." [value]="establishmentDetails?.regNo||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>GST Number</mat-label>
+        <input matInput placeholder="GST Number" [value]="establishmentDetails?.gstNo||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total No. of students in Coaching</mat-label>
+        <input matInput placeholder="Total No. of students in Coaching"
+          [value]="establishmentDetails?.establishmentDetails||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div *ngIf="establishmentDetails" class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of Class Rooms in Coaching Centre</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            <!-- {{
+                    dfsNocDetails.divison
+                      ? divisionValues[dfsNocDetails.divison - 1]
+                      : "NA"
+                  }} -->
+            {{establishmentDetails.totalClassRoom}}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Area of Class Room1</mat-label>
+        <input matInput placeholder="Area of Class Room1" [value]="establishmentDetails?.totalClassRoom ||'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of Students in Class Room 1</mat-label>
+        <input matInput placeholder="No. of Students in Class Room 1"
+          [value]="establishmentDetails?.totalStudent ||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Area of Class Room2</mat-label>
+        <input matInput placeholder="Area of Class Room2" [value]="establishmentDetails?.totalClassRoom || 'NA'"
+          [disabled]="true">
+      </mat-form-field>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of Students in Class Room 2</mat-label>
+        <input matInput placeholder="No. of Students in Class Room 2"
+          [value]="establishmentDetails?.totalStudent ||'NA'" [disabled]="true">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class=" col-lg-8 col-12">
+    <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Registration Certificate</h2>
+    <div class="d-flex  mb-2">
+      <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+        Registration Certificate
+      </h3>
+      <div class="w-100">
+        <div class="input-group custom-upload-file-button">
+          <a (click)="downloadFileDocUUIDPdf(establishmentDetails.
+          registrationCertificate.docFileName, establishmentDetails.
+          registrationCertificate.docUUID, 'pdf')" class="d-flex align-items-center">
+            Registration Certificate FileName
+          </a>
+        </div>
+      </div>
+      <a (click)="downloadFileDocUUIDPdf(establishmentDetails.
+      registrationCertificate.docFileName, establishmentDetails.
+      registrationCertificate.docUUID, 'pdf')">
+        <span class="ms-2 download cursor-pointer">
+          <mat-icon class="text-primary">download</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class=" col-lg-8 col-12">
+    <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">GST Registration Document</h2>
+    <div class="d-flex  mb-2">
+      <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+        GST Registration Document
+      </h3>
+      <div class="w-100">
+        <div class="input-group custom-upload-file-button">
+          <a (click)="downloadFileDocUUIDPdf(establishmentDetails.
+          gstregistration.docFileName, establishmentDetails.
+          gstregistration.docUUID, 'pdf')" class="d-flex align-items-center">
+            GST Registration Document FileName
+          </a>
+        </div>
+      </div>
+      <a (click)="downloadFileDocUUIDPdf(establishmentDetails.
+      gstregistration.docFileName, establishmentDetails.
+      gstregistration.docUUID, 'pdf')">
+        <span class="ms-2 download cursor-pointer">
+          <mat-icon class="text-primary">download</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class=" col-lg-8 col-12">
+    <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Photograph of Building</h2>
+    <div class="d-flex  mb-2">
+      <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+        Photograph of Building
+      </h3>
+      <div class="w-100">
+        <div class="input-group custom-upload-file-button">
+          <a (click)="downloadFileDocUUIDPdf(establishmentDetails.
+          photographBuilding.docFileName, establishmentDetails.
+          photographBuilding.docUUID, 'pdf')" class="d-flex align-items-center">
+            Photograph of Building FileName
+          </a>
+        </div>
+      </div>
+      <a (click)="downloadFileDocUUIDPdf(establishmentDetails.
+      photographBuilding.docFileName, establishmentDetails.
+      photographBuilding.docUUID, 'pdf')">
+        <span class="ms-2 download cursor-pointer">
+          <mat-icon class="text-primary">download</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!--<mat-tab label="NOC Form Part 1"> -->
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Disclaimer: Check list according to DFS Act 2007, rules 2010 and NBC (part
+      IV)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field>
+        <mat-label>Division</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{
+            fireNocDetails?.divison
+            || "NA"
+            }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Type of Occupancy (As per clause 1.4.75 of UBBL 2016)</mat-label>
+        <input matInput placeholder="Type of Occupancy (As per clause 1.4.75 of UBBL 2016)" type="text"
+          [value]="fireNocDetails?.typeOccupancy || 'NA'" [disabled]="true" appUppercaseInput />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Height of the building (In meters)</mat-label>
+        <input matInput placeholder="Height of the building (In meters)" type="text"
+          [value]="fireNocDetails?.heightOfBuilding|| 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of floors</mat-label>
+        <input matInput placeholder="Number of floors" [value]="fireNocDetails?.totalNoFloor||'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Covered area at ground floor (In Sq mt.)</mat-label>
+        <input matInput placeholder="Covered area at ground floor (In Sq mt.)" type="number"
+          [value]="fireNocDetails?.grndFlrCvrdArea|| 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Typical floor area (In Sq mt.)</mat-label>
+        <input matInput placeholder="Typical floor area (In Sq mt.)" type="number"
+          [value]="fireNocDetails?.floorArea || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of basement</mat-label>
+        <input matInput placeholder="No. of basement" [value]="fireNocDetails?.noOfBasement  || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basement floor area (In Sq mt.)</mat-label>
+        <input matInput placeholder="Basement floor area (In Sq mt.)" type="number"
+          [value]="fireNocDetails?.basementFloorArea|| 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total covered area on all floor (including stilt and basements) (In
+          Sq mt.)</mat-label>
+        <input matInput placeholder="Total covered area on all floor (including stilt and basements) (In Sq mt.)"
+          type="number" [value]="fireNocDetails?.totalFlrCvrdArea||'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Access to building (As per clause 8.2/7.13.3 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Road width (In meter)</mat-label>
+        <input matInput placeholder="Road width (In meter)" type="number" [value]="fireNocDetails?.roadWidth || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Gate width (In meter)</mat-label>
+        <input matInput placeholder="Gate width (In meter)" type="number" [value]="fireNocDetails?.gateWidth || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Width of Internal Road (In meter)</mat-label>
+        <input matInput placeholder="Width of Internal Road (In meter)" type="number"
+          [value]="fireNocDetails?.intRoadWidth || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Distance of the internal road from building line (In
+          meter)</mat-label>
+        <input matInput placeholder="Distance of the internal road from building line (In meter)" type="number"
+          [value]="fireNocDetails?.distIntRoadFromBlding || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.remark || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Number, width, type & arrangement of exits(As per clause 7.8 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Travel distance (In meter)</mat-label>
+        <input matInput placeholder="Travel distance (In meter)" type="number"
+          [value]="fireNocDetails?.travelDistance || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Dead end travel distance (In meter)</mat-label>
+        <input matInput placeholder="Dead end travel distance (In meter)" type="number"
+          [value]="fireNocDetails?.deadEndTrvlDist || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+
+    <h3 class="heading-title">
+      No of Staircases (As per clause 7.10.1 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Upper Floors</mat-label>
+        <input matInput placeholder="Upper Floors" type="number" [value]="fireNocDetails?.uprFlrStairNo || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basements</mat-label>
+        <input matInput placeholder="Basements" type="number" [value]="fireNocDetails?.basementStairNo || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Width of staircase (As per clause 8.4.3 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Upper floor (In meter)</mat-label>
+        <input matInput placeholder="Upper floor (In meter)" type="number"
+          [value]="fireNocDetails?.widthStairUprFlr || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basement (In meter)</mat-label>
+        <input matInput placeholder="Basement (In meter)" type="number"
+          [value]="fireNocDetails?.widthStairBasement || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <div class="custom-radio-style mb-4">
+        <mat-label>Provision of Staircase (As per clause 7.11 of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button class="mt-3"
+           [checked]="(fireNocDetails?.provWdthStaircase ==='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3"
+           [checked]="(fireNocDetails?.provWdthStaircase==='n')? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.provWdthStaircase === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Tower (As per clause 1.4.46 /9.3.13 of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button class="mt-3" [checked]="((fireNocDetails?.widthStaircasesFireTower ==='Y') ? 'YES' : '')"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.widthStaircasesFireTower ==='') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.widthStaircasesFireTower === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of continuous staircases to terrace. (As per clause 7.11(m) of
+          UBBL 2016)</mat-label>
+        <input matInput placeholder="No. of continuous staircases to terrace. (As per clause 7.11(m) of UBBL 2016)"
+          type="number" [value]="fireNocDetails?.wdthStarircasesOfTerrace || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Ramp if any(width in meter) (As per clause 8.4.7 of UBBL
+          2016)</mat-label>
+        <input matInput placeholder="Ramp if any(width in meter) (As per clause 8.4.7 of UBBL 2016)" type="number"
+          [value]="fireNocDetails?.widthRampStaircases || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Protection of Exits (As per clause 7.5 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <div class="custom-radio-style mb-4">
+        <mat-label>Fire Check door. (As per clause 8.4.5 (c)of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.extFireChkDoor =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.extFireChkDoor =='n') ? 'NO' : ''" [value]="'NO'">
+            No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.extFireChkDoor === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Rating In Hours</mat-label>
+        <input matInput placeholder="Rating In Hours" type="number" [value]="fireNocDetails?.exitratingHr || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Pressurization. (As per clause 9.3.2 of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.exitPressurization =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.exitPressurization =='n') ? 'YES' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.exitPressurization === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL
+          2016)</mat-label>
+        <input matInput placeholder="Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL 2016)"
+          type="number" [value]="fireNocDetails?.exitDoorWidth || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Door Size (Width In meter) (As per clause 7.12/7.23of UBBL
+          2016)</mat-label>
+        <input matInput placeholder="Door Size (In meter) (As per clause 7.12/7.23of UBBL 2016)" type="number"
+          [value]="fireNocDetails?.exitNoDoorClass || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Door Size (Length In meter) (As per clause 7.12/7.23of UBBL
+          2016)</mat-label>
+        <input matInput placeholder="Door Size (In meter) (As per clause 7.12/7.23of UBBL 2016)" type="number"
+          [value]="" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.exitRemark || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- <mat-tab label="NOC Form Part 2">-->
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Compartmentation(As per clause 8.4.6 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Compartment size (Area in Sq mt.)</mat-label>
+        <input matInput placeholder="Compartment size (Area in Sq mt.)" type="number"
+          [value]="fireNocDetails?.compartmentSize || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of fire compartments at upper floor</mat-label>
+        <input matInput placeholder="No of fire compartments at upper floor" type="number"
+          [value]="fireNocDetails?.compartmentNoUprFlr|| 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of fire compartments at Basement Level</mat-label>
+        <input matInput placeholder="No of fire compartments at Basement Level" type="number"
+          [value]="fireNocDetails?.compartmentNobasement|| 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Type of Compartmentation
+    </h3>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>By Fire resisting wall of 02 hrs rating</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.fireRstWallRating === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>By Fire curtain of 02 hrs rating</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.fireCurationRating === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>By water curtain</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.compartemntTypByWtrCurtain === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Dampers</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.fireDampers === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire check door</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.fireTypeCheckDoors === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.typeRemarks || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Smoke Management System
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Mechanical / Natural</mat-label>
+        <input matInput placeholder="Mechanical / Natural" type="text" [value]="fireNocDetails?.smokeMechNatr || 'NA'"
+          [disabled]="true" appUppercaseInput />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Basement air changes (12 ACPH)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.baseMentAirChange === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Upper floors air changes (12 ACPH)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.uprFlrAirChange === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fresh air supply at bottom level</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]=" " [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.freshAirSplyBtmlvl === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Exhaust air discharge at ceiling level</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.exhstAirDischargeCeilngLvl === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Provision of fresh air cut outs</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.freshAirCutOuts === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Provision of exhaust air cut outs</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.exhaustAirCutouts === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Ventilation calculations</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.ventilnCal === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.smokeRemarks || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+
+    <h3 class="heading-title">
+      Fire Extinguishers As per clause 9.3.9 of UBBL 2016& (IS 2190)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total numbers on each floor</mat-label>
+        <input matInput placeholder="Total numbers on each floor" type="number"
+          [value]="fireNocDetails?.totalFireExtngsrEachFloor || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.fireExtngsrRemarks || 'NA'" [disabled]="true"
+          maxlength="500" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+
+    <h3 class="heading-title">
+      First-aid hose reels As per clause 9.3.9 of UBBL 2016
+    </h3>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Location near stairs</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.firstAidLocationNrStairs === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total no. of each floor</mat-label>
+        <input matInput placeholder="Total no. of each floor" type="number"
+          [value]="fireNocDetails?.totalNoFirstAidEchFlr || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.firstAidRemark || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+
+    <h3 class="heading-title">
+      Automatic fire detection and alarming system As per clause 9.3.9 of UBBL
+      2016& (IS 2189)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Type of detectors</mat-label>
+        <input matInput placeholder="Type of detectors" type="text"
+          [value]="fireNocDetails?.autoFireDetectTypeDect || 'NA'" [disabled]="true" appUppercaseInput />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6"></div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Detector above false ceiling</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.autoFireDetectAbvFlseCeiling === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Provision of detectors in duct, shaft etc.</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.autoFireDetectProvDuct === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.autoFireDetectRemarks || 'NA'" [disabled]="true"
+          maxlength="500" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Manually operated electric fire alarm(MOEFA) (As per clause 9.3.9 of
+          UBBL 2016)</mat-label><br />
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-2">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.autoFireAlarmManually === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Public address system (As per clause 9.3.9 of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.autoFireDetectPublicAdrsSystem === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+  </div>
+
+  <!-- <mat-tab label="NOC Form Part 3">-->
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Automatic sprinkler system(As per clause 9.3.9 of UBBL 2016 & IS 15105)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total no of sprinkler head in one installation (approx.) as per
+          IS-15105</mat-label>
+        <input matInput placeholder="Total no of sprinkler head in one installation (approx.) as per IS-15105"
+          [value]="fireNocDetails?.totalSprinkler || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basement</mat-label>
+        <input matInput placeholder="Basement" [value]="fireNocDetails?.autoSprinklerBasement || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Upper floor</mat-label>
+        <input matInput placeholder="Upper floor" [value]="fireNocDetails?.autoSprinklerUprFloor || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Sprinkler above false ceiling</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.autoSprinklerAbvFalseCeiling =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.autoSprinklerAbvFalseCeiling =='n') ? 'YES' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.autoSprinklerAbvFalseCeiling === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Calculation as per IS 15105</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.autoSprnklerCal === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Service Inlet</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.autoSprinklerFireService === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <h3 class="heading-title">
+      Internal hydrants (As per clause IS 3844)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Size of riser/down comer (in mm)</mat-label>
+        <input matInput placeholder="Size of riser/down comer (in mm)"
+          [value]="fireNocDetails?.intHydrntSzRiser || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of hydrants per floor</mat-label>
+        <input matInput placeholder="Number of hydrants per floor" [value]="fireNocDetails?.intHydrntNoFlr || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Location near to staircase</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.intHydrantLocNearStairCase =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.intHydrantLocNearStairCase =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.intHydrantLocNearStairCase === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Hose boxes near each landing valve</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.intHydrntHoseBox =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.intHydrntHoseBox =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.intHydrntHoseBox === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Service Inlet</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.intHydrantFireSrvcInlet =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.intHydrantFireSrvcInlet =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.intHydrantFireSrvcInlet === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.intHydrantRemarks || 'NA'" [disabled]="true"
+          maxlength="500" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Yard hydrants as per IS 13039
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total no of yard hydrants</mat-label>
+        <input matInput placeholder="Total no of yard hydrants" [value]="fireNocDetails?.yardHydrantTotal || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of hose box</mat-label>
+        <input matInput placeholder="Number of hose box" [value]="fireNocDetails?.yardHydrantsNoHoseBox || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Distance between two yard hydrants (in meter)</mat-label>
+        <input matInput placeholder="Distance between two yard hydrants (in meter)"
+          [value]="fireNocDetails?.yardHydrantDistBwTwoHydrants || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.yardHydrantRemarks || 'NA'" [disabled]="true"
+          maxlength="500" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Pumping Arrangements (As per clause 9.3.9 of UBBL 2016)
+    </h3>
+    <h4 class="p-1 mt-2" style="font-weight: 500">Ground Level</h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Location of pump room</mat-label>
+        <input matInput placeholder="Location of pump room" type="text" [value]="fireNocDetails?.locPumpRoom || 'NA'"
+          [disabled]="true" appUppercaseInput />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Discharge of main pump (liter per minute)</mat-label>
+        <input matInput placeholder="Discharge of main pump (liter per minute)" type="number"
+          [value]="fireNocDetails?.mainPumpDischarge || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Head of main pump (in meter)</mat-label>
+        <input matInput placeholder="Head of main pump (in meter)" type="number"
+          [value]="fireNocDetails?.mainPumpHead || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of main pumps</mat-label>
+        <input matInput placeholder="Number of main pumps" type="number" [value]="fireNocDetails?.noOfMainPump || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Jockey pump output (LPM)</mat-label>
+        <input matInput placeholder="Jockey pump output (LPM)" type="number"
+          [value]="fireNocDetails?.jockPumpOutput || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Jockey pump head (in meter)</mat-label>
+        <input matInput placeholder="Jockey pump head (in meter)" type="number"
+          [value]="fireNocDetails?.jockPumpHead || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of Jockey Pumps</mat-label>
+        <input matInput placeholder="Number of Jockey Pumps" type="number"
+          [value]="fireNocDetails?.noOfJockPump || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Standby pump output(LPM)</mat-label>
+        <input matInput placeholder="Standby pump output(LPM)" type="number"
+          [value]="fireNocDetails?.standByPumpOutput || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Standby pump head (in meter)</mat-label>
+        <input matInput placeholder="Standby pump head (in meter)" type="number"
+          [value]="fireNocDetails?.standByPumpHead || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Direct access to pump house from ground level</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.drctAcsPumpHouse =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.drctAcsPumpHouse =='n') ? 'YES' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.drctAcsPumpHouse === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <h4 class="p-1 mt-2" style="font-weight: 500">Terrace level</h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Discharge of pump(LPM)</mat-label>
+        <input matInput placeholder="Discharge of pump(LPM)" [value]="fireNocDetails?.tercLvlDchrgPump || 'NA' "
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Head of the pump</mat-label>
+        <input matInput placeholder="Head of the pump" type="number" [value]="fireNocDetails?.trcLvlPumpHead || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.trcRemarks || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+  <!--<mat-tab label="NOC Form Part 4">-->
+
+  <div class="row mb-5">
+    <h3 class="heading-title">
+      Captive water storage for firefighting (As per clause 9.3.9of UBBL 2016&
+      IS 15105)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Location of underground tank</mat-label>
+        <input matInput placeholder="Location of underground tank" type="text"
+          [value]="fireNocDetails?.wtrLvlUndrGrndtank || 'NA'" [disabled]="true" appUppercaseInput />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Underground tank capacity (In Liters)</mat-label>
+        <input matInput placeholder="Underground tank capacity (In Liters)" type="number"
+          [value]="fireNocDetails?.wtrUndrGrndTankCapcity || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Draw off Connection</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrDrawoffConnect =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrDrawoffConnect =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.wtrDrawoffConnect === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Service Inlet</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrFireServiceInlet =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrFireServiceInlet =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.wtrFireServiceInlet === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Access to tank</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrAcsTank =='Y') ? 'YES' : ''" [value]="'YES'">Yes
+          </mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrAcsTank =='n') ? 'NO' : ''" [value]="'NO'">No
+          </mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.wtrAcsTank === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Overhead tank capacity (In Liters)</mat-label>
+        <input matInput placeholder="Overhead tank capacity (In Liters)"
+          [value]="fireNocDetails?.wtrTankOverHdCapcty || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Ladder for inspection</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-2">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrLdrFrInspct =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrLdrFrInspct =='n') ? 'NO' : ''" [value]="'NO'">
+            No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.wtrLdrFrInspct === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6"></div>
+    <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Cross section drawing of tanks</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrCrssSecDrawtanks =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrCrssSecDrawtanks =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.wtrCrssSecDrawtanks === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.wtrTankRemarks || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Exit Signage (As per clause 7.11 (r) of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrExitSignage =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.wtrExitSignage =='n') ? 'NO' : ''" [value]="'NO'">
+            No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.wtrExitSignage === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <h3 class="heading-title">
+      Provision of lifts (As per clause 8.4.4/9.3.3 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of passenger lifts</mat-label>
+        <input matInput placeholder="No of passenger lifts" [value]="fireNocDetails?.pressurLift || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of car lifts</mat-label>
+        <input matInput placeholder="No of car lifts" [value]="fireNocDetails?.pressurLift || 'NA'" [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of fire lifts</mat-label>
+        <input matInput placeholder="No. of fire lifts" [value]="fireNocDetails?.noOfFireLift || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Firemans grounding switch</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-1">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftFiremanGrndngSwtch =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftFiremanGrndngSwtch =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.lftFiremanGrndngSwtch === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Pressurization of lift shaft. (As per clause 8.4.4 m of UBBL
+          2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftPrsrShaft =='Y') ? 'YES' : ''" [value]="'YES'">
+            Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftPrsrShaft =='n') ? 'NO' : ''" [value]="'NO'">No
+          </mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.lftPrsrShaft === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Pressurization of lift lobby. (As per clause 8.4.4 m of UBBL
+          2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftPrsrLobby =='Y') ? 'YES' : ''" [value]="'YES'">
+            Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftPrsrLobby =='n') ? 'NO' : ''" [value]="'NO'">No
+          </mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.lftPrsrLobby === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.liftRemarks || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Standby power supply (As per clause 8.5.3 of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftStandByPowerSupply =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.lftStandByPowerSupply =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.lftStandByPowerSupply === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <h3 class="heading-title">
+      Refuge Area (As per clause 9.3.6/ 9.3.7 of UBBL 2016)
+    </h3>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Levels or floors</mat-label>
+        <input matInput placeholder="Levels or floors" type="text" [value]="fireNocDetails?.refgLvlFlr || 'NA'"
+          [disabled]="true" appUppercaseInput />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Area at each Level (In sq mt.)</mat-label>
+        <input matInput placeholder="Area at each Level (In sq mt.)" [value]="fireNocDetails?.rfgAreaEachLevel || 'NA'"
+          [disabled]="true" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Direct access to nearest staircase</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.rfgDrctAcsNrStairCases =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.rfgDrctAcsNrStairCases =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.rfgDrctAcsNrStairCases === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire check floor (As per clause 9.3.8 of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.rfgFireChkFloor =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.rfgFireChkFloor =='n') ? 'NO' : ''" [value]="'NO'">
+            No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.rfgFireChkFloor === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.rfgRemarks || 'NA'" [disabled]="true" maxlength="500"
+          rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <h3 class="heading-title">
+      Fire control room ( 9.3.10/ 9.3.14 of UBBL 2016)
+    </h3>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Location near main entrance at ground floor</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.fireCtrlLocNrMainEntrance =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.fireCtrlLocNrMainEntrance =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.fireCtrlLocNrMainEntrance === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Provision of fire safety officer (9.3.14 of UBBL 2016)</mat-label>
+        <!-- <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.fireCtrlRoomProvSafetyOfcr =='Y') ? 'YES' : ''"
+            [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" [checked]="(fireNocDetails?.fireCtrlRoomProvSafetyOfcr =='n') ? 'NO' : ''"
+            [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group> -->
+        <mat-radio-group [disabled]="true" class="w-100 ml-3"
+          [value]="fireNocDetails?.fireCtrlRoomProvSafetyOfcr === 'Y' ? 'YES' : 'NO'">
+          <mat-radio-button class="mt-3" value="YES">Yes</mat-radio-button>
+          <mat-radio-button class="mt-3" value="NO">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="fireNocDetails?.fireCtrlRoomRemarks || 'NA'" [disabled]="true"
+          maxlength="500" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2"></div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Special fire protection systems for protection of special risks, if
+          any (special risks-transformer, electrical panel, petroleum products,
+          boiler room etc.)</mat-label>
+        <textarea matInput autosize [value]="" [disabled]="true" maxlength="500" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+
+    <!--<mat-tab label="NOC Form Part 5">-->
+
+    <h3 class="heading-title">
+      Drawing/document for Fire NOC (dwg/pdf) :
+    </h3>
+    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Division</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{fireNocDetails?.divison || 'NA'}}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+    <ng-container>
+      <div class="col-md-6 d-flex">
+        <mat-form-field appearance="fill" class="w-100 col-9">
+          <mat-label>File Name</mat-label>
+          <input matInput placeholder="File Name" [value]="" [disabled]="true" />
+        </mat-form-field>
+        <a class="col-2">
+          <button class="btn btn-primary ms-2 download">
+            <mat-icon class="">download</mat-icon>
+          </button>
+        </a>
+      </div>
+    </ng-container>
+
+    <!-- <div class="col-xl-3 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                           <mat-form-field appearance="fill" class="w-100">
+                                             <input matInput placeholder="Document name" maxlength="100" [value]="(dfsNocDetails.buildingHt) ? dfsNocDetails.buildingHt : 'NA'"  [disabled]="true"     "noOfCarLifts" appUppercaseInput >
+                                           </mat-form-field>
+                                         </div>
+                                         <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-4">
+                                           <div class="input-group custom-upload-file-button">
+                                             <label class="input-group-text" for="degreeCertificate">Upload File</label>
+                                             <input type="file" class="form-control" id="degreeCertificate">
+                                           </div>
+                                         </div>
+                                        -->
+    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea matInput autosize [value]="" [disabled]="true" maxlength="500" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+
+    <h3 class="heading-title">
+      Address of the Competent authority
+    </h3>
+    <span>
+      Chief Fire Officers <br />
+      Delhi Fire Services <br />
+      Barakhamba Rd, New Super Bazar, Block M <br />
+      Connaught Place, New Delhi, Delhi 110001 <br />
+      Phone:011 2341 4444 <br />
+      Email Id - Dohqfpw.dlfire@nic.in <br />
+    </span>
+
+    <h3 class="heading-title">
+      Declaration By Applicant
+    </h3>
+    <div>
+      <mat-checkbox [checked]="true" [disabled]="true">That the aforesaid building has been planned and designed strictly as
+        per the provisions of the unified building bye law -2016.</mat-checkbox>
+      <mat-checkbox class="mt-3" [checked]="true" [disabled]="true">That fire and life safety provision in the aforesaid
+        building have been
+        planned as per the provisions of unified building bye law 2016/ national
+        building code of India 2005 and relevant code of
+        standards.</mat-checkbox>
+    </div>
+
+  </div>
+
+
+  <!-- WorkFlow History -->
+
+
+
+  <div class="container" *ngIf="workFlowHistoryDetails">
+    <h2 class="heading-title d-flex justify-content-between align-items-center cursor-pointer"
+      (click)="workFlowExtendable()">
+      Workflow History
+      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_down"
+        *ngIf="!workFlowExtend">
+      </mat-icon>
+      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_up" *ngIf="workFlowExtend">
+      </mat-icon>
+    </h2>
+    <div *ngIf="workFlowExtend" class="">
+      <table class="d-initial  table table-hover custome-table2 table-responsive ">
+        <thead>
+          <tr>
+
+            <!-- Vishal start -->
+            <th scope="col" class="text-primary">Assigned On</th>
+            <th scope="col" class="text-primary">Assigned By</th>
+            <th scope="col" class="text-primary">SNo</th>
+            <th scope="col" class="text-primary">Assigned To</th>
+            <th scope="col" class="text-primary">Status</th>
+            <th scope="col" class="text-primary">Completed By</th>
+            <th scope="col" class="text-primary">Completed On</th>
+            <th scope="col" class="text-primary">Remarks</th>
+            <th scope="col" class="text-primary">Processing Time</th>
+          </tr>
+        </thead>
+                    <!-- Vishal end -->
+
+        <tbody class="tbodyu">
+          <ng-container *ngFor="let user of workFlowHistoryDetails; index as i" class="ng-container">
+            <tr *ngIf="user.status!='START'">
+              <td scope="row">{{i+1}}</td>
+              <td>
+                {{user.assignedBy}}
+              </td>
+              <td>
+                {{user.assignedOn| date:'medium'}}
+              </td>
+              <td>
+                {{user.assignedTo}}
+
+              </td>
+              <td>
+                {{user.status}}
+
+              </td>
+              <td>
+                {{user.completedBy}}
+
+              </td>
+              <td>
+                <!-- {{user.completedOn|date: 'dd/MM/yyyy'}} -->
+                {{user.completedOn| date:'medium'}}
+
+              </td>
+              <td>
+                {{user.remarks}}
+
+              </td>
+              <td>
+                {{user.processingTime}}
+              </td>
+
+            </tr>
+            <tr *ngIf="user.status=='START'" class="ngif">
+              <th scope="row">{{i+1}}</th>
+
+              <td>
+                {{user.assignedBy}}
+              </td>
+              <td>
+                {{user.assignedOn| date:'medium'}}
+              </td>
+              <td>
+                {{user.assignedTo}}
+              </td>
+              <td>
+                {{user.status}}
+              </td>
+              <td>
+                {{user.completedBy}}
+              </td>
+              <td>
+                {{user.completedOn| date:'medium'}}
+              </td>
+
+              <td>
+                {{user.remarks}}
+
+              </td>
+              <td>
+                {{user.processingTime}}
+
+              </td>
+
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+
+    </div>
+    <hr>
+  </div>
+
+
+  <div class="container"
+    *ngIf="(!isInspection && !isApproved || USER.role.includes('22-7')) && (USER.role.includes('22-6') || USER.role.includes('22-7') || USER.role.includes('22-30'))">
+    <form [formGroup]="WorkFlowForm">
+      <div>
+        <h3 class="heading-title">Remarks</h3>
+        <div class=" row Hello">
+          <div class="row">
+            <div class="col-12 col-sm-6 col-md-4">
+              <mat-form-field appearance="fill" class="custome-textArea">
+                <mat-label>Remarks</mat-label>
+                <textarea matInput placeholder="remark" formControlName="remark" required maxlength="10000"></textarea>
+              </mat-form-field>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center justify-content-sm-between mb-5 mt-3 flex-wrap ">
+        <button mat-raised-button class="bg-danger text-light mb-2 mb-sm-2 mb-md-0 "
+          (click)="submitWorkflow('SUBMIT REJECTION')">Reject</button>
+        <button mat-raised-button class="bg-success text-light" (click)="submitWorkflow('SUBMIT')"
+          *ngIf="USER.role.includes('22-6')">Forward</button>
+        <button mat-raised-button class="bg-success text-light" (click)="submitWorkflow('SUBMIT')"
+          *ngIf="USER.role.includes('22-7') || USER.role.includes('22-30')">Approve</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="container" *ngIf="(USER.role.includes('22-6'))">
+    <form [formGroup]="WorkFlowForm">
+      <div>
+        <h3 class="heading-title">Remarks</h3>
+        <div class=" row Hello">
+          <div class="row">
+            <div class="col-12 col-sm-6 col-md-4">
+              <mat-form-field appearance="fill" class="custome-textArea">
+                <mat-label>Remarks</mat-label>
+                <textarea matInput placeholder="remark" formControlName="remark" required maxlength="10000"></textarea>
+              </mat-form-field>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center justify-content-sm-between mb-5 mt-3 flex-wrap ">
+        <button mat-raised-button class="bg-danger text-light mb-2 mb-sm-2 mb-md-0 "
+          (click)="submitWorkflow('SUBMIT REJECTION')">Reject</button>
+        <button mat-raised-button class="bg-success text-light" (click)="submitWorkflow('SUBMIT')"
+          *ngIf="USER.role.includes('22-6')">Forward</button>
+        <button mat-raised-button class="bg-success text-light" (click)="submitWorkflow('SUBMIT')"
+          *ngIf="USER.role.includes('22-7') || USER.role.includes('22-30')">Approve</button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="this.ownersDetails.paymentStatusId == '139' && (USER.role.includes('22-30'))"
+    class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+    <div class="input-group custom-upload-file-button mb-xl-0">
+      <label class="input-group-text" for="personaleAdhar">Upload Letter</label>
+      <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" class="form-control" id="inputGroupFile01"
+        (change)="uploadDSFile($event,'letter')">
+    </div>
+
+    <span *ngIf="fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+    <span *ngIf="fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+    <span *ngIf="fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+  </div>
+
+
+  <div class="inspection-header mb-5" *ngIf="isInspection && (USER.role.includes('22-30'))">
+    <form [formGroup]="inspectionForm" (ngSubmit)="inspectionSubmit()">
+      <h3 class="heading-title py-2">AE Inspection and Observation</h3>
+      <div class="customeForms pb-5 pt-3">
+        <!-- <form  > -->
+        <div class="row">
+          <!-- <div class="col-md-12 text-center">
+                            <p class="animated-text text-danger">Date and Time Slot has been Schedule to 22/08/2024 at 10:00 AM</p>
+                          </div> -->
+        </div>
+        <div class="row  align-items-center">
+          <div class="col-12 col-md-6">
+            <strong>Inspection Date </strong><span class="text-danger">*</span>
+          </div>
+          <div class="col-12 col-md-6 mt-3">
+            <mat-form-field class="example-full-width" appearance="fill">
+              <mat-label>DD/MM/YYYY</mat-label>
+              <input [max]="" [min]="" matInput [matDatepicker]="topicker1" formControlName="inspectionDate">
+              <mat-datepicker-toggle matSuffix [for]="topicker1"></mat-datepicker-toggle>
+              <mat-datepicker #topicker1></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-lg-6 pt-4">
+            <strong>Inspection Document </strong><span class="text-danger">*</span>
+          </div>
+          <div class="col-lg-6">
+            <div class="row">
+              <div class="col-12 mt-3">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="d-flex align-items-start">
+                      <div class="input-group custom-upload-file-button position-relative">
+                        <label class="input-group-text">Upload-pdf</label>
+                        <input #myInputVariable type="file" formControlName="inspectionDocument" class="form-control "
+                          (change)="uploadFile($event, inspectionForm, 'inspectionDocument','InspectionDocument')">
+                        <input type="hidden">
+                        <input type="hidden">
+                        <span *ngIf="(inspectionForm.value.inspectionDocument['docUUID'] === null) && fileSizeValidate"
+                          class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                        <span *ngIf="(inspectionForm.value.inspectionDocument['docUUID'] === '') && fileNotFound"
+                          class="text-danger ml-2"><small>Please Upload file</small> </span>
+                        <span *ngIf="(inspectionForm.value.inspectionDocument['docUUID'] === null) && fileTypeValidate"
+                          class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+
+                      <!-- <button class="btn btn-primary py-2 ml-1" type="button">
+                                        <mat-icon>download</mat-icon>
+                                      </button> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-lg-6 pt-4">
+            <strong>Inspection Photograph </strong><span class="text-danger">*</span>
+          </div>
+          <div class="col-lg-6">
+            <div class="row">
+              <div class="col-12 mt-3">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="d-flex align-items-start">
+                      <div class="input-group custom-upload-file-button position-relative">
+                        <label class="input-group-text">Upload-pdf</label>
+                        <input #myInputVariable type="file" formControlName="inspectionPhotograph" class="form-control "
+                          (change)="uploadFile($event, inspectionForm, 'inspectionPhotograph','InspectionPhotograph')">
+                        <input type="hidden">
+                        <input type="hidden">
+                        <span
+                          *ngIf="(inspectionForm.value.inspectionPhotograph['docUUID'] === null) && fileSizeValidate"
+                          class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                        <span *ngIf="(inspectionForm.value.inspectionPhotograph['docUUID'] === '') && fileNotFound"
+                          class="text-danger ml-2"><small>Please Upload file</small> </span>
+                        <span
+                          *ngIf="(inspectionForm.value.inspectionPhotograph['docUUID'] === null) && fileTypeValidate"
+                          class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+
+                      <!-- <button class="btn btn-primary py-2 ml-1" type="button">
+                                        <mat-icon>download</mat-icon>
+                                      </button> -->
+                    </div>
+                    <!-- <span 
+                                                                                class="text-danger ml-2"><small>Please Upload file</small> </span>
+                                                                              <span
+                                                                                
+                                                                                class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                                                                              <span
+                                                                                
+                                                                                class="text-danger ml-2"><small>Incorrect File Type</small> </span> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="row mb-3">
+                          <div class="col-md-6 mt-2">
+                            <label><strong>Any observation/Deviation Found </strong><span class="text-danger">*</span></label>
+                          </div>
+                          <div class="col-md-6 col-12">
+                            <mat-radio-group formControlName="anyObservation">
+                              <mat-radio-button value="Y">Yes</mat-radio-button>
+                              <mat-radio-button value="N">No</mat-radio-button>
+                            </mat-radio-group>
+                          </div>
+                        </div> -->
+
+
+        <div class="row mb-3">
+          <div class="col-md-6 mt-2">
+            <strong> Remarks </strong><span class="text-danger">*</span>
+          </div>
+
+          <div class="col-md-6 col-12">
+            <mat-form-field appearance="fill" class="custome-textArea">
+              <mat-label>Remarks</mat-label>
+              <textarea matInput placeholder="Up to 5000 Text" formControlName="Remarks" required
+                maxlength="5000"></textarea>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4 my-3">
+          <button mat-raised-button color="basic" type="button" class="mr-3">Clear</button>
+          <button mat-raised-button color="primary" type="submit">Submit</button>
+        </div>
+        <!-- </form> -->
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- <div class="d-flex justify-content-end mt-4 my-3">
+    <button mat-raised-button color="primary" type="submit" (click)="convetToPDF()">Submit</button>
+  </div> -->
+<!-- <div   ng-controller="CertificateController" id="fireNocLetter" style="margin-top: 40px;">
+  <div class="certificate-container">
+      <h2>  
+      </h2>
+       <h2>FORM ‘H’: FORM FOR ISSUING FIRE SAFETY CERTIFICATE</h2>
+       <h2>[See sub-rule (1) of rule 35]</h2>
+       <h3>GOVERNMENT OF NATIONAL CAPITAL<br> 
+          TERRITORY OF DELHI HEADQUARTERS:<br>
+           DELHI FIRE SERVICE, CONNAUGHT PLACE<br>
+            NEW DELHI-110001</h3>
+            <div class="container">
+              <p>Request Id: <span class="item">{{planGenId}}</span></p>
+              <p>Dated: <span class="item">"21-08-2024"</span></p>
+          </div><br><br><br>
+              <h2>FIRE SAFETY CERTIFICATE</h2><br><br><br><br> 
+              <p >Certified that the 
+              <span style="color: rgb(58, 154, 2);">Establishment Name/Coaching Name</span> 
+              (name of the building or premises)
+              </p> 
+              <p>At 
+                  <span style="color: rgb(58, 154, 2);">Property Address (except "Whether Flodding Point")</span> 
+                  (address)
+              </p>
+              <p>comprised of <span style="color: rgb(58, 154, 2);">Pg-12, 2.2.5 -> Basement-1, Basement-2 (Label Name),Stilt(if yes),Floor-1, Floor-2
+                  (Label Name) basement(s),
+              </span></p> 
+              <p>owned/occupied by 
+                  <span style="color: rgb(58, 154, 2);">Pg-7, Name of Applicant</span>
+                   (name of the 
+                   company/name of the owner/occupier) have complied with the fire prevention and fire
+                    safety requirements in accordance with rule 33 of the Delhi Fire Service Rules,
+                     2010 and verified by the officers concerned of Fire Service on 
+                     <span>"Inspection Date"
+                     </span>(date of inspection) in the presence of
+                      <span style="color: rgb(58, 154, 2);">"Architect Name, COA No."</span>
+                       (Name and addresses of the owner or his representative) and that the
+                        building/premises is fit for occupancy class
+                         <span style="color: rgb(58, 154, 2);">Pg-14, S.No#2.3.1 - Type of Occupancy (As per clause 1.4.75 of UBBL 2016) *</span> 
+                         with effect from <span style="color: rgb(58, 154, 2);">"Date Of Issue"</span> 
+                         for a period of <span style="color: rgb(58, 154, 2);">"03"</span>
+                          years in accordance with rule 36 unless renewed under rule 37
+                           or sooner cancelled under Rule 40 and subject to compliance
+                            of the conditions under rule 38 of the Delhi Fire Service Rules, 2010.
+                  </p>
+                  <h3 style="font-size: x-large;">Issued on <span style="color: rgb(58, 154, 2);">"Date Of Issue"</span> at New Delhi</h3> 
+                  <p>Remarks: <span style="color: rgb(58, 154, 2);">"Remarks to be captured during workflow"</span></p> 
+                  <p class="director-signature">Director<br>(DELHI FIRE SERVICE)</p> 
+       </div> 
+      </div> -->
+<app-fire-noc-pdf-generation [letterDetails]="letterDetails" [planGenId]="ownersDetails.planGenId"
+  [isVisible]="showPdfContent"></app-fire-noc-pdf-generation>

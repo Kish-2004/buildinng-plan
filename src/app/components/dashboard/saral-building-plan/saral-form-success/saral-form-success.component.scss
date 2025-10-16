@@ -1,0 +1,93 @@
+.myInput {
+    height: 40px !important;
+    padding: 10px !important;
+}
+
+mat-form-field {
+    width: 100% !important;
+    height: 78px;
+}
+
+:host {
+    .mat-tab-group {
+        flex-direction: row;
+    }
+
+    .mat-tab-header {
+        background-color: blue;
+    }
+
+    .mat-tab-labels {
+        flex-direction: column;
+        background-color: blue;
+    }
+}
+
+.card-header {
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #17263a;
+    color: #fff;
+}
+
+.custom-upload-file-button {
+    height: 50px;
+
+    input[type="file"] {
+        height: inherit;
+        padding-top: 10px;
+        margin-left: -2px !important;
+
+        &::-webkit-file-upload-button {
+            display: none;
+        }
+
+        &::file-selector-button {
+            display: none;
+        }
+    }
+
+    &:hover {
+        label {
+            background-color: #dde0e3;
+            cursor: pointer;
+        }
+    }
+}
+
+.add-row-icon {
+    right: 10px;
+    top: 13px;
+    cursor: pointer;
+    background-color: white;
+    box-shadow: 1px 0px 5px #a9a9a9;
+    padding: 0;
+    line-height: 0;
+}
+
+.document-add-icon {
+    right: 10px;
+    top: 12px;
+
+}
+
+table {
+    width: 100%;
+}
+
+.example-container {
+    height: 500px;
+    max-width: 100%;
+    overflow: auto;
+}
+.springLoader{
+    width: 100%;
+    position: fixed;
+    z-index: 100;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.material-icons.color_white { color: #FFFFFF; }

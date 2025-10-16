@@ -1,0 +1,741 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between">
+    <span>
+      {{FORM_TITLE}}
+    </span>
+    <span *ngIf="!isCompletion">
+      Request-ID {{REQ_ID}}
+    </span>
+    <span *ngIf="isCompletion">
+      Request-ID {{REQ_ID}}
+    </span>
+  </div>
+
+  <div class="card-body user-custome-tabs  customeForms">
+    <mat-tab-group dynamicHeight class="custome-main-tabs" [selectedIndex]="selectedIndex">
+
+      <mat-tab label="Common Application Form" [disabled]="selectedIndex!=0">
+        <div class="professional-details user-details mt-3">
+          <app-caf-one-view (getZoneName)="getZoneName($event)"></app-caf-one-view>
+          <br>
+          <br>
+          <br>
+          <app-caf-two-view></app-caf-two-view>
+        </div>
+        <div class="d-flex justify-content-end mt-5 ">
+          <button mat-raised-button color="primary" [disabled]="selectedIndex==0" (click)="decrementIndex()"
+            type="button" class="mr-5">Back</button>
+          <button mat-raised-button color="primary" type="button" (click)="incrementIndex()">Next</button>
+        </div>
+      </mat-tab>
+      <mat-tab label="Select Confirm Document" [disabled]="selectedIndex!=1">
+        <div class="professional-details user-details mt-3">
+          <app-select-confirm-document [plotArea]="isPloatArea">
+          </app-select-confirm-document>
+        </div>
+        <div class="d-flex justify-content-end mt-5 ">
+          <button mat-raised-button color="primary" [disabled]="selectedIndex==0" (click)="decrementIndex()"
+            type="button" class="mr-5">Back</button>
+          <button mat-raised-button color="primary" type="button" [disabled]="selectedIndex!=1"
+            (click)="incrementIndex()">Next</button>
+        </div>
+
+      </mat-tab>
+      <mat-tab label="Departmental NOC" [disabled]="selectedIndex!=2">
+        <form [formGroup]="departmentalForm">
+
+          <div class="row d-flex justify-content-center d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>AAI</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="aai" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['aai']['disabled']" value='Y'>Yes</mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['aai']['disabled']" value='yes'>Yes
+                </mat-radio-button>
+                <mat-radio-button value='N'>No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+
+            <div class="col-sm-12 col-md-3">
+
+              <button class="mr-2" mat-raised-button color="primary"
+                *ngIf="departmentalForm.controls['aai']['value'] === 'yes'" type="button"
+                (click)="formPage('airportAuthNOC')">
+                Fill Form
+              </button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['aai']['value'] === 'Y'"
+                type="button" (click)="formPage('aai-noc-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['aai']['value'] === 'N'">
+            I hereby undertake that my property does not fall under the jurisdiction of Airport Authority of India.
+          </p>
+          <mat-divider></mat-divider>
+
+          <div class="row d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>DMRC</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="dmrc" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['dmrc']['disabled']" value='Y'>Yes
+                </mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['dmrc']['disabled']" value='yes'>Yes
+                </mat-radio-button>
+                <mat-radio-button value='N'>No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['dmrc']['value'] === 'yes'"
+                type="button" (click)="formPage('dmrcNOC')">
+                Fill Form
+              </button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['dmrc']['value'] === 'Y'"
+                type="button" (click)="formPage('dmrc-noc-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['dmrc']['value'] === 'N'">
+            I hereby undertake that my property does not fall on metro corridor of phase 3/phase 4.
+          </p>
+          <mat-divider></mat-divider>
+
+          <div class="row d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>DUAC</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="duac" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['duac']['disabled']" value='Y'>Yes
+                </mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['duac']['disabled']" value='yes'>Yes
+                </mat-radio-button>
+                <mat-radio-button value='N'>No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['duac']['value'] === 'yes'"
+                type="button" (click)="formPage('duacNOC')">
+                Fill Form
+              </button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['duac']['value'] === 'Y'"
+                type="button" (click)="formPage('duac-noc-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['duac']['value'] === 'N'">
+            I hereby undertake that my property does not fall under the jurisdiction of Delhi urban art commission.
+          </p>
+          <mat-divider></mat-divider>
+
+          <div class="row d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>NMA</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="asi" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['asi']['disabled']" value='Y'>Yes</mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['asi']['disabled']" value='yes'>Yes
+                </mat-radio-button>
+                <mat-radio-button value='N'>No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['asi']['value'] === 'yes'"
+                type="button" (click)="formPage('natAuthNOC')">
+                Fill Form
+              </button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['asi']['value'] === 'Y'"
+                type="button" (click)="formPage('asi-final-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['asi']['value'] === 'N'">
+            I hereby undertake that my property does not fall under the jurisdiction of prohibited/regulated area of
+            any protected monument.
+          </p>
+          <mat-divider></mat-divider>
+
+          <div class="row d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>Railway</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="railway" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['railway']['disabled']" value='Y'>Yes
+                </mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['railway']['disabled']" value='yes'>Yes
+                </mat-radio-button>
+                <mat-radio-button value='N'>No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['railway']['value'] === 'yes'"
+                type="button" (click)="formPage('railwayNOC')"> Fill Form</button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['railway']['value'] === 'Y'"
+                type="button" (click)="formPage('railway-noc-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['railway']['value'] === 'N'">
+            I hereby undertake that my property does not fall on metro corridor of phase3/phase4.
+          </p>
+          <mat-divider></mat-divider>
+
+          <!----added HCC-NOC form-->
+          <div class="row d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>HCC</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="hcc" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['hcc']['disabled']" value="Y">Yes
+                </mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['hcc']['disabled']" value="yes">Yes
+                </mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['hcc']['value'] === 'yes'"
+                type="button" (click)="formPage('hccNOC')">
+                Fill Form
+              </button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['hcc']['value'] === 'Y'"
+                type="button" (click)="formPage('hcc-noc-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['hcc']['value'] === 'N'">
+            I hereby undertake that my property does not fall under the jurisdiction of HCC.
+          </p>
+          <mat-divider></mat-divider>
+
+          <!----added DJB-NOC form-->
+          <div class="row d-flex justify-content-center"
+            *ngIf="!(buildingSubType == 8 || buildingSubType ==7 ||  buildingSubType == 5 || buildingSubType ==1 || buildingSubType == 4 || buildingSubType ==3 ||  buildingSubType == 2 || buildingSubType == 186 || buildingSubType == 186)">
+            <div class="col-sm-12 col-md-3">
+              <h3>DJB</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="djb" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['djb']['disabled']" value="Y">Yes
+                </mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['djb']['disabled']" value="yes">Yes
+                </mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['djb']['value'] === 'yes'"
+                type="button" (click)="formPage('djbNOC')">
+                Fill Form
+              </button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['djb']['value'] === 'Y'"
+                type="button" (click)="formPage('djb-noc-view-W')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['djb']['value'] === 'N'">
+            I hereby undertake that my property does not fall under the jurisdiction of Delhi Jal Board
+          </p>
+          <mat-divider></mat-divider>
+
+          <!----added CIF-NOC form-->
+          <div
+            *ngIf="!(buildingSubType == 8 || buildingSubType ==7 ||  buildingSubType == 5 || buildingSubType ==1 || buildingSubType == 4 || buildingSubType ==3 ||  buildingSubType == 2 || buildingSubType == 186 || buildingSubType == 186)"
+            class="row d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>CIF</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="cif" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['cif']['disabled']" value='Y'>Yes
+                </mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['cif']['disabled']" value='yes'>Yes
+                </mat-radio-button>
+                <mat-radio-button value='N'>No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['cif']['value'] === 'yes'"
+                type="button" (click)="formPage('cifNOC')"> Fill Form</button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['cif']['value'] === 'Y'"
+                type="button" (click)="formPage('cif-noc-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['cif']['value'] === 'N'">
+            I hereby undertake that my property does not fall under the jurisdiction of Cheif Inspector of factories.
+          </p>
+          <mat-divider></mat-divider>
+
+          <!----added DFS-NOC form-->
+          <div
+            *ngIf="!(buildingSubType == 8 || buildingSubType ==7 ||  buildingSubType == 5 || buildingSubType ==1 || buildingSubType == 4 || buildingSubType ==3 ||  buildingSubType == 2 || buildingSubType == 186 || buildingSubType == 186)"
+            class="row d-flex justify-content-center">
+            <div class="col-sm-12 col-md-3">
+              <h3>DFS</h3>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <mat-radio-group formControlName="dfs" aria-label="Select an option" class="d-flex">
+                <mat-radio-button *ngIf="departmentalForm.controls['dfs']['disabled']" value="Y">Yes
+                </mat-radio-button>
+                <mat-radio-button *ngIf="!departmentalForm.controls['dfs']['disabled']" value="yes">Yes
+                </mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="col-sm-12 col-md-3">
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['dfs']['value'] === 'yes'"
+                type="button" (click)="formPage('dfsNOC')">
+                Fill Form
+              </button>
+              <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['dfs']['value'] === 'Y'"
+                type="button" (click)="formPage('dfs-noc-view')">
+                View Form
+              </button>
+            </div>
+          </div>
+          <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['dfs']['value'] === 'N'">
+            I hereby undertake that my property does not fall under the jurisdiction of Delhi Fire Service.
+          </p>
+          <mat-divider></mat-divider>
+
+          <div class="d-flex justify-content-end mt-5 ">
+            <button mat-raised-button color="primary" [disabled]="selectedIndex==0" (click)="decrementIndex()"
+              type="button" class="mr-5">Back</button>
+            <!-- [disabled]="departmentalForm.invalid" -->
+            <button mat-raised-button color="primary" (click)="submitDeptForm() " [disabled]="departmentalForm.invalid"
+              type="button">Next</button>
+          </div>
+        </form>
+        <!-- ----{{FORM_TYPE}} -->
+      </mat-tab>
+      
+      <mat-tab label="Payment"
+        [disabled]="FORM_TYPE === 'Addition-Alteration' ? selectedIndex!=3 : selectedIndex!=2">
+        
+        <div class="professional-details user-details ">
+          <div class="container" *ngIf="!LOADING">
+            <div class="table custome-table2">
+              <div class="table-header">
+        <div class="header__item">
+          <span class="custom-header">Fee Type</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Amount</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Date</span>
+        </div>
+      </div>
+              <div class="table-content">
+                <div class="table-row">
+                  <div class="table-data">{{router.url.includes("revised") ? "Revised" : '' }} Permit Fee</div>
+                  <div class="table-data">{{obj.permitFee}}</div>
+                  <div class="table-data">
+                    <!-- {{ obj.permitFeeDate?.split('T')[0] || '-' }}** -->
+                    {{permitFeeDate|date}}
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <p *ngIf="showSecondPayment">
+              <small class="text-danger">
+                Permit fee amount has already been paid and will not be added in successive payments.
+              </small>
+            </p>
+            <div *ngIf="showSecondPayment" class="table custome-table2">
+              <div class="table-header">
+        <div class="header__item">
+          <span class="custom-header">S No.</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Fee Type</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Amount</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Modified Amount</span>
+        </div>
+      </div>
+              <div class="table-content">
+                <!-- <div class="table-row">
+                  <div class="table-data">1</div>
+                  <div class="table-data">Building Permit Fee</div>
+                  <div class="table-data">{{obj.permitFee || 0}}</div>
+
+                </div> -->
+                <div class="table-row">
+                  <div class="table-data">1</div>
+                  <div class="table-data">Stacking Charge</div>
+                  <div class="table-data">{{obj.stackingCharge|| 0}}</div>
+                  <div class="table-data">{{obj.stackingChargeMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">2</div>
+                  <div class="table-data">Levy Charges</div>
+                  <div class="table-data">{{obj.levy || 0}}</div>
+                  <div class="table-data">{{obj.levyMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">3</div>
+                  <div class="table-data">Betterment Charges</div>
+                  <div class="table-data">{{obj.bettermentCharge || 0}}</div>
+                  <div class="table-data">{{obj.bettermentChargeMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">4</div>
+                  <div class="table-data">Add. Levy Charges</div>
+                  <div class="table-data">{{obj.additionalLevy || 0}}</div>
+                  <div class="table-data">{{obj.additionalLevyMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">5</div>
+                  <div class="table-data">C & D Waste Charges</div>
+                  <div class="table-data">{{obj.wasteCharge || 0}} </div>
+                  <div class="table-data">{{obj.wasteChargeMcd || 0}} </div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">6</div>
+                  <div class="table-data">Labour Cess Charges</div>
+                  <div class="table-data">{{obj.cessCharge || 0}}</div>
+                  <div class="table-data">{{obj.cessChargeMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">7</div>
+                  <div class="table-data">Admin/IT Charges</div>
+                  <div class="table-data">{{obj.adminITCharges || 0}}</div>
+                  <div class="table-data">{{obj.adminITCharges || 0}}</div>
+                </div>
+                <div class="table-row ">
+                  <div class="table-data">8</div>
+                  <div class="table-data">Compensatory / Regulatory Charges</div>
+                  <div class="table-data">{{obj.compensatoryAndRegulatoryCharge || 0}}</div>
+                  <div class="table-data">{{obj.compensatoryAndRegulatoryChargeMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">9</div>
+                  <div class="table-data">Development Charges (U/R Colony)</div>
+                  <div class="table-data">{{obj.developmentCharge || 0}}</div>
+                  <div class="table-data">{{obj.developmentChargeMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">10</div>
+                  <div class="table-data">Interest Charges (U/R Colony)</div>
+                  <div class="table-data">{{obj.interestCharge || 0}} </div>
+                  <div class="table-data">{{obj.interestChargeMcd || 0}} </div>
+                </div>
+                <div class="table-row ">
+                  <div class="table-data">11</div>
+                  <div class="table-data">Infrastructure Upgradation Charges</div>
+                  <div class="table-data">{{obj.infrastructureUpgradationCharges || 0}}</div>
+                  <div class="table-data">{{obj.infrastructureUpgradationChargesMcd || 0}}</div>
+                </div>
+                <div class="table-row ">
+                  <div class="table-data">12</div>
+                  <div class="table-data">External Development Charges</div>
+                  <div class="table-data">{{obj.externalDevelopmentCharges || 0}}</div>
+                  <div class="table-data">{{obj.externalDevelopmentChargesMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">13</div>
+                  <div class="table-data">Conversion Charges</div>
+                  <div class="table-data">{{obj.conversionCharge || 0}}</div>
+                  <div class="table-data">{{obj.conversionChargeMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">14</div>
+                  <div class="table-data">Plinth Fee</div>
+                  <div class="table-data">{{obj.plinthFee || 0}}</div>
+                  <div class="table-data">{{obj.plinthFee || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">15</div>
+                  <div class="table-data">Parking Charges</div>
+                  <div class="table-data">{{obj.parkingCharge || 0}}</div>
+                  <div class="table-data">{{obj.parkingChargeMcd || 0}}</div>
+                </div>
+                <!-- <div class="table-row ">
+                  <div class="table-data">16</div>
+                  <div class="table-data">Pre Occupancy Charges</div>
+                  <div class="table-data">{{obj.preOccupancyCharge || 0}}</div>
+                  <div class="table-data">{{obj.preOccupancyChargeMcd || 0}}</div>
+                </div> -->
+                <div class="table-row">
+                  <div class="table-data">16</div>
+                  <!-- add by sarwan DJB in Sewer Infrastructure Charges say shudhir sir -->
+                  <div class="table-data">DJB Sewer Infrastructure Charges</div>
+                  <div class="table-data">{{obj.djbSewerInfrastructureCharges || 0}}</div>
+                  <div class="table-data">{{obj.djbSewerInfrastructureChargesMcd || 0}}</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-data">17</div>
+                  <div class="table-data"> DJB & Water Infrastructure Charges</div>
+                  <div class="table-data">{{obj.djbWaterInfrastructureCharges || 0}}</div>
+                  <div class="table-data">{{obj.djbWaterInfrastructureChargesMcd || 0}}</div>
+                </div>
+                <div class="table-row ">
+                  <div class="table-data">18</div>
+                  <div class="table-data">Other Charges</div>
+                  <div class="table-data">{{obj.otherCharge || 0}}</div>
+                  <div class="table-data">{{obj.otherChargeMcd || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    {{obj.remarks || ''}}</div>
+                </div>
+                <div class="table-row ">
+                  <div class="table-data">19</div>
+                  <div class="table-data">Other Charges – 1</div>
+                  <div class="table-data">{{obj.otherCharges1 || 0}} </div>
+                  <div class="table-data">{{obj.otherCharges1Mcd || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    {{obj.otherCharges1Remarks || ''}}</div>
+                </div>
+                <div class="table-row ">
+                  <div class="table-data">20</div>
+                  <div class="table-data">Other Charges – 2</div>
+                  <div class="table-data">{{obj.otherCharges2 || 0}}</div>
+                  <div class="table-data">{{obj.otherCharges2Mcd || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    {{obj.otherCharges2Remarks || ''}}</div>
+                </div>
+                <!-- <div class="table-row ">
+                  <div class="table-data">21</div>
+                  <div class="table-data">Other Charges – 3</div>
+                  <div class="table-data">{{obj.otherCharges3 || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{obj.otherCharges3Remarks || ''}}</div>
+                  <div class="table-data">{{obj.otherCharges3Mcd || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{obj.otherCharges3Remarks || ''}}</div>
+                </div> -->
+                <div class="table-row ">
+                  <div class="table-data">21</div>
+                  <div class="table-data">Other Charges: NOC Agency - 1 </div>
+                  <div class="table-data">{{obj.otherChargesNocAgency1 || 0}}</div>
+                  <div class="table-data">{{obj.otherChargesNocAgency1Mcd || 0}}
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{obj.otherChargesNocAgency1Remarks || ''}}</div>
+                </div>
+                <div class="table-row ">
+                  <div class="table-data">22</div>
+                  <div class="table-data">Other Charges: NOC Agency - 2 </div>
+                  <div class="table-data">{{obj.otherChargesNocAgency2 || 0}}</div>
+                  <div class="table-data">{{obj.otherChargesNocAgency2Mcd || 0}}
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{obj.otherChargesNocAgency2Remarks || ''}}</div>
+                </div>
+                <div class="table-row bold">
+                  <div class="table-data"></div>
+                  <div class="table-data"></div>
+                  <div class="table-data">Total Amount</div>
+                  <div class="table-data">{{obj.cessCharge || obj.cessChargeMcd |number}}</div>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <pre>
+            {{obj|json}}
+          </pre> -->
+
+        </div>
+
+        <div class="d-flex justify-content-center mt-2 ">
+          <!-- {{showPayButton}} -->
+          <button mat-raised-button color="primary" (click)="decrementIndex()" type="button" class="mr-5">Back</button>
+          <a *ngIf="showPayButton" (click)="redirect('payment')" mat-raised-button color="primary" type="submit">Pay
+            Now</a>
+        </div>
+        <!-- --{{showPayButton}} -->
+        <div *ngIf="!showPayButton">
+          <h3>Your Challan is in pending state</h3>
+          <p>If you wish to cancel your challan please
+            <span (click)="openDialog()" class="text-danger hover-overlay">
+              click here
+            </span>
+          </p>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</div>
+<!-- payment receipt genrate function -->
+<!-- <div style="display: none;">
+  <div class="container">
+    <h2 class="text-center heading">Product detailed list</h2>
+    <table style="width:50%;font-size:9px;" class="table custome-table2 table-responsive" id="info-table">
+      <tr class="content border border-dark">
+        <td>
+          Building Plan Request ID: &nbsp;&nbsp;
+          {{ getJSON() }}
+        </td>
+        <td></td>
+      </tr>
+    </table>
+    <table style="font-size:9px;" class="table custome-table2 table-responsive" id="product-table">
+      <tr class="content border border-dark">
+        <th>PAYEE DETAILS</th>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>Payment Details</td>
+      </tr>
+    </table>
+    <table style="width:100%;" class="table custome-table2 table-responsive" id="number-table">
+      <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Delhi Jal Board Charges
+        </td>
+
+      </tr>
+      <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+        </td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='1'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div><button (click)="downloadAsPDF()">Export To PDF</button></div>
+  <br />
+  <br />
+  <br />
+  <div><button (click)="fileDownloads()">Download</button></div>
+</div> -->
+<div style="display: none;" >
+  <div >
+    <div class="container">
+      <h2 class="text-center heading">Product detailed list</h2>
+      <!-- <table *ngIf="FEE_TYPE !='U'" style="width:50%;font-size:12px;" class="table custome-table2 table-responsive" id="info-table">
+        <tr class=" border-dark text-left">
+          <td> <strong> Building Plan Request ID: </strong>
+            &nbsp;&nbsp;
+            {{ getJSON() }}
+          </td>
+          <td></td>
+        </tr>
+      </table> -->
+      <table *ngIf="FEE_TYPE!='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+        <tbody>
+          <tr class="text-center">
+            <td> <strong> Building Plan Request ID: </strong>
+              &nbsp;&nbsp;
+              {{ getJSON() }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table *ngIf="FEE_TYPE=='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+        <tbody>
+          <tr class="text-center">
+            <td> <strong> Building Plan Request ID: </strong>
+              &nbsp;&nbsp;
+              {{ getJSON() }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+  
+      <table class="table receipt-Table table-responsive mb-0" id="product-table">
+        <tbody>
+          <tr class="text-center">
+            <td> <strong>PAYEE DETAILS</strong></td>
+            <td> <strong>PAYMENT DETAILS</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <table style="width:100%;" class="table receipt-Table table-responsive mb-0" id="number-table">
+        <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2' || FEE_TYPE=='9'">
+          <td style="font-size: 12px;" class="bg-white">
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span>
+              Municipal Corporation Charges
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            
+            
+            <span>
+              Labour Department Charges
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            
+            <span>
+              Delhi Jal Board Charges
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='7'">
+          <td style="font-size: 12px;" class="bg-white">
+            
+            
+            <span>
+              Municipal Corporation Charges
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            
+            
+            <span>
+              Labour Department Charges
+            </span>
+            
+          </td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='U'" class="text-center">
+          <td> <strong>SARAL REVISE BUILDING PLAN PERMIT FEE DETAIL</strong></td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='U'">
+          <td style="font-size: 12px;" class="bg-white">
+            (A) Municipal Corporation Charges
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;
+            (B) Labour Department Charges
+          </td>
+        </tr>
+
+        <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+          <td style="font-size: 12px;" class="bg-white">
+            (A) Municipal Corporation Charges
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;
+            (B) Labour Department Charges
+          </td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='1' || FEE_TYPE=='8' || FEE_TYPE=='6' " class="content border border-dark">
+          <td style="font-size: 12px;" class="bg-white">
+            Municipal Corporation Charges
+          </td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>

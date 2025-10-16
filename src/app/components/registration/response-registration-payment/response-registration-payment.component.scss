@@ -1,0 +1,23 @@
+.example-card {
+    margin: 10px;
+  }
+  
+  mat-card-subtitle {
+    font-size: 18px;
+  }
+  
+  mat-card-title {
+    color: green;
+    font-size: 55px;
+    justify-content: center;
+    display: flex;
+  }
+  
+  p {
+    overflow-wrap: break-word;
+  }
+  
+  span {
+    font-weight: bold;
+  }
+  

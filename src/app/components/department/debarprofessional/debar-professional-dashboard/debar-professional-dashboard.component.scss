@@ -1,0 +1,11 @@
+.custom-button {
+    background-color: #0a2c4e; /* Blue background */
+    color: white !important;          /* White text */
+    border: none;         /* Remove border */
+    padding: 8px 16px;    /* Add some padding */
+    cursor: pointer;      /* Change cursor on hover */
+}
+
+.custom-button:hover {
+    background-color: #2868a8; /* Darker blue on hover */
+}

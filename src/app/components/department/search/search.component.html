@@ -1,0 +1,178 @@
+<app-caf-one-view></app-caf-one-view>
+<app-caf-two-view></app-caf-two-view>
+<div class="container">
+  
+  <app-nocview></app-nocview>
+</div>
+
+<!-- <div class="professional-details user-details mt-3 container">
+  <h2 class="heading-title ">Payment Details</h2>
+  <div class="row">
+    <div class=" " *ngIf="!LOADING">
+      <div class="table custome-table2 table-responsive-md">
+        <div class="table-header">
+          <div class="header__item">
+            <span id="name" class="filter__link">Fee Type</span>
+          </div>
+          <div class="header__item">
+            <span id="wins" class="filter__link filter__link--number" href="">Amount</span>
+          </div>
+          <div class="header__item">
+            <span id="draws" class="filter__link filter__link--number" href="">Payment Date</span>
+          </div>
+        </div>
+        <div class="table-content">
+          <div class="table-row">
+            <div class="table-data">Permit Fee</div>
+            <div class="table-data">{{obj.permitFee}}</div>
+            <div class="table-data">{{ obj.permitFeeDate?.split('T')[0] || '-' }}</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="table custome-table2 table-responsive-md">
+        <div class="table-header">
+          <div>
+
+          </div>
+          <div class="header__item">
+            <span id="name" class="filter__link" href="">S No.</span>
+          </div>
+          <div class="header__item">
+            <span id="wins" class="filter__link filter__link--number" href="">Fee Type</span>
+          </div>
+          <div class="header__item">
+            <span id="draws" class="filter__link filter__link--number" href="">Old Amount</span>
+          </div>
+          <div class="header__item">
+            <span id="draws" class="filter__link filter__link--number" href="">Modified Amount</span>
+          </div>
+
+        </div>
+        <div class="table-content">
+          <div class="table-row">
+            <div class="table-data">1</div>
+            <div class="table-data">Stacking Charge</div>
+            <div class="table-data">{{obj.stackingCharge|| 0}}</div>
+            <div class="table-data">{{obj.stackingChargeMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">2</div>
+            <div class="table-data">Labour Cess Charges</div>
+            <div class="table-data">{{obj.cessCharge || 0}}</div>
+            <div class="table-data">{{obj.cessChargeMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">3</div>
+            <div class="table-data">Betterment Charges</div>
+            <div class="table-data">{{obj.bettermentCharge || 0}}</div>
+            <div class="table-data">{{obj.bettermentChargeMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">4</div>
+            <div class="table-data">Plinth Fee</div>
+            <div class="table-data">{{obj.plinthFee || 0}}</div>
+            <div class="table-data">{{obj.plinthFee || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">5</div>
+            <div class="table-data">Levy Charges</div>
+            <div class="table-data">{{obj.levy || 0}}</div>
+            <div class="table-data">{{obj.levyMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">6</div>
+            <div class="table-data">Development Charges (U/R Colony)</div>
+            <div class="table-data">{{obj.developmentCharge || 0}}</div>
+            <div class="table-data">{{obj.developmentChargeMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">7</div>
+            <div class="table-data">Add. Levy Charges</div>
+            <div class="table-data">{{obj.additionalLevy || 0}}</div>
+            <div class="table-data">{{obj.additionalLevyMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">8</div>
+            <div class="table-data">Conversion Charges</div>
+            <div class="table-data">{{obj.conversionCharge || 0}}</div>
+            <div class="table-data">{{obj.conversionChargeMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">9</div>
+            <div class="table-data">Parking Charges</div>
+            <div class="table-data">{{obj.parkingCharge || 0}}</div>
+            <div class="table-data">{{obj.parkingChargeMcd || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">10</div>
+            <div class="table-data">Admin/IT Charges</div>
+            <div class="table-data">{{obj.adminITCharges || 0}}</div>
+            <div class="table-data">{{obj.adminITCharges || 0}}</div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">11</div>
+            <div class="table-data">C & D Charges</div>
+            <div class="table-data">{{obj.wasteCharge || 0}} </div>
+            <div class="table-data">{{obj.wasteChargeMcd || 0}} </div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">12</div>
+            <div class="table-data">Developmental Charges (U/R Colony)</div>
+            <div class="table-data">{{obj.developmentCharge || 0}} </div>
+            <div class="table-data">{{obj.developmentChargeMcd || 0}} </div>
+          </div>
+          <div class="table-row">
+            <div class="table-data">13</div>
+            <div class="table-data">Interest Charges (U/R Colony)</div>
+            <div class="table-data">{{obj.interestCharge || 0}} </div>
+            <div class="table-data">{{obj.interestChargeMcd || 0}} </div>
+          </div>
+          <div class="table-row ">
+            <div class="table-data">14</div>
+            <div class="table-data">Compensatory / Regulatory Charges</div>
+            <div class="table-data">{{obj.compensatoryAndRegulatoryCharge || 0}}</div>
+            <div class="table-data">{{obj.compensatoryAndRegulatoryChargeMcd || 0}}</div>
+          </div>
+          <div class="table-row ">
+            <div class="table-data">15</div>
+            <div class="table-data">Infrastructure Upgradation</div>
+            <div class="table-data">{{obj.infrastructureUpgradationCharges || 0}}</div>
+            <div class="table-data">{{obj.infrastructureUpgradationChargesMcd || 0}}</div>
+          </div>
+          <div class="table-row ">
+            <div class="table-data">16</div>
+            <div class="table-data">External Development Charges</div>
+            <div class="table-data">{{obj.externalDevelopmentCharges || 0}}</div>
+            <div class="table-data">{{obj.externalDevelopmentChargesMcd || 0}}</div>
+          </div>
+          <div class="table-row ">
+            <div class="table-data">17</div>
+            <div class="table-data">Other Charges – 1</div>
+            <div class="table-data">{{obj.otherCharges1 || 0}}</div>
+            <div class="table-data">{{obj.otherCharges1Mcd || 0}}</div>
+          </div>
+          <div class="table-row ">
+            <div class="table-data">18</div>
+            <div class="table-data">Other Charges – 2</div>
+            <div class="table-data">{{obj.otherCharges2 || 0}}</div>
+            <div class="table-data">{{obj.otherCharges2Mcd || 0}}</div>
+          </div>
+          <div class="table-row ">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges – 3</div>
+            <div class="table-data">{{obj.otherCharges3 || 0}}</div>
+            <div class="table-data">{{obj.otherCharges3Mcd || 0}}</div>
+          </div>
+
+          <div class="table-row bold">
+            <div class="table-data">20</div>
+            <div class="table-data"></div>
+            <div class="table-data">Total Amount</div>
+            <div class="table-data">{{obj.totalPayableAmount || 0 |number}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->

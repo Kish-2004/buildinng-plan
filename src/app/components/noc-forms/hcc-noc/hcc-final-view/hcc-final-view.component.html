@@ -1,0 +1,1300 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+  <p class="ml-4 mt-2">Loading...</p>
+</div>
+
+<div *ngIf="hccNocDetails == null && !spinerLoader">
+  <h1 class="noData">No data found!</h1>
+</div>
+
+<div
+  *ngIf="hccNocDetails !== null && !spinerLoader"
+  class="container aai-finalSubmit-view"
+>
+  <div class="row align-items-center">
+    <div class="col-md-6 col-12">
+      <h1 class="">
+        Status:
+        <span [ngSwitch]="getNocStatus && getNocStatus?.statusOfNoc">
+          <span *ngSwitchCase="'R'">Rejected</span>
+          <span *ngSwitchCase="'P'">Pending</span>
+          <span *ngSwitchCase="'A'">Approved</span>
+          <span *ngSwitchCase="null">Submitted</span>
+          <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+          <span *ngSwitchDefault>Not Submitted</span>
+        </span>
+      </h1>
+    </div>
+    <div class="col-md-6 col-12 text-md-end">
+      <h1 class="requestAndStatus">Request ID:- {{ requestId }}</h1>
+    </div>
+  </div>
+
+  <div class="professional-details container user-details my-5">
+    <div class="container">
+      <div class="row">
+        <h4
+          class="p-1"
+          style="
+            background-color: lightgrey;
+            border: 1px solid grey;
+            font-weight: 500;
+          "
+        >
+          Proforma of Planning Permission/Forwardal to Heritage Conservation
+          Committee
+        </h4>
+        <!--<div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <mat-form-field>
+              <mat-label>Division</mat-label>
+              <mat-select placeholder="Division"  [disabled]="true"
+                  [value]="hccNocDetails?.divison">
+                <mat-option [value]="division.id" *ngFor="let division of divisionValues">{{division.name}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>-->
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Name of Proposal with Location</mat-label>
+            <input
+              matInput
+              placeholder="Name of Proposal with Location"
+              type="text"
+              [value]="hccNocDetails?.nameOfProposal"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+        <h5
+          class="p-1"
+          style="
+            background-color: lightgrey;
+            border: 1px solid grey;
+            font-weight: 300;
+          "
+        >
+          Conservation Architect
+        </h5>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input
+              matInput
+              placeholder="Name"
+              type="text"
+              [value]="hccNocDetails?.nameOfArchitect"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Address</mat-label>
+            <input
+              matInput
+              placeholder="Address"
+              type="text"
+              [value]="hccNocDetails?.addressOfArchitect"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Contact Number</mat-label>
+            <input
+              matInput
+              placeholder="+91-*********"
+              type="text"
+              [value]="hccNocDetails?.contactNumber"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Alternate Contact Number</mat-label>
+            <input
+              matInput
+              placeholder="+91-*********"
+              type="text"
+              [value]="hccNocDetails?.alternateContactNo"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Email Id</mat-label>
+            <input
+              matInput
+              placeholder="Email Id"
+              type="text"
+              [value]="hccNocDetails?.emailId"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12"></div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label
+              >Grade of the building (s)/site (s) /precinct (s) Natural features
+              (s) as per latest modified list</mat-label
+            >
+            <mat-select
+              placeholder="Grade Type"
+              [value]="hccNocDetails?.gradeOfBuilding"
+              [disabled]="true"
+            >
+              <mat-option [value]="division" *ngFor="let division of Grade">{{
+                division
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Type of Heritage</mat-label>
+            <mat-select
+              placeholder="Heritage Type"
+              [value]="hccNocDetails?.typeOfHeritage"
+              [disabled]="true"
+            >
+              <mat-option
+                [value]="division"
+                *ngFor="let division of Heritage"
+                >{{ division }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Original use</mat-label>
+            <input
+              matInput
+              placeholder="Original use"
+              type="text"
+              [value]="hccNocDetails?.originalUse"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Present use</mat-label>
+            <input
+              matInput
+              placeholder="Present use"
+              type="text"
+              [value]="hccNocDetails?.presentUse"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Proposed use (if any)</mat-label>
+            <input
+              matInput
+              placeholder="Proposed use"
+              type="text"
+              [value]="hccNocDetails?.proposedUse"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="custom-radio-style mb-3">
+            <mat-label
+              >Is proposed use permissible under the provision of MPD/Bye
+              laws</mat-label
+            >
+            <mat-radio-group
+              class="w-100 ml-3"
+              [value]="hccNocDetails?.isPermissibleMpdByLaw"
+              [disabled]="true"
+            >
+              <mat-radio-button class="mt-3" [value]="'Y'"
+                >Yes</mat-radio-button
+              >
+              <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="custom-radio-style mb-3">
+            <mat-label>Permission required for change of use</mat-label>
+            <mat-radio-group
+              class="w-100 ml-3"
+              [value]="hccNocDetails?.permissionRequiredForChangeOfUse"
+              [disabled]="true"
+            >
+              <mat-radio-button class="mt-3" [value]="'Y'"
+                >Yes</mat-radio-button
+              >
+              <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+          <mat-form-field>
+            <mat-label>Adapted re-use</mat-label>
+            <input
+              matInput
+              placeholder="Adapted re-use"
+              type="text"
+              [value]="hccNocDetails?.adaptedReuse"
+              [disabled]="true"
+              appUppercaseInput
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="custom-radio-style mb-3">
+            <mat-label
+              >Retrofitting/structural strengthening proposed</mat-label
+            >
+            <mat-radio-group
+              class="w-100 ml-3"
+              [value]="hccNocDetails?.retrofittingStructuralProposed"
+              [disabled]="true"
+            >
+              <mat-radio-button class="mt-3" [value]="'Y'"
+                >Yes</mat-radio-button
+              >
+              <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="custom-radio-style mb-3">
+            <mat-label>Reversibility proposed</mat-label>
+            <mat-radio-group
+              class="w-100 ml-3"
+              [value]="hccNocDetails?.isReversibilityProposed"
+              [disabled]="true"
+            >
+              <mat-radio-button class="mt-3" [value]="'Y'"
+                >Yes</mat-radio-button
+              >
+              <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <h5
+          class="p-1"
+          style="
+            background-color: lightgrey;
+            border: 1px solid grey;
+            font-weight: 300;
+          "
+        >
+          Development Control
+        </h5>
+
+        <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2">
+          <mat-label style="font-weight: 400">Land Use Master plan *</mat-label>
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Regulation</mat-label>
+                <input
+                  matInput
+                  placeholder="Regulation"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.landUseRegulation"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label> Existing Develeopment</mat-label>
+                <input
+                  matInput
+                  placeholder="	Existing Develeopment"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.landUseExistingDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Proposed Development</mat-label>
+                <input
+                  matInput
+                  placeholder="Proposed Development"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.landUseProposedDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Total</mat-label>
+                <input
+                  matInput
+                  placeholder="Total"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.landUseTotal"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+          <mat-label style="font-weight: 400"
+            >Zonal Development Plan/ Approved Layout Plan *</mat-label
+          >
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Regulation</mat-label>
+                <input
+                  matInput
+                  placeholder="Regulation"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.zonalDevelopmentRegulation"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label> Existing Develeopment</mat-label>
+                <input
+                  matInput
+                  placeholder="	Existing Develeopment"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.zonalDevelopmentExistingDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Proposed Development</mat-label>
+                <input
+                  matInput
+                  placeholder="Proposed Development"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.zonalDevelopmentProposedDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Total</mat-label>
+                <input
+                  matInput
+                  placeholder="Total"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.zonalDevelopmentTotal"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+          <mat-label style="font-weight: 400"
+            >Envelop Control Set back *</mat-label
+          >
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Regulation</mat-label>
+                <input
+                  matInput
+                  placeholder="Regulation"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.envelopControlRegulation"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label> Existing Develeopment</mat-label>
+                <input
+                  matInput
+                  placeholder="	Existing Develeopment"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.envelopControlExistingDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Proposed Development</mat-label>
+                <input
+                  matInput
+                  placeholder="Proposed Development"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.envelopControlProposedDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Total</mat-label>
+                <input
+                  matInput
+                  placeholder="Total"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.envelopControlTotal"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+          <mat-label style="font-weight: 400">Ground Coverage in % *</mat-label>
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Regulation</mat-label>
+                <input
+                  matInput
+                  placeholder="Regulation"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.groundCoverageRegulation"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label> Existing Develeopment</mat-label>
+                <input
+                  matInput
+                  placeholder="	Existing Develeopment"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.groundCoverageExistingDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Proposed Development</mat-label>
+                <input
+                  matInput
+                  placeholder="Proposed Development"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.groundCoverageProposedDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Total</mat-label>
+                <input
+                  matInput
+                  placeholder="Total"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.groundCoverageTotal"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+          <mat-label style="font-weight: 400">FAR *</mat-label>
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Regulation</mat-label>
+                <input
+                  matInput
+                  placeholder="Regulation"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.farRegulation"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label> Existing Develeopment</mat-label>
+                <input
+                  matInput
+                  placeholder="	Existing Develeopment"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.farExistingDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Proposed Development</mat-label>
+                <input
+                  matInput
+                  placeholder="Proposed Development"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.farProposedDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Total</mat-label>
+                <input
+                  matInput
+                  placeholder="Total"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.farTotal"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+          <mat-label style="font-weight: 400">Height *</mat-label>
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Regulation</mat-label>
+                <input
+                  matInput
+                  placeholder="Regulation"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.heightRegulation"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label> Existing Develeopment</mat-label>
+                <input
+                  matInput
+                  placeholder="	Existing Develeopment"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.heightExistingDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Proposed Development</mat-label>
+                <input
+                  matInput
+                  placeholder="Proposed Development"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.heightProposedDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Total</mat-label>
+                <input
+                  matInput
+                  placeholder="Total"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.heightTotal"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-2 mt-2">
+          <mat-label style="font-weight: 400"
+            >Parking Total ECS (where applicable) *</mat-label
+          >
+        </div>
+        <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Regulation</mat-label>
+                <input
+                  matInput
+                  placeholder="Regulation"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.ecsRegulation"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label> Existing Develeopment</mat-label>
+                <input
+                  matInput
+                  placeholder="	Existing Develeopment"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.ecsExistingDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Proposed Development</mat-label>
+                <input
+                  matInput
+                  placeholder="Proposed Development"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.ecsProposedDevelopment"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Total</mat-label>
+                <input
+                  matInput
+                  placeholder="Total"
+                  type="text"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.ecsTotal"
+                  appUppercaseInput
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <mat-label
+              class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12"
+              style="font-weight: 400"
+              >Reference of previous approvals, if any from HCC and reason for
+              revision (in case the proposal is revised one)*</mat-label
+            >
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field appearance="fill" class="custome-textArea">
+                <mat-label>Remarks</mat-label>
+                <textarea
+                  matInput
+                  autosize
+                  [disabled]="true"
+                  [value]="hccNocDetails?.previousApprovalReference"
+                  maxlength="500"
+                  rows="2"
+                ></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <mat-label
+              class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12"
+              style="font-weight: 400"
+              >Whether the necessary provisions for Barrier free movement for
+              physically challenged people have been incorporated in the
+              proposal or not *</mat-label
+            >
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Select</mat-label>
+                <mat-select
+                  placeholder="Free move"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.isNecessaryProvisonFreeMove"
+                >
+                  <mat-option [value]="val" *ngFor="let val of ['Y', 'N']">{{
+                    val
+                  }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="row">
+            <mat-label
+              class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12"
+              style="font-weight: 400"
+              >Status of the work at site *</mat-label
+            >
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+              <mat-form-field>
+                <mat-label>Select</mat-label>
+                <mat-select
+                  placeholder="Work Status"
+                  [disabled]="true"
+                  [value]="hccNocDetails?.statusOfWork"
+                >
+                  <mat-option
+                    [value]="val"
+                    *ngFor="let val of ['Started', 'Not Started', 'Others']"
+                    >{{ val }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-2">
+          <div class="col-12">
+            <mat-card class="example-card">
+              <mat-card-header>
+                <mat-card-subtitle
+                  >Address of the competent authority-</mat-card-subtitle
+                >
+              </mat-card-header>
+              <mat-card-content class="mt-3">
+                <p>Heritage Conservation Committee (HCC)</p>
+                <p>Core-6A, UG Floor</p>
+                <p>India Habitat Centre</p>
+                <p>Lodhi Road, New Delhi-110 003</p>
+                <p>Ph.011-24636191, 24690821, 24619593, 24618607</p>
+                <p>Fax No. - 011-24648970</p>
+                <mat-divider></mat-divider>
+              </mat-card-content>
+              <mat-card-actions class="d-flex justify-content-between">
+                <!-- <button mat-button>Contact -</button> -->
+                <button mat-button disabled>
+                  Email Id - membersecyhcc@gmail.com
+                </button>
+              </mat-card-actions>
+              <mat-card-actions class="d-flex justify-content-between">
+                <!-- <button mat-button>Contact -</button> -->
+                <button mat-button disabled>Website - www.hccdelhi.org</button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </div>
+
+        <div class="row mb-5">
+          <h4
+            class="p-1 mt-2"
+            style="
+              background-color: lightgrey;
+              border: 1px solid grey;
+              font-weight: 500;
+            "
+          >
+            Other Documents
+          </h4>
+          <ng-container
+            *ngFor="let drawfile of hccNocDetails.docDetailsList; index as i"
+          >
+            <div class="col-md-6 d-flex">
+              <mat-form-field appearance="fill" class="w-100 col-9">
+                <mat-label>File Name</mat-label>
+                <input
+                  matInput
+                  placeholder="File Name"
+                  [value]="drawfile.docFileName"
+                  [disabled]="true"
+                />
+              </mat-form-field>
+              <a
+                class="col-2"
+                (click)="
+                  downloadFile(
+                    drawfile.docFileName,
+                    drawfile.docByteStream,
+                    'pdf'
+                  )
+                "
+              >
+                <button class="btn btn-primary ms-2 download">
+                  <mat-icon class="">download</mat-icon>
+                </button>
+              </a>
+            </div>
+          </ng-container>
+        </div>
+        <!--<div>
+          <h3>Other Documents</h3>
+          <div
+            formArrayName="otherDocumentList"
+            *ngFor="
+              let otherDocument of getListValues(
+                hccNocForm3,
+                'otherDocumentList'
+              ).controls;
+              index as i
+            "
+          >
+            <div [formGroupName]="i" class="row">
+              <div class="col-12 col-lg-4">
+                <mat-form-field appearance="fill">
+                  <mat-label>File Name</mat-label>
+                  <input
+                    matInput
+                    placeholder="File Name"
+                    maxlength="40"
+                     [disabled]="true"
+                  [value]="hccNocDetails?.docFileName"
+                    required
+                  />
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-lg-8">
+                <div class="input-group custom-upload-file-button">
+                  <label
+                    class="input-group-text"
+                    for="inputGroupFile8+{{ i }}"
+                    >Upload- .dwg/pdf</label
+                  >
+                 
+
+                  <input
+                    type="hidden"
+                    name="docByteStream"
+                     [disabled]="true"
+                  [value]="hccNocDetails?.docByteStream"
+                  />
+                 
+                  
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>-->
+      </div>
+      <div class="row">
+        <div class="col-sm-12 mt-3 text-center">
+          <button
+            *ngIf="hideBackBtn"
+            (click)="backToPrevious()"
+            mat-raised-button
+            color="primary"
+            type="button"
+            class="me-3"
+          >
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--<div class="row mb-5">
+    <div class="col-md-12 mt-2">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-6">
+              <mat-label
+                >Hydraulic calculation with population chart (Water &
+                Sewage)</mat-label
+              >
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                
+                 <input
+                  matInput
+                  placeholder="layout Plan"
+                  [value]="layout?.docType"
+                  [disabled]="true"
+                />
+              </mat-form-field>
+            </h3>
+            <mat-form-field appearance="fill" class="col-md-6">
+              <mat-label
+                >Hydraulic calculation with population chart (Water &
+                Sewage)</mat-label
+              >
+              <input
+                matInput
+                placeholder="Hydraulic calculation"
+                
+              />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label>Site layout certificate</mat-label>
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                  
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of hccNocDetails?.layoutPlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label
+                >Building Floor Plan (all floors with area details & floor wise
+                usage )</mat-label
+              >
+              <!--<mat-form-field appearance="fill" class="w-100">
+                  
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of hccNocDetails?.floorPlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label
+                >Site Plan(with location of UGT and Capacity of UGT in
+                Litres)</mat-label
+              >
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                 
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>--
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of hccNocDetails?.sitePlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label>Key Plan</mat-label>
+              <!--  <mat-form-field appearance="fill" class="w-100">
+                  
+                  <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>--
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of hccNocDetails?.keyPlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label
+                >Hydraulic calculation with population chart (Water & Sewage)
+              </mat-label>
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                  
+                  <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>--
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of hccNocDetails?.hydraulicCalculationDocumentsList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label>Other Documents </mat-label>
+              <!--<mat-form-field appearance="fill" class="w-100">
+                  
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>--
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of hccNocDetails?.otherDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 mt-3 text-center">
+          <button
+            *ngIf="hideBackBtn"
+            (click)="backToPrevious()"
+            mat-raised-button
+            color="primary"
+            type="button"
+            class="me-3"
+          >
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>-->

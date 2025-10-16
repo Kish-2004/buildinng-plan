@@ -1,0 +1,57 @@
+.header {
+  position: sticky;
+  top:0;
+}
+.duacNoc {
+   height: 555px;
+   margin-bottom:20px;
+   overflow-x: auto;
+  overflow-y: scroll; 
+}
+
+
+// Fix scrollbar not working issue in small screen
+.duacNoc::-webkit-scrollbar
+{
+	width: 0px;
+  height:8px;
+	background-color: #F5F5F5;
+}
+
+.duacNoc::-webkit-scrollbar-thumb
+{
+	background-color: #888;
+  border-radius: 5px;
+}
+.duacNoc::-webkit-scrollbar-thumb:hover {
+  background-color: #333;
+}
+
+.table tbody::before
+{
+   content: '';
+   display: block;
+   height: 25px;
+}
+.table tbody>tr>td
+{
+  border: 1px solid #e3e6f000;
+}
+
+.table thead{
+  background: #e2f2ff;
+  height: 50px;
+  line-height: 50px;
+  z-index: 1;
+  position: sticky;
+  top: 0
+}
+
+
+
+.example-container {
+    height: 500px;
+    max-width: 100%;
+    overflow: auto;
+  }
+

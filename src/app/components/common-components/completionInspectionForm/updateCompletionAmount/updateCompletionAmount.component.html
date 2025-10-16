@@ -1,0 +1,369 @@
+<div class="container">
+  <div class="professional-details user-details mt-3 ">
+    <h3 class="font-weight-bold">Completion Certificate Permit Fee:{{completionAdminITCharge?.permitFee}}</h3>
+    <!-- <h4 class="font-weight-bold">Fee Details</h4> -->
+    <h4 class="font-weight-bold" >Completion Certificate Plan Fee</h4>
+    
+    <div class="container">
+      <div class="table custome-table2">
+        <div class="table-header">
+          <div class="header__item"><a id="name" class="filter__link" href="">S.No</a></div>
+          <div class="header__item"><a id="wins" class="filter__link filter__link--number" href="">Charge Name</a>
+          </div>
+          <div class="header__item">
+            <a id="draws" class="filter__link filter__link--number" href="">Rate Card</a>
+          </div>
+          <div class="header__item">
+            <a id="draws" class="filter__link filter__link--number" href="">Text</a>
+          </div>
+          <div class="header__item">
+            <a id="draws" class="filter__link filter__link--number" href="">Final Charge</a>
+          </div>
+
+        </div>
+        <div class="table-content">
+          <form [formGroup]="completionPlanFeeForm" (ngSubmit)="completionPlanFeeSubmit()">
+            <div class="table-row">
+              <div class="table-data">1</div>
+              <div class="table-data">Admin IT Charge</div>
+              <div class="table-data"></div>
+              <div class="table-data">                
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges
+                  </mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000"
+                    [value]="completionAdminITCharge?.adminItCharges">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">2</div>
+              <div class="table-data">Permit Fee</div>
+              <div class="table-data"></div>
+              <div class="table-data">                
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges
+                  </mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000"
+                    [value]="completionAdminITCharge?.permitFee">
+                  
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">3</div>
+              <div class="table-data">Area beyond sanction but within permissible limit</div>
+              <div class="table-data">@Rs.50 per sq meter for building up to 500 sqm and above to that @Rs. 500
+                per sq meter.</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="areaText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges
+                   
+                  </mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="areaCharge"
+                    [value]="calculateCharge('areaText', 50, 500)">
+                 
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">4</div>
+              <div class="table-data">Pre-occupancy Charges </div>
+              <div class="table-data">@Rs. 25000 per dwelling unit </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="preOccupancyText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                 
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="preOccupancyCharge"
+                    [value]="calculateCharge('preOccupancyText', 25000)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">5</div>
+              <div class="table-data">Infringement of Set Back (in cm)</div>
+              <div class="table-data">Upto 15 cm (@Rs 1000 per sqm)/For 15 to 30 cm (@Rs 2500 per sqm)</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="infringementOfSetBackText"
+                    (keyup)="getNumberInputMin($event, completionPlanFeeForm, 'infringementOfSetBackText', 30)"
+                    [min]="30">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                
+                  <input matInput type="number" placeholder="ROW" maxlength="1000" readonly
+                    formControlName="infringementOfSetBackCharge"
+                    [value]="calculateCharge('infringementOfSetBackText', 1000, 2500)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">6</div>
+              <div class="table-data">Deviation of areas of various component</div>
+              <div class="table-data"></div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Discription</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="deviationOfAreasText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="deviationOfAreasCharge">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">7</div>
+              <div class="table-data">Deviation of height</div>
+              <div class="table-data"></div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Discription</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="deviationOfHeightText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="deviationOfHeightCharge">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">8</div>
+              <div class="table-data">Deviation of width & length</div>
+              <div class="table-data"></div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Discription</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="deviationOfWidthText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="deviationOfWidthCharge">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">9</div>
+              <div class="table-data">Increase in size of canopy</div>
+              <div class="table-data">@Rs. 200 sqm of area filled</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="increaseInSizeText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <!-- <input matInput placeholder="ROW" maxlength="1000" formControlName="IncreaseInSizeCharge"> -->
+                  <input type="number" matInput placeholder="ROW" readonly maxlength="1000"
+                    formControlName="increaseInSizeCharge" [value]="calculateCharge('increaseInSizeText', 200)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">10</div>
+              <div class="table-data">End Walls Upto 0.9 Meter in width in terrace type construction</div>
+              <div class="table-data">@Rs 100 each</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="endWallsUptoText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <!-- <input matInput placeholder="ROW" maxlength="1000" formControlName="endWallsUptoCharge"> -->
+                  <input type="number" matInput placeholder="ROW" readonly maxlength="1000" formControlName="endWallsUptoCharge"
+                    [value]="calculateCharge('endWallsUptoText', 100)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">11</div>
+              <div class="table-data">Enclosing of front balcony by Jali Wall</div>
+              <div class="table-data">@Rs 2500 per sq meter</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000"
+                    formControlName="enclosingOfFrontBalconyText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <!-- <input matInput placeholder="ROW" maxlength="1000"
+                    formControlName="enclosingOfFrontBalconyCharge"> -->
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" readonly
+                    formControlName="enclosingOfFrontBalconyCharge"
+                    [value]="calculateCharge('enclosingOfFrontBalconyText', 2500)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">12</div>
+              <div class="table-data">Toilet on Terce</div>
+              <div class="table-data">@Rs. 500 per sqm</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="toiletOnTerceText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <!-- <input matInput placeholder="ROW" maxlength="1000" formControlName="ToiletOnTerceCharge"> -->
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="toiletOnTerceCharge"
+                    readonly [value]="calculateCharge('toiletOnTerceText', 500)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">13</div>
+              <div class="table-data">Plinth steps in set-back portion</div>
+              <div class="table-data">@Rs 250 each</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="plinthStepsInSetBackText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <!-- <input matInput placeholder="ROW" maxlength="1000" formControlName="PlinthStepsInSetBackCharge"> -->
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="plinthStepsInSetBackCharge"
+                    readonly [value]="calculateCharge('plinthStepsInSetBackText', 250)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">14</div>
+              <div class="table-data">Partition walls provided without sanction</div>
+              <div class="table-data">@Rs 150 per sq meter</div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Area</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="partitionWallsProvidedText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <!-- <input matInput placeholder="ROW" maxlength="1000"
+                    formControlName="PartitionWallsProvidedCharege"> -->
+                  <input type="number"  matInput placeholder="ROW" maxlength="1000"
+                    formControlName="partitionWallsProvidedCharge" readonly
+                    [value]="calculateCharge('partitionWallsProvidedText', 150)">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">15</div>
+              <div class="table-data">Extra slab in mumty constructed without sanction</div>
+              <div class="table-data"></div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Discription</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="extraSlabInMumtyText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="extraSlabInMumtyCharge">
+                  
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-data">16</div>
+              <div class="table-data">Compounding Charges</div>
+              <div class="table-data"></div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Discription</mat-label>
+                  <input matInput placeholder="ROW" maxlength="1000" formControlName="compoundingChargesText">
+                </mat-form-field>
+              </div>
+              <div class="table-data">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                  <mat-label>Charges</mat-label>
+                  <input type="number" matInput placeholder="ROW" maxlength="1000" formControlName="compoundingChargesCharge">
+                </mat-form-field>
+              </div>
+            </div>
+            <div formArrayName="otherFields">
+              <div *ngFor="let field of otherFields.controls; let i = index" [formGroupName]="i">
+                <div class="table-row">
+                  <div class="table-data">{{ 15+i + 1 }}</div>
+                  <div class="table-data">Other </div>
+                  <div class="table-data"></div>
+                  <div class="table-data">
+                    <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                      <mat-label>description</mat-label>
+                      <input matInput placeholder="ROW" maxlength="1000" formControlName="otherArea">
+                    </mat-form-field>
+                  </div>
+                  <div class="table-data position-relative">
+                    <mat-form-field placeholder="Max 1000 characters" appearance="fill">
+                      <mat-label>Charges</mat-label>
+                      <input type="number"
+                       matInput placeholder="ROW" 
+                       maxlength="1000" 
+                       formControlName="otherCharge" 
+                       [value]="">
+                    </mat-form-field>
+                    <span class="dd-row-icon position-absolute add-row-icon" (click)="addOtherField(i+1)"
+                      *ngIf="i<=0">
+                      <mat-icon class="darkIcon"> add</mat-icon>
+                    </span>
+                    <span class="dd-row-icon position-absolute add-row-icon"
+                    (click)="removeOtherField(i)" *ngIf="i>0">
+                      <mat-icon class="darkIcon">remove</mat-icon>
+                    </span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center mt-2 ">  
+              <button mat-raised-button color="primary"  mat-raised-button color="primary" type="submit">Update Amount</button>
+            </div>
+            
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

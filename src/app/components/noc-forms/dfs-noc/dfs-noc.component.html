@@ -1,0 +1,1139 @@
+<div class="card">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-sm-6 col-12">
+        <p class="m-0">Fire Services NOC Form</p>
+      </div>
+      <div class="col-sm-6 col-12 text-sm-end">
+        <p class="m-0">Request ID:- {{requestId}}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card-body user-custome-tabs customeForms">
+    <mat-tab-group class="custome-main-tabs " dynamicHeight (selectedTabChange)="tabChanged($event)"
+      [selectedIndex]="selectedIndex">
+
+      <mat-tab label="NOC Form Part 1" >
+        <div class="personal-details user-personal-details">
+          <div class="container">
+            <form [formGroup]="firServicesNocFormPart1" (ngSubmit)="submitNocFormPart1()">
+              <div class="row">
+                <h4 class="p-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Disclaimer:
+                  Check list according to DFS Act 2007, rules 2010 and NBC (part IV)</h4>
+                <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Division</mat-label>
+                    <mat-select placeholder="Division" formControlName="divison">
+                      <mat-option [value]="division.id" *ngFor="let division of divisionValues">{{division.name}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Type of Occupancy (As per clause 1.4.75 of UBBL 2016)</mat-label>
+                    <input matInput placeholder="Type of Occupancy (As per clause 1.4.75 of UBBL 2016)" type="number"
+                      formControlName="typeOfOccupancy" appUppercaseInput>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Height of the building (In meters)</mat-label>
+                    <input matInput placeholder="Height of the building (In meters)" type="number"
+                      formControlName="buildingHt">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Number of floors</mat-label>
+                    <input matInput placeholder="Number of floors" type="number" formControlName="numberOfFloors">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Covered area at ground floor (In Sq mt.)</mat-label>
+                    <input matInput placeholder="Covered area at ground floor (In Sq mt.)" type="number"
+                      formControlName="coveredAreaAtGroundFloor">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Typical floor area (In Sq mt.)</mat-label>
+                    <input matInput placeholder="Typical floor area (In Sq mt.)" type="number"
+                      formControlName="floorArea">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>No. of basement</mat-label>
+                    <input matInput placeholder="No. of basement" type="number" formControlName="numberOfBasement">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Basement floor area (In Sq mt.)</mat-label>
+                    <input matInput placeholder="Basement floor area (In Sq mt.)" type="number"
+                      formControlName="basementFloorAreaIfAny">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl- col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Total covered area on all floor (including stilt and basements) (In Sq mt.)</mat-label>
+                    <input matInput
+                      placeholder="Total covered area on all floor (including stilt and basements) (In Sq mt.)"
+                      type="number" formControlName="totalCoveredAreaInDFS">
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Access
+                  to building (As per clause 8.2/7.13.3 of UBBL 2016)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Road width (In meter)</mat-label>
+                    <input matInput placeholder="Road width (In meter)" type="number" formControlName="roadWidth">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Gate width (In meter)</mat-label>
+                    <input matInput placeholder="Gate width (In meter)" type="number" formControlName="gateWidth">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Width of Internal Road (In meter)</mat-label>
+                    <input matInput placeholder="Width of Internal Road (In meter)" type="number"
+                      formControlName="internalRoadWidth">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12"></div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Distance of the internal road from building line (In meter)</mat-label>
+                    <input matInput placeholder="Distance of the internal road from building line (In meter)"
+                      type="number" formControlName="buildingLineDistance">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="accessRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Number, width, type & arrangement of exits(As per clause 7.8 of UBBL 2016)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Travel distance (In meter)</mat-label>
+                    <input matInput placeholder="Travel distance (In meter)" type="number"
+                      formControlName="travelDistance">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Dead end travel distance (In meter)</mat-label>
+                    <input matInput placeholder="Dead end travel distance (In meter)" type="number"
+                      formControlName="deadTravelDistance">
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">No of
+                  Staircases (As per clause 7.10.1 of UBBL 2016)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Upper Floors</mat-label>
+                    <input matInput placeholder="Upper Floors" type="number" formControlName="upperFloorStaicase">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Basements</mat-label>
+                    <input matInput placeholder="Basements" type="number" formControlName="basementStaircase">
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Width
+                  of staircase (As per clause 8.4.3 of UBBL 2016)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Upper floor (In meter)</mat-label>
+                    <input matInput placeholder="Upper floor (In meter)" type="number" formControlName="widthOfUpperFloorStaircase">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Basement (In meter)</mat-label>
+                    <input matInput placeholder="Basement (In meter)" type="number" formControlName="widthOfBasementsStaircase">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-4">
+                    <mat-label>Provision of Staircase (As per clause 7.11 of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="provisionOfStaircase">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fire Tower (As per clause 1.4.46 /9.3.13 of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="fireTower">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field>
+                    <mat-label>No. of continuous staircases to terrace. (As per clause 7.11(m) of UBBL 2016)</mat-label>
+                    <input matInput
+                      placeholder="No. of continuous staircases to terrace. (As per clause 7.11(m) of UBBL 2016)"
+                      type="number" formControlName="noOfStairCaseToTerrace">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Ramp if any(width in meter) (As per clause 8.4.7 of UBBL 2016)</mat-label>
+                    <input matInput placeholder="Ramp if any(width in meter) (As per clause 8.4.7 of UBBL 2016)"
+                      type="number" formControlName="ramp">
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Protection of Exits (As per clause 7.5 of UBBL 2016)</h4>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-4">
+                    <mat-label>Fire Check door. (As per clause 8.4.5 (c)of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="isFireCheckDoorProtectionExits">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Pressurization. (As per clause 9.3.2 of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="isPressurizationProtectionExits">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field>
+                    <mat-label>Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL 2016)</mat-label>
+                    <input matInput
+                      placeholder="Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL 2016)"
+                      type="number" formControlName="widthOfCorridor">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field>
+                    <mat-label>Door Size (In meter)(width) (As per clause 7.12/7.23of UBBL 2016)</mat-label>
+                    <input matInput placeholder="Door Size (In meter) (As per clause 7.12/7.23of UBBL 2016)"
+                      type="number" formControlName="doorWidth">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field>
+                    <mat-label>Door Size (In Length)(width) (As per clause 7.12/7.23of UBBL 2016)</mat-label>
+                    <input matInput placeholder="Door Size (In meter) (As per clause 7.12/7.23of UBBL 2016)"
+                      type="number" formControlName="doorLength">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="exitsRemarks" maxlength="500" rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-1">
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">Next</button>
+                  </div>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="NOC Form Part 2" [disabled]="spinerLoader || form2disable">
+        <div class="personal-details user-personal-details">
+          <div class="container">
+            <form [formGroup]="firServicesNocFormPart2" (ngSubmit)="submitNocFormPart2()">
+              <div class="row">
+                <h4 class="p-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Compartmentation(As per clause 8.4.6 of UBBL 2016)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Compartment size (Area in Sq mt.)</mat-label>
+                    <input matInput placeholder="Compartment size (Area in Sq mt.)" type="number"
+                      formControlName="compartmentLength">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>No of fire compartments at upper floor</mat-label>
+                    <input matInput placeholder="No of fire compartments at upper floor" type="number"
+                      formControlName="compartmentsAtUpperLevel">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-7 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>No of fire compartments at Basement Level</mat-label>
+                    <input matInput placeholder="No of fire compartments at Basement Level" type="number"
+                      formControlName="compartmentsAtBasementLevel">
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Type
+                  of Compartmentation</h4>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>By Fire resisting wall of 02 hrs rating</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="compartmentFireWall">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>By Fire curtain of 02 hrs rating</mat-label>
+                    <mat-radio-group class="w-100 ml-3" formControlName="isFireCurtainRating">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>By water curtain</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="waterCurtain">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fire Dampers</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="isFireDampers">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fire check door</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="isFireCheckDoorCompartment">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="compartmentRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Smoke
+                  Management System</h4>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Mechanical / Natural</mat-label>
+                    <input matInput placeholder="Mechanical / Natural" type="text" formControlName="mechanicalNaturalVentilation"
+                      appUppercaseInput>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Basement air changes (12 ACPH)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="basementsAirChanges">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Upper floors air changes (12 ACPH)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="upperFloorsAirChange">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fresh air supply at bottom level</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="freshAir">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Exhaust air discharge at ceiling level</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="exhaustAirDischargeCeilingLevel">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Provision of fresh air cut outs</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="locOfFreshAir">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Provision of exhaust air cut outs</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="exhaustAirCutOuts">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Ventilation calculations</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="ventilationOfFreshAir">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="smokeRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Fire
+                  Extinguishers As per clause 9.3.9 of UBBL 2016& (IS 2190)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Total numbers on each floor</mat-label>
+                    <input matInput placeholder="Total numbers on each floor" type="number"
+                      formControlName="totalNoFireExtinguishersEachFloor">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="fireExtinguishersRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  First-aid hose reels As per clause 9.3.9 of UBBL 2016</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Location near stairs</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="firstAidlocation">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Total no. of each floor</mat-label>
+                    <input matInput placeholder="Total no. of each floor" type="number"
+                      formControlName="firstAidNoOnFloor">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="firstAidRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Automatic fire detection and alarming system As per clause 9.3.9 of UBBL 2016& (IS 2189)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Type of detectors</mat-label>
+                    <input matInput placeholder="Type of detectors" type="text" formControlName="typeOfDetectors"
+                      appUppercaseInput>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12"></div>
+                <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Detector above false ceiling</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="falseCeiling">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Provision of detectors in duct, shaft etc.</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="provisionOfDetectorsInDuct">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="fireDetectionRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Manually operated electric fire alarm(MOEFA) (As per clause 9.3.9 of UBBL
+                      2016)</mat-label><br>
+                    <mat-radio-group class="w-100 ml-2" formControlName="electricFireAlarm">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Public address system (As per clause 9.3.9 of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="publicAddressSystem">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-1">
+                    <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                      (click)="previousStep()">Back</button>
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">Next</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="NOC Form Part 3" [disabled]="spinerLoader || form3disable">
+        <div class="personal-details user-personal-details">
+          <div class="container">
+            <form [formGroup]="firServicesNocFormPart3" (ngSubmit)="submitNocFormPart3()">
+              <div class="row">
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Automatic sprinkler system(As per clause 9.3.9 of UBBL 2016 & IS 15105)</h4>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Total no of sprinkler head in one installation (approx.) as per IS-15105</mat-label>
+                    <input matInput
+                      placeholder="Total no of sprinkler head in one installation (approx.) as per IS-15105"
+                      type="number" formControlName="numberOfSprinklerHead">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Basement</mat-label>
+                    <input matInput placeholder="Basement" type="number" formControlName="basementSprinkler">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Upper floor</mat-label>
+                    <input matInput placeholder="Upper floor" type="number" formControlName="upperFloorSprinkler">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Sprinkler above false ceiling</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="sprinklerFalseCeiling">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Calculation as per IS 15105</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="calculation">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fire Service Inlet</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="sprinklerfireServicesInlet">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Internal hydrants (As per clause IS 3844)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Size of riser/down comer (in mm)</mat-label>
+                    <input matInput placeholder="Size of riser/down comer (in mm)" type="number"
+                      formControlName="sizeOfRiser">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Number of hydrants per floor</mat-label>
+                    <input matInput placeholder="Number of hydrants per floor" type="number"
+                      formControlName="noOfHydrantsPerFloor">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Location near to staircase</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="staircaseLocation">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Hose boxes near each landing valve</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="hoseBoxesNearLandingValve">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fire Service Inlet</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="internalHydrantfireServicesInlet">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="internalHydrantsRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Yard
+                  hydrants as per IS 13039</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Total no of yard hydrants</mat-label>
+                    <input matInput placeholder="Total no of yard hydrants" type="number"
+                      formControlName="noOfYardHydrantsPerFloor">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Number of hose box</mat-label>
+                    <input matInput placeholder="Number of hose box" type="number" formControlName="hoseBox">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-7 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Distance between two yard hydrants (in meter)</mat-label>
+                    <input matInput placeholder="Distance between two yard hydrants (in meter)" type="number"
+                      formControlName="distbetweenHydrants">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-5 col-lg-12 col-md-12 col-sm-12 col-xs-12"></div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="yardHydrantsRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Pumping Arrangements (As per clause 9.3.9 of UBBL 2016)</h4>
+                <h4 class="p-1 mt-2" style="font-weight: 500;">Ground Level</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Location of pump room</mat-label>
+                    <input matInput placeholder="Location of pump room" type="text" formControlName="locationOfPumpRoom"
+                      appUppercaseInput>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Discharge of main pump (liter per minute)</mat-label>
+                    <input matInput placeholder="Discharge of main pump (liter per minute)" type="number"
+                      formControlName="dischargeOfGroundLevelPump">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Head of main pump (in meter)</mat-label>
+                    <input matInput placeholder="Head of main pump (in meter)" type="number"
+                      formControlName="headOfGroundLevelPMainPump">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Number of main pumps</mat-label>
+                    <input matInput placeholder="Number of main pumps" type="number" formControlName="noOfMainPump">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Jockey pump output (LPM)</mat-label>
+                    <input matInput placeholder="Jockey pump output (LPM)" type="number"
+                      formControlName="jockeyPumpOutput">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Jockey pump head (in meter)</mat-label>
+                    <input matInput placeholder="Jockey pump head (in meter)" type="number"
+                      formControlName="jockeyPumpHead">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Number of Jockey Pumps</mat-label>
+                    <input matInput placeholder="Number of Jockey Pumps" type="number"
+                      formControlName="numberOfJockeyPumps">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Standby pump output(LPM)</mat-label>
+                    <input matInput placeholder="Standby pump output(LPM)" type="number"
+                      formControlName="standbyPumpOutput">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Standby pump head (in meter)</mat-label>
+                    <input matInput placeholder="Standby pump head (in meter)" type="number"
+                      formControlName="standbyPumpHead">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Direct access to pump house from ground level</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="pumpHouseAccess">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <h4 class="p-1 mt-2" style="font-weight: 500;">Terrace level</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Discharge of pump(LPM)</mat-label>
+                    <input matInput placeholder="Discharge of pump(LPM)" type="number"
+                      formControlName="dischargeOfTerraceLevelPump">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Head of the pump</mat-label>
+                    <input matInput placeholder="Head of the pump" type="number" formControlName="headTerraceLevelPump">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="pumpingRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-1">
+                    <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                      (click)="previousStep()">Back</button>
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">Next</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="NOC Form Part 4" [disabled]="spinerLoader || form4disable">
+        <div class="personal-details user-personal-details">
+          <div class="container">
+            <form [formGroup]="firServicesNocFormPart4" (ngSubmit)="submitNocFormPart4()">
+              <div class="row">
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Captive water storage for firefighting (As per clause 9.3.9of UBBL 2016& IS 15105)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Location of underground tank</mat-label>
+                    <input matInput placeholder="Location of underground tank" type="text"
+                      formControlName="locationOfUndergroundTank" appUppercaseInput>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Underground tank capacity (In Liters)</mat-label>
+                    <input matInput placeholder="Underground tank capacity (In Liters)" type="number"
+                      formControlName="undergroundTankCapacity">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Draw off Connection</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="drawOffConnection">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fire Service Inlet</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="fireServiceInlet">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Access to tank</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="accessToTank">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Overhead tank capacity (In Liters)</mat-label>
+                    <input matInput placeholder="Overhead tank capacity (In Liters)" type="number"
+                      formControlName="overheadTankCapacity">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Ladder for inspection</mat-label>
+                    <mat-radio-group class="w-100 ml-2" formControlName="ladderForInspection">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12"></div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Cross section drawing of tanks</mat-label>
+                    <mat-radio-group class="w-100" formControlName="crossSectionDrawingTank">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="waterStorageRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Exit Signage (As per clause 7.11 (r) of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="exitSignage">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Provision of lifts (As per clause 8.4.4/9.3.3 of UBBL 2016)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>No of passenger lifts</mat-label>
+                    <input matInput placeholder="No of passenger lifts" type="number"
+                      formControlName="noOfPassengerLifts">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>No of car lifts</mat-label>
+                    <input matInput placeholder="No of car lifts" type="number" formControlName="noOfCarLifts">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>No. of fire lifts</mat-label>
+                    <input matInput placeholder="No. of fire lifts" type="number" formControlName="noOfFireLifts">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Firemans grounding switch</mat-label>
+                    <mat-radio-group class="w-100 ml-1" formControlName="firemenLiftSwich">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Pressurization of lift shaft. (As per clause 8.4.4 m of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="pressurizationOfLiftShaft">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Pressurization of lift lobby. (As per clause 8.4.4 m of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="pressurizationOfLiftLobby">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="provisonRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Standby power supply (As per clause 8.5.3 of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="powerSupply">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Refuge
+                  Area (As per clause 9.3.6/ 9.3.7 of UBBL 2016)</h4>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Levels or floors</mat-label>
+                    <input matInput placeholder="Levels or floors" type="text" formControlName="levelFloor"
+                      appUppercaseInput>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field>
+                    <mat-label>Area at each Level (In sq mt.)</mat-label>
+                    <input matInput placeholder="Area at each Level (In sq mt.)" type="number"
+                      formControlName="areaAtEachLevel">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Direct access to nearest staircase</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="directAccessToStaircase">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Fire check floor (As per clause 9.3.8 of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="fireCheckFloor">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="refugeRemarks" maxlength="500" rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Fire
+                  control room ( 9.3.10/ 9.3.14 of UBBL 2016)</h4>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Location near main entrance at ground floor</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="proposedLocationOfControl">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="custom-radio-style mb-3">
+                    <mat-label>Provision of fire safety officer (9.3.14 of UBBL 2016)</mat-label>
+                    <mat-radio-group class="w-100 ml-4" formControlName="provisionOfFireSafetyOfficer">
+                      <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                      <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput autosize formControlName="controlRoomRemarks" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2"></div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Special fire protection systems for protection of special risks, if any (special
+                      risks-transformer, electrical panel, petroleum products, boiler room etc.)</mat-label>
+                    <textarea matInput autosize formControlName="fireProtectionSystems" maxlength="500"
+                      rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-1">
+                    <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                      (click)="previousStep()">Back</button>
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">Next</button>
+                  </div>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="NOC Form Part 5" [disabled]="spinerLoader || form5disable">
+        <div class="form-part-5 user-form-part-5">
+          <div class="container">
+            <form [formGroup]="firServicesNocFormPart5" (ngSubmit)="submitNocFormPart5()">
+              <div class="row">
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Drawing/document for Fire NOC (dwg/pdf/jpg) :</h4>
+
+               <div formArrayName="drawing" class="col-12 mt-3" *ngFor="let otherDocument of getListValues(firServicesNocFormPart5,'drawing').controls; index as i">
+                    <div [formGroupName]="i" class="row">
+                      <div  class="col-xl-5 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-label>Document Type</mat-label>
+                            <mat-form-field appearance="fill">
+                              <mat-select 
+                                panelClass="dropdownWidth" placeholder="Select"
+                                formControlName="docContentType" required>
+                                <mat-option [value]="doc" *ngFor="let doc of documentType">{{doc}}</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <span *ngIf="firServicesNocFormPart5.value.drawing.length-1 == i && errorMessage !== ''" class="text-danger ml-2" style="white-space: nowrap;"><small>{{errorMessage}}</small> </span>
+                          </div>
+                      <div  class="col-xl-5 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-label>Document Name</mat-label>
+                            <mat-form-field appearance="fill">
+                              <mat-label>File Name</mat-label>
+                              <input matInput placeholder="File Name" maxlength="40" 
+                                formControlName="docFileName" required>
+                            </mat-form-field>
+                      </div>
+                      <div  class="col-xl-5 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <mat-label>Document Upload</mat-label>
+                        <div class="input-group custom-upload-file-button ">
+                          <label *ngIf='!showDwgLabel' class="input-group-text" for="inputGroupFile3+{{i}}">Upload- .dwg</label>
+                          <label *ngIf='showDwgLabel' class="input-group-text" for="inputGroupFile3+{{i}}">Upload- .dwg/pdf</label>
+                          <input type="file" class="form-control " id="inputGroupFile3+{{i}}"
+                            (change)="uploadDocuments($event,firServicesNocFormPart5,'drawing')">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                         <!--<span class="position-absolute add-row-icon" (click)="addMoreDocument(form2,'drawing')"
+                            *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="position-absolute add-row-icon" (click)="removeDocument(form2,'drawing', i)"
+                            *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>-->
+                        </div> 
+
+                        <span *ngIf="(firServicesNocFormPart5.value.drawing[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                        <span *ngIf="(firServicesNocFormPart5.value.drawing[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                        <span *ngIf="(firServicesNocFormPart5.value.drawing[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                        <span *ngIf="(firServicesNocFormPart5.value.drawing[i]['docByteStream'] === null) && filenoname" class="text-danger ml-2"><small>First enter the File name</small> </span>
+                        <span *ngIf="(firServicesNocFormPart5.value.drawing[i]['docByteStream'] === null) && filenotype" class="text-danger ml-2"><small>First Selecct Document type</small> </span>
+                        
+                      </div>
+                    </div>
+                </div>
+
+
+                <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remarks (if any)</mat-label>
+                    <textarea matInput formControlName="remarks" maxlength="500" rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Address of the Competent authority</h4>
+                <span>
+                  Chief Fire Officers <br>
+                  Delhi Fire Services <br>
+                  Barakhamba Rd, New Super Bazar, Block M <br>
+                  Connaught Place, New Delhi, Delhi 110001 <br>
+                  Phone:011 2341 4444 <br>
+                  Email Id - Dohqfpw.dlfire@nic.in <br>
+                </span>
+
+                <h4 class="p-1 mt-3" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                  Declaration</h4>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-checkbox>That the aforesaid building has been planned and designed strictly as per the provisions
+                    of the unified building bye law -2016.</mat-checkbox>
+                  <mat-checkbox class="mt-3">That fire and life safety provision in the aforesaid building have been
+                    planned as per the provisions of unified building bye law 2016/ national building code of India 2005
+                    and relevant code of standards.</mat-checkbox>
+                </div>
+
+
+                <div class="row">
+                  <div class="col-md-12 text-center mb-3 mt-3">
+                    <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                      (click)="previousStep()">Back</button>
+                    <button mat-raised-button type="submit" color="primary" class="w-auto">Submit</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+
+  </div>
+</div>

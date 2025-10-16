@@ -1,0 +1,399 @@
+<app-caf-one-view (getZoneName)="getZoneName($event)"></app-caf-one-view>
+
+<app-caf-two-view></app-caf-two-view>
+
+
+<div class="d-flex justify-content-center mt-5 mb-5" *ngIf="!isPlinthURl && !isRevisedSanctionUrl">
+  <button class="btn btn-primary w-25" [routerLink]="['../../viewConfirmDocument/upto500BuildingPlan']"
+    [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID, module:'3'}">View Confirm Document</button>
+</div>
+<div class="d-flex justify-content-center mt-5 mb-5" *ngIf="isPlinthURl">
+  <button class="btn btn-primary w-25" [routerLink]="['../../../viewConfirmDocument/upto500BuildingPlan']"
+    [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID, module:'3'}">View Confirm Document</button>
+</div>
+<!-- <div class="d-flex justify-content-center mt-5 mb-5" *ngIf="!isRevisedSanctionUrl">
+  <button class="btn btn-primary w-25" [routerLink]="['../../viewConfirmDocument/upto500BuildingPlan']"
+    [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID, module:'3'}">View Confirm Document3</button>
+</div> -->
+<div class="d-flex justify-content-center mt-5 mb-5" *ngIf="isRevisedSanctionUrl">
+  <button class="btn btn-primary w-25" [routerLink]="['../../../viewConfirmDocument/upto500BuildingPlan']"
+    [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID, module:'3'}">View Confirm Document</button>
+</div>
+<div class="professional-details user-details mt-3 ">
+  <div class="container" *ngIf="!LOADING">
+
+    <div class="table  custome-table2 table-responsive-md">
+      <div class="table-header">
+        <div class="header__item"><a id="name" class="filter__link" href="">S No.</a></div>
+        <div class="header__item"><a id="wins" class="filter__link filter__link--number" href="">Fee Type</a>
+        </div>
+        <div class="header__item"><a id="draws" class="filter__link filter__link--number" href="">Amount</a>
+        </div>
+        <!-- <div class="header__item"><a id="draws" class="filter__link filter__link--number" href="">Date</a>
+        </div> -->
+        <div class="header__item d-flex justify-content-between">
+          <a id="draws" class="filter__link filter__link--number d-block pl-0" href="">Date</a>
+          <span *ngIf="downloadBiteStreem?.receiptUUID!=null"
+            (click)="fileDownload(downloadBiteStreem?.receiptByteCode)">
+            <mat-icon class="d-block">download</mat-icon>
+          </span>
+          <span *ngIf="downloadBiteStreem?.receiptUUID==null || downloadBiteStreem?.receiptUUID==''"
+            (click)="downloadAsPDF(result)">
+            <mat-icon class="d-block">download</mat-icon>
+          </span>
+        </div>
+
+
+      </div>
+
+      <div class="table-content">
+        <div class="table-row">
+          <div class="table-data"> 01</div>
+          <div class="table-data"> Building Plan Fee</div>
+          <div class="table-data">{{obj.totalPayableAmount|| 0 |number}}</div>
+          <div class="table-data">{{paymentHistoryDetails?.recPayConDtm.split('T')[0] || '-' }}</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="professional-details user-details mt-3 ">
+  <div class="container" *ngIf="!LOADING">
+
+    <div class="table custome-table2 table-responsive-md">
+      <div class="table-header">
+        <div class="header__item"><a id="name" class="filter__link" href="">S No.</a></div>
+        <div class="header__item"><a id="wins" class="filter__link filter__link--number" href="">Fee Type</a>
+        </div>
+        <!-- <div class="header__item"><a id="draws" class="filter__link filter__link--number" href="">Amount</a>
+        </div> -->
+        <div class="header__item d-flex justify-content-between">
+          <a id="draws" class="filter__link filter__link--number d-block pl-0" href="">Amount</a>
+          <!-- <span *ngIf="paymentReceiptDownload" (click)="fileDownload(downloadBiteStreem)">
+            <mat-icon class="d-block">download</mat-icon>
+          </span> -->
+
+        </div>
+
+      </div>
+      <div class="table-content">
+        <div class="table-row">
+          <div class="table-data">1</div>
+          <div class="table-data">Building Permit Fee</div>
+          <div class="table-data">{{obj.permitFee || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">2</div>
+          <div class="table-data">Stacking Charge</div>
+          <div class="table-data">{{obj.stackingCharge|| 0}}</div>
+        </div>
+        <div class="table-row">
+          <div class="table-data">3</div>
+          <div class="table-data">Levy Charges</div>
+          <div class="table-data">{{obj.levy || 0}}</div>
+
+        </div>
+
+        <div class="table-row">
+          <div class="table-data">4</div>
+          <div class="table-data">Betterment Charges</div>
+          <div class="table-data">{{obj.bettermentCharge || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">5</div>
+          <div class="table-data">Add. Levy Charges</div>
+          <div class="table-data">{{obj.additionalLevy || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">6</div>
+          <div class="table-data">C & D Waste Charges</div>
+          <div class="table-data">{{obj.wasteCharge || 0}} </div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">7</div>
+          <div class="table-data">Labour Cess Charges</div>
+          <div class="table-data">{{obj.cessCharge || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">8</div>
+          <div class="table-data">Admin/IT Charges</div>
+          <div class="table-data">{{obj.adminITCharges || 0}}</div>
+
+        </div>
+        <div class="table-row ">
+          <div class="table-data">9</div>
+          <div class="table-data">Compensatory / Regulatory Charges</div>
+          <div class="table-data">{{obj.compensatoryAndRegulatoryCharge || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">10</div>
+          <div class="table-data">Development Charges (U/R Colony)</div>
+          <div class="table-data">{{obj.developmentCharge || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">11</div>
+          <div class="table-data">Interest Charges (U/R Colony)</div>
+          <div class="table-data">{{obj.interestCharge || 0}} </div>
+
+        </div>
+        <div class="table-row ">
+          <div class="table-data">12</div>
+          <div class="table-data">Infrastructure Upgradation Charges</div>
+          <div class="table-data">{{obj.infrastructureUpgradationCharges || 0}}</div>
+
+        </div>
+        <div class="table-row ">
+          <div class="table-data">13</div>
+          <div class="table-data">External Development Charges</div>
+          <div class="table-data">{{obj.externalDevelopmentCharges || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">14</div>
+          <div class="table-data">Conversion Charges</div>
+          <div class="table-data">{{obj.conversionCharge || 0}}</div>
+
+        </div>
+        <div class="table-row">
+          <div class="table-data">15</div>
+          <div class="table-data">Plinth Fee</div>
+          <div class="table-data">{{obj.plinthFee || 0}}</div>
+        </div>
+        <div class="table-row">
+          <div class="table-data">16</div>
+          <div class="table-data">Parking Charges</div>
+          <div class="table-data">{{obj.parkingCharge || 0}}</div>
+
+        </div>
+        <div class="table-row ">
+          <div class="table-data">17</div>
+          <!-- add by sarwan DJB in Sewer Infrastructure Charges say shudhir sir -->
+          <div class="table-data">DJB Sewer Infrastructure Charges</div>
+          <div class="table-data">{{obj.preOccupancyCharge || 0}}</div>
+        </div>
+        <div class="table-row">
+          <div class="table-data">18</div>
+          <div class="table-data"> DJB & Water Infrastructure Charges</div>
+          <div class="table-data">{{obj.djbSewerInfrastructureCharges || 0}}</div>
+
+        </div>
+        <!-- <div class="table-row ">
+          <div class="table-data">17</div>
+          <div class="table-data">Pre Occupancy Charges</div>
+          <div class="table-data">{{obj.preOccupancyCharge || 0}}</div>
+        </div> -->
+
+        <div class="table-row ">
+          <div class="table-data">19</div>
+          <div class="table-data">Other Charges</div>
+          <div class="table-data">{{obj.otherCharge || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            {{obj.remarks || ''}}</div>
+
+        </div>
+        <div class="table-row ">
+          <div class="table-data">20</div>
+          <div class="table-data">Other Charges – 1</div>
+          <div class="table-data">{{obj.otherCharges1 || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            {{obj.otherCharges1Remarks || ''}}</div>
+
+        </div>
+        <div class="table-row ">
+          <div class="table-data">21</div>
+          <div class="table-data">Other Charges – 2</div>
+          <div class="table-data">{{obj.otherCharges2 || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            {{obj.otherCharges2Remarks || ''}}</div>
+
+        </div>
+        <!-- <div class="table-row ">
+          <div class="table-data">21</div>
+          <div class="table-data">Other Charges – 3</div>
+          <div class="table-data">{{obj.otherCharges3 || 0}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            {{obj.otherCharges3Remarks || ''}}</div>
+        </div> -->
+        <div class="table-row ">
+          <div class="table-data">22</div>
+          <div class="table-data">Other Charges: NOC Agency - 1 </div>
+          <div class="table-data">{{obj.otherChargesNocAgency1 || 0}}
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{obj.otherChargesNocAgency1Remarks || ''}}</div>
+        </div>
+        <div class="table-row ">
+          <div class="table-data">23</div>
+          <div class="table-data">Other Charges: NOC Agency - 2 </div>
+          <div class="table-data">{{obj.otherChargesNocAgency2 || 0}}
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{obj.otherChargesNocAgency2Remarks || ''}}</div>
+        </div>
+
+        <div class="table-row bold">
+          <div class="table-data"></div>
+
+          <div class="table-data">Total Amount</div>
+          <div class="table-data">{{obj.totalPayableAmount || 0 |number}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- payment receipt genrate function -->
+<div style="display: none;" >
+  <div >
+    <div class="container">
+      <h2 class="text-center heading">Product detailed list</h2>
+      <!-- <table *ngIf="FEE_TYPE !='U'" style="width:50%;font-size:12px;" class="table custome-table2 table-responsive" id="info-table">
+        <tr class=" border-dark text-left">
+          <td> <strong> Building Plan Request ID: </strong>
+            &nbsp;&nbsp;
+            {{ getJSON() }}
+          </td>
+          <td></td>
+        </tr>
+      </table> -->
+      <table *ngIf="FEE_TYPE!='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+        <tbody>
+          <tr class="text-center">
+            <td> <strong> Building Plan Request ID: </strong>
+              &nbsp;&nbsp;
+              {{ getJSON() }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table *ngIf="FEE_TYPE=='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+        <tbody>
+          <tr class="text-center">
+            <td> <strong> Building Plan Request ID: </strong>
+              &nbsp;&nbsp;
+              {{ getJSON() }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+  
+      <table class="table receipt-Table table-responsive mb-0" id="product-table">
+        <tbody>
+          <tr class="text-center">
+            <td> <strong>PAYEE DETAILS</strong></td>
+            <td> <strong>PAYMENT DETAILS</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <table style="width:100%;" class="table receipt-Table table-responsive mb-0" id="number-table">
+        <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2' || FEE_TYPE=='9'">
+          <td style="font-size: 12px;" class="bg-white">
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span>
+              Municipal Corporation Charges
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            
+            
+            <span>
+              Labour Department Charges
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            
+            <span>
+              Delhi Jal Board Charges
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='7'">
+          <td style="font-size: 12px;" class="bg-white">
+            
+            
+            <span>
+              Municipal Corporation Charges
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            
+            
+            <span>
+              Labour Department Charges
+            </span>
+            
+          </td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='U'" class="text-center">
+          <td> <strong>SARAL REVISE BUILDING PLAN PERMIT FEE DETAIL</strong></td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='U'">
+          <td style="font-size: 12px;" class="bg-white">
+            (A) Municipal Corporation Charges
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;
+            (B) Labour Department Charges
+          </td>
+        </tr>
+
+        <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+          <td style="font-size: 12px;" class="bg-white">
+            (A) Municipal Corporation Charges
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;
+            (B) Labour Department Charges
+          </td>
+        </tr>
+        <tr *ngIf="FEE_TYPE=='1' || FEE_TYPE=='8' || FEE_TYPE=='6' " class="content border border-dark">
+          <td style="font-size: 12px;" class="bg-white">
+            Municipal Corporation Charges
+          </td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+<!-- <div class="d-flex justify-content-center mt-5 mb-5" *ngIf="this.obj.recPayConDtmPlanFee==null || this.obj.recPayConDtmPlanFee=='' ||isPlanRelesedBtn "></div> -->
+<!-- || STATUS==433|| STATUS==432 || STATUS==436 || STATUS==437|| STATUS==80   -->
+<div class="d-flex justify-content-center mt-5 mb-5"
+   *ngIf="isPlanRelesedBtn && dashboardUser && STATUS!=78 && STATUS!=433&& STATUS!=432 && STATUS!=436 && STATUS!=437&& STATUS!=80">
+  <button class="btn btn-success w-50" (click)="planRelease()">Plan Release</button></div>
+
+
+<!-- <div class="professional-details user-details mt-3">
+  <div class="container justify-content-start d-block">
+    {{riskTypeParent}}   
+  </div>
+</div> -->
+
+<!-- PLINTH-INSPECTION SUBMIT -->
+<div class="professional-details user-details mt-3 ">
+  <div class="container  justify-content-start  d-block">
+    <app-plinth-applied-view></app-plinth-applied-view>
+  </div>
+</div>
+
+
+
+<!-- PLINTH-INSPECTION SUBMIT -->
+<div class="professional-details user-details mt-3 " *ngIf="riskTypeParent=='Low' || riskTypeParent=='Very Low' ">
+  <div class="container  justify-content-start  d-block">
+    <app-plinth-observation-view></app-plinth-observation-view>
+  </div>
+</div>
+
+
+<!-- PLINTH-INSPECTION SUBMIT -->
+<div class="professional-details user-details mt-3 "
+  *ngIf="!(USER.role=='22-98')&&isPlinthStatus&&(riskTypeParent=='Low' || riskTypeParent=='Very Low' )">
+  <div class="container  justify-content-start  d-block">
+    <app-plinth-observation [riskTypeFromParent]="riskTypeParent"></app-plinth-observation>
+  </div>
+</div>

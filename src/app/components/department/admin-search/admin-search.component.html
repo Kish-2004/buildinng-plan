@@ -1,0 +1,395 @@
+<div class="container-fluid">
+  <!-- <div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div> -->
+
+  <div class="card">
+    <div class="bg-dark text-white card-header py-2">
+      <div class="d-flex align-items-center justify-content-between">
+        <h1 class="m-0">MCD Revenue Report</h1>
+        <button (click)="ExportToExcel()" mat-raised-button color="primary">
+          Export to Excel
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="searchForm" (ngSubmit)="searchFormSubmit()">
+        <div class="container-fluid">
+          <div class="row pt-5">
+            <div class="col-12 col-lg-6">
+              <div class="row">
+                <mat-label class="col-lg-3 col-12 mt-2"
+                  ><strong>From Date</strong></mat-label
+                >
+                <div class="col-lg-9 col-12">
+                  <mat-form-field
+                    class="example-full-width w-100"
+                    appearance="fill"
+                  >
+                    <mat-label>DD/MM/YYYY</mat-label>
+                    <input
+                      readonly
+                      matInput
+                      [matDatepicker]="topicker1"
+                      formControlName="fromDateControl"
+                      [max]="today"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="topicker1"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #topicker1></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="row">
+                <mat-label class="col-lg-3 col-12 mt-2"
+                  ><strong>To Date</strong></mat-label
+                >
+                <div class="col-lg-9 col-12">
+                  <mat-form-field
+                    class="example-full-width w-100"
+                    appearance="fill"
+                  >
+                    <mat-label>DD/MM/YYYY</mat-label>
+                    <input
+                      readonly
+                      matInput
+                      [matDatepicker]="topicker2"
+                      formControlName="toDateControl"
+                      [max]="today"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="topicker2"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #topicker2></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-12">
+              <div class="row align-items-center">
+                <mat-label class="col-lg-3 col-12">
+                  <strong>Module Name</strong>
+                </mat-label>
+                <div class="col-lg-9 col-12">
+                  <mat-form-field class="w-100">
+                    <mat-chip-listbox>
+                      <mat-chip
+                        *ngFor="
+                          let option of moduleNameData.selectedOptions;
+                          let ind = index
+                        "
+                        removable
+                        (removed)="
+                          removeOption(moduleNameData.selectedOptions, ind)
+                        "
+                      >
+                        {{ option.name }}
+                        <mat-icon matChipRemove>cancel</mat-icon>
+                      </mat-chip>
+                      <input
+                        type="text"
+                        (keyup)="filterChips($event, moduleNameData)"
+                        placeholder="Select Module Name"
+                        matInput
+                        formControlName="moduleNameControl"
+                        [matAutocomplete]="moduleName"
+                      />
+                      <mat-autocomplete
+                        multiple
+                        #moduleName="matAutocomplete"
+                        (optionSelected)="
+                          toggleSelection(
+                            moduleNameData,
+                            'moduleNameControl',
+                            $event.option.value,
+                            'id'
+                          )
+                        "
+                      >
+                        <mat-option
+                          *ngFor="
+                            let option of moduleNameData.filteredOptions;
+                            let i = index
+                          "
+                          [value]="option"
+                        >
+                          <mat-checkbox
+                            color="primary"
+                            [checked]="
+                              isSelected(
+                                moduleNameData.selectedOptions,
+                                option.id,
+                                'id'
+                              )
+                            "
+                          ></mat-checkbox>
+                          {{ option.name }}
+                        </mat-option>
+                      </mat-autocomplete>
+                    </mat-chip-listbox>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+    
+            <div class="col-md-6 col-12">
+              <div class="row align-items-center">
+                <mat-label class="col-lg-3 col-12">
+                  <strong>Building Type</strong>
+                </mat-label>
+                <div class="col-lg-9 col-12">
+                  <mat-form-field class="w-100">
+                    <mat-chip-listbox>
+                      <mat-chip
+                        *ngFor="
+                          let option of buildingTypeData.selectedOptions;
+                          let ind = index
+                        "
+                        removable
+                        (removed)="
+                          removeOption(
+                            buildingTypeData.selectedOptions,
+                            ind,
+                            'buildingTypeControl'
+                          )
+                        "
+                      >
+                        {{ option.name }}
+                        <mat-icon matChipRemove>cancel</mat-icon>
+                      </mat-chip>
+                      <input
+                        type="text"
+                        (keyup)="filterChips($event, buildingTypeData)"
+                        placeholder="Select Building Type"
+                        matInput
+                        formControlName="buildingTypeControl"
+                        [matAutocomplete]="buildingType"
+                      />
+                      <mat-autocomplete
+                        multiple
+                        #buildingType="matAutocomplete"
+                        (optionSelected)="
+                          toggleSelection(
+                            buildingTypeData,
+                            'buildingTypeControl',
+                            $event.option.value,
+                            'id'
+                          )
+                        "
+                      >
+                        <mat-option
+                          *ngFor="
+                            let option of buildingTypeData.filteredOptions;
+                            let i = index
+                          "
+                          [value]="option"
+                        >
+                          <mat-checkbox
+                            color="primary"
+                            [checked]="
+                              isSelected(
+                                buildingTypeData.selectedOptions,
+                                option.id,
+                                'id'
+                              )
+                            "
+                          ></mat-checkbox>
+                          {{ option.name }}
+                        </mat-option>
+                      </mat-autocomplete>
+                    </mat-chip-listbox>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-12">
+              <div class="row align-items-center">
+                <mat-label class="col-lg-3 col-12">
+                  <strong>Building Sub Type</strong>
+                </mat-label>
+                <div class="col-lg-9 col-12">
+                  <mat-form-field class="w-100">
+                    <mat-chip-listbox>
+                      <mat-chip
+                        *ngFor="
+                          let option of buildingSubTypeData.selectedOptions;
+                          let ind = index
+                        "
+                        removable
+                        (removed)="
+                          removeOption(buildingSubTypeData.selectedOptions, ind)
+                        "
+                      >
+                        {{ option.name }}
+                        <mat-icon matChipRemove>cancel</mat-icon>
+                      </mat-chip>
+                      <input
+                        type="text"
+                        (keyup)="filterChips($event, buildingSubTypeData)"
+                        placeholder="Select Building subtype"
+                        matInput
+                        formControlName="buildingSubTypeControl"
+                        [matAutocomplete]="buildingSubType"
+                      />
+                      <mat-autocomplete
+                        multiple
+                        #buildingSubType="matAutocomplete"
+                        (optionSelected)="
+                          toggleSelection(
+                            buildingSubTypeData,
+                            'buildingSubTypeControl',
+                            $event.option.value,
+                            'id'
+                          )
+                        "
+                      >
+                        <mat-option
+                          *ngFor="
+                            let option of buildingSubTypeData.filteredOptions;
+                            let i = index
+                          "
+                          [value]="option"
+                        >
+                          <mat-checkbox
+                            color="primary"
+                            [checked]="
+                              isSelected(
+                                buildingSubTypeData.selectedOptions,
+                                option.id,
+                                'id'
+                              )
+                            "
+                          ></mat-checkbox>
+                          {{ option.name }}
+                        </mat-option>
+                      </mat-autocomplete>
+                    </mat-chip-listbox>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-12">
+              <div class="row align-items-center">
+                <mat-label class="col-lg-3 col-12">
+                  <strong>Zone</strong>
+                </mat-label>
+                <div class="col-lg-9 col-12">
+                  <mat-form-field class="w-100">
+                    <mat-chip-listbox>
+                      <mat-chip
+                        *ngFor="
+                          let option of zoneTypeData.selectedOptions;
+                          let ind = index
+                        "
+                        removable
+                        (removed)="
+                          removeOption(zoneTypeData.selectedOptions, ind)
+                        "
+                      >
+                        {{ option.name }}
+                        <mat-icon matChipRemove>cancel</mat-icon>
+                      </mat-chip>
+                      <input
+                        type="text"
+                        [disabled]="true"
+                        (keyup)="filterChips($event, zoneTypeData)"
+                        placeholder="Select Zone Type"
+                        matInput
+                        formControlName="zoneTypeControl"
+                        [matAutocomplete]="zoneType"
+                      />
+                      <mat-autocomplete
+                        multiple
+                        #zoneType="matAutocomplete"
+                        (optionSelected)="
+                          toggleSelection(
+                            zoneTypeData,
+                            'zoneTypeControl',
+                            $event.option.value,
+                            'id'
+                          )
+                        "
+                      >
+                        <mat-option
+                          *ngFor="
+                            let option of zoneTypeData.filteredOptions;
+                            let i = index
+                          "
+                          [value]="option"
+                        >
+                          <mat-checkbox
+                            color="primary"
+                            [checked]="
+                              isSelected(
+                                zoneTypeData.selectedOptions,
+                                option.id,
+                                'id'
+                              )
+                            "
+                          ></mat-checkbox>
+                          {{ option.name }}
+                        </mat-option>
+                      </mat-autocomplete>
+                    </mat-chip-listbox>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="row">
+                <mat-label class="col-lg-3 col-12 mt-2">
+                  <strong>Category Type</strong>
+                </mat-label>
+                <div class="col-lg-9 col-12">
+                  <mat-form-field appearance="fill" class="input-control w-100">
+                    <mat-label>Choose Category Type</mat-label>
+                    <mat-select formControlName="categoryType">
+                      <mat-option *ngFor="let category of categoryTypeData" [value]="category.id">
+                        {{category.name}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-3 mb-4">
+            <button mat-raised-button color="primary" type="submit">
+              Submit
+            </button>
+          </div>
+        </div>
+      </form>
+      <div class="row customeScroll">
+        <table
+          *ngIf="TABLE_DATA"
+          mat-table
+          [dataSource]="TABLE_DATA"
+          class="mat-elevation-z8"
+        >
+          <ng-container
+            *ngFor="let columnName of COLUMNS"
+            [matColumnDef]="columnName"
+          >
+            <th mat-header-cell *matHeaderCellDef>{{ columnName }}</th>
+            <td mat-cell *matCellDef="let row">
+              {{ formatString(row[columnName]) }}
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="COLUMNS"></tr>
+          <tr mat-row *matRowDef="let row; columns: COLUMNS"></tr>
+        </table>
+      </div>
+    </div>
+    <h3 *ngIf="response && !response[0]?.zoneChargesModel" class="d-flex align-items-center text-danger">No results were found</h3>
+  </div>
+</div>

@@ -1,0 +1,597 @@
+<app-loginHeader></app-loginHeader>
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+</div>
+<marquee class="mar" onmouseover="this.stop();" onmouseout="this.start();" direction="left" scrollamount="4" style="margin-top: 6%;"
+      scrolldelay="20">
+      <a class="footerheading" href="https://mcdonline.nic.in/mcdit/application-fee-list/index.html" target="_blank"
+        title="https://mcdonline.nic.in/mcdit/application-fee-list/index.html">The owner and property contact details provided are accurate. In the event of any discrepancies, the A/E/S for the project will take full responsibility.  </a>
+</marquee>
+
+<div class="card min-height  margin-top-5 mb-5 position-relative">
+    <div class="card-header position-absolute">
+        <a class="small" [routerLink]="['../login']">Go to Login Page!</a>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            Fee Calculator
+        </div><br/>
+        <div class="card-body user-custome-tabs customeForms">
+            <div class="container">
+                <form [formGroup]="feeCalculatorForm" (ngSubmit)="feeCalculator()">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-form-field>
+                                <mat-label>Plan Type</mat-label>
+                                <mat-select placeholder="Plan Type" formControlName="planTypeId" (selectionChange)="onTypeChange($event.value)">
+                                    <mat-option [value]="">-- Select --</mat-option>
+                                    <mat-option [value]="pt.id" *ngFor="let pt of planType">{{pt.name}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-form-field>
+                                <mat-label>Building Type</mat-label>
+                                <mat-select placeholder="Building Type" formControlName="buildingType"
+                                    (selectionChange)="showSubBuildingType($event.value)">
+                                    <mat-option [value]="">-- Select --</mat-option>
+                                    <mat-option [value]="bt.buildingTypeId"
+                                        *ngFor="let bt of buildingType">{{bt.buildingTypeName}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+
+
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-form-field>
+                                <mat-label>Building Sub Type</mat-label>
+                                <mat-select placeholder="Building Sub Type" formControlName="buildingSubTypeId">
+                                    <mat-option [value]="">-- Select --</mat-option>
+                                    <mat-option [value]="bst.buildingSubTypeNameId"
+                                        *ngFor="let bst of buildingSubTypes">
+                                        {{bst.buildingSubTypeName}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+
+                        </div>
+
+                        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-form-field appearance="fill" class="input-control">
+                                <mat-label>House Tax Category </mat-label>
+                                <mat-select formControlName="houseTaxCategory">
+                                    <mat-option *ngFor="let tax of houseTax" [value]="tax">
+                                        {{tax}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-form-field appearance="fill" class="input-control">
+                                <mat-label>Zone </mat-label>
+                                <mat-select formControlName="zoneId">
+                                    <mat-option *ngFor="let zone of zoneData" [value]="zone.zoneId ">
+                                        {{zone.zoneName}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <mat-form-field appearance="fill" class="w-100" >
+                              <mat-label>Plot Area (SQM)</mat-label>
+                              <input matInput placeholder="Plot Area" formControlName="plotArea" type="number" value="" min="32" [max]="maxValue">
+                              <mat-icon matSuffix type="number">user</mat-icon>
+                            </mat-form-field>
+                          </div>
+                    </div>
+                    <h2><strong>Floor Wise Area (SQM)</strong></h2>
+                    <hr>
+                    <div class="row">
+                        <!-- <div class="choose-password user-details" fxLayout="row" fxLayoutAlign="space-between center"> -->
+                            <!-- <form [formGroup]="floorWiseForm" (ngSubmit)="floorWiseSubmit()" class="w-100 mt-3"> -->
+                              <div class="container">
+                                <div class="row align-items-center justify-content-center">
+                                  <div class="col-xl-1 col-lg-12 col-md-12 col-sm-12 col-12">
+                                    <h4 class="font-weight-bold">S.No</h4>
+                                  </div>
+                                  <div
+                                    class="col-xl-2 col-lg-2 col-lg-2 col-sm-2 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none ">
+                                    <h4 class="font-weight-bold">Floor</h4>
+                                  </div>
+                                  <div class="col-xl-3 col-lg-3 col-lg-3 col-sm-3 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none">
+                                    <h4 class="font-weight-bold">Proposed Built-up Area</h4>
+                                  </div>
+                                  <div class="col-xl-3 col-lg-3 col-lg-3 col-sm-3 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none">
+                                    <h4 class="font-weight-bold">Area free from FAR</h4>
+                                  </div>
+                                  <div class="col-xl-3 col-lg-3 col-lg-3 col-sm-3 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none">
+                                    <h4 class="font-weight-bold">Net FAR Area</h4>
+                                  </div>
+                  
+                                </div>
+                                <div formArrayName="basement" *ngFor="let basement of basement.controls; index as i;let c = count">
+                                  <div [formGroupName]="i" class="row align-items-center">
+                                    <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                                      <p class="fs-6" class="font-weight-bold">{{i+1}} </p>
+                                    </div>
+                                    <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                                      <p class="fs-6" class="font-weight-bold">Basement-{{i+1}}</p>
+                                      <input type="hidden" formControlName="floorName" value="">
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Proposed Built-up Area</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                      <mat-form-field appearance="fill" class="example-full-width">
+                                        <mat-label>Basement No. {{i+1}}</mat-label>
+                                        <input (keyup)="calculate(i)" type="number" matInput placeholder="basement"
+                                          formControlName="builtUpArea">
+                                      </mat-form-field>
+                                      <!-- <span class="text-danger ml-2"><small>File size should less than 5MB </small> </span> -->
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Area free from FAR</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                      <mat-form-field appearance="fill" class="example-full-width">
+                                        <mat-label>Basement No.{{i+1}}</mat-label>
+                                        <input (keyup)="calculate(i)" type="number" matInput placeholder="basement"
+                                          formControlName="areaFreeFAR">
+                                      </mat-form-field>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Net FAR Area</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12 position-relative">
+                                      <input type="hidden" placeholder="" formControlName="netFar"
+                                        style="border: none;background: transparent;" [disabled]="false" readonly>
+                  
+                                      <!-- <input type="hidden" placeholder="floor" formControlName="netFar"
+                                        [value]="floorWiseForm.value.basement[i].builtUpArea-floorWiseForm.value.basement[i].areaFreeFAR"
+                                        [(ngModel)]="floorWiseForm.value.basement[i].builtUpArea-floorWiseForm.value.basement[i].areaFreeFAR"> -->
+                                      <div class="d-flex justify-content-between">
+                                        <!-- <span class="h5 mb-4"> {{basementFormControls[i].get('netFar')?.value}}
+                                        </span> -->
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label>Net FAR Area </mat-label>
+                                          <input type="number" matInput placeholder="0" [value]="basementFormControls[i].get('netFar')?.value" readonly>
+                                        </mat-form-field>
+                                        <!-- <span class="h5 mb-4">
+                                          {{floorWiseForm.value.basement[i].builtUpArea-floorWiseForm.value.basement[i].areaFreeFAR}}
+                                        </span> -->
+                                        <div *ngIf="(FORM_NAME == 'SANCTION')">
+                                          <mat-icon matSuffix (click)="addFloorWiseBasement(i);calculate(i)"
+                                            class="add-row-icon d-flex align-items-center position-absolute" *ngIf="i==0">add</mat-icon>
+                  
+                                          <mat-icon matSuffix (click)="removeBasement(i);calculate(i)"
+                                            class="d-flex align-items-center add-row-icon position-absolute" *ngIf="i>0">close</mat-icon>
+                                        </div>
+                                      </div>
+                  
+                  
+                  
+                                      <!-- <mat-form-field appearance="fill" class="example-full-width">
+                                        <mat-label>Basement No.{{i+1}}</mat-label>
+                                        <input type="number" matInput placeholder="basement" formControlName="netFar"
+                                          (keyup)="calculate()">
+                                      </mat-form-field> -->
+                                      <div *ngIf="FORM_NAME == 'SANCTION'">
+                                        <mat-icon matSuffix (click)="addFloorWiseBasement(i);calculate(i)"
+                                          class="add-row-icon d-flex align-items-center position-absolute" *ngIf="i==0">add</mat-icon>
+                  
+                                        <mat-icon matSuffix (click)="removeBasement(i);calculate(i)"
+                                          class="d-flex align-items-center add-row-icon position-absolute" *ngIf="i>0">close</mat-icon>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                  
+                  
+                                <div formArrayName="stilt" *ngFor="let stilt of stilt.controls;index as i">
+                                  <div class="row align-items-center" [formGroupName]="i">
+                                    <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                                      <p class="fs-6" class="font-weight-bold">{{basement.controls.length+i+1}} </p>
+                  
+                                    </div>
+                                    <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                                      <p class="fs-6" class="font-weight-bold">Stilt </p>
+                                      <input type="hidden" formControlName="floorName" value="">
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Proposed Built-up Area</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                      <mat-form-field appearance="fill" class="example-full-width">
+                                        <mat-label>Stilt</mat-label>
+                                        <input type="number" matInput placeholder="Stilt" formControlName="builtUpArea"
+                                          (keyup)="calculate(i)">
+                                      </mat-form-field>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Area free from FAR</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                      <mat-form-field appearance="fill" class="example-full-width">
+                                        <mat-label>Stilt</mat-label>
+                                        <input type="number" matInput placeholder="Stilt" formControlName="areaFreeFAR"
+                                          (keyup)="calculate(i)">
+                                      </mat-form-field>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Net FAR Area</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                      <input type="hidden" placeholder="still" formControlName="netFar"
+                                        style="border: none;background: transparent;">
+                                      <div class="d-flex justify-content-between">
+                                        <!-- <span class="h5 mb-4"> {{stiltFormControls[i].get('netFar')?.value}}
+                                        </span> -->
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label>Net FAR Area </mat-label>
+                                          <input type="number" matInput placeholder="0" [value]="stiltFormControls[i].get('netFar')?.value" readonly>
+                                        </mat-form-field>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div formArrayName="floor" *ngFor="let floor of floor.controls; index as i">
+                                  <div [formGroupName]="i">
+                                    <div class="row align-items-center">
+                                      <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                                        <p class="fs-6" class="font-weight-bold">{{ stilt.controls.length + basement.controls.length+ i+
+                                          1}}</p>
+                                      </div>
+                                      <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                                        <p class="fs-6" *ngIf="i<=0" class="font-weight-bold"> Ground </p>
+                                        <p class="fs-6" *ngIf="i>=1" class="font-weight-bold"> Floor-{{i}} </p>
+                                        <input type="hidden" formControlName="floorName" value="">
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Proposed Built-up Area</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label *ngIf="i<=0">Ground</mat-label>
+                                          <mat-label *ngIf="i>=1">Floor {{i}} </mat-label>
+                                          <input type="number" (keyup)="calculate(i)" matInput placeholder="floor"
+                                            formControlName="builtUpArea">
+                                        </mat-form-field>
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Area free from FAR</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label *ngIf="i<=0">Ground </mat-label>
+                                          <mat-label *ngIf="i>=1">Floor No. {{i}} </mat-label>
+                                          <input type="number" matInput placeholder="floor" formControlName="areaFreeFAR"
+                                            (keyup)="calculate(i)">
+                                        </mat-form-field>
+                                        <div *ngIf="floor.get('areaFreeFAR')?.invalid" class="position-absolute bottom-0 mb-1">
+                                          <small class="text-danger mt-1">Not more than proposed built up area</small>
+                                        </div>
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Net FAR Area</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12 position-relative disabled">
+                  
+                                        <input type="hidden" placeholder="floor" formControlName="netFar"
+                                          style="border: none;background: transparent;">
+                                        <div class="d-flex justify-content-between">
+                                          <!-- <span class="h5 mb-4"> {{floorFormControls[i].get('netFar')?.value}}
+                                          </span> -->
+                                          <mat-form-field appearance="fill" class="example-full-width">
+                                            <mat-label>Net FAR Area </mat-label>
+                                            <input type="number" matInput placeholder="0" [value]="floorFormControls[i].get('netFar')?.value" readonly>
+                                          
+                                          <mat-icon matSuffix (click)="addFloor(i);calculate(i)" *ngIf="i==0">add</mat-icon>
+                                          <mat-icon matSuffix (click)="removeFloor(i);calculate(i)" *ngIf="i>0">close</mat-icon>
+                                        </mat-form-field>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div formArrayName="tarace" *ngFor="let tarace of tarace.controls; index as i;let c = count">
+                                    <div [formGroupName]="i" class="row align-items-center">
+                                      <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                                        <p class="fs-6" class="font-weight-bold">{{ stilt.controls.length + basement.controls.length+ floor.controls.length+ i+1}} </p>
+                                      </div>
+                                      <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                                        <p class="fs-6" class="font-weight-bold">Terrace-{{i+1}}</p>
+                                        <input type="hidden" formControlName="floorName" value="">
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Proposed Built-up Area</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label>Terrace No. {{i+1}}</mat-label>
+                                          <input (keyup)="calculate(i)" type="number" matInput placeholder="terrace"
+                                            formControlName="builtUpArea">
+                                        </mat-form-field>
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Area free from FAR</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label>Terrace No.{{i+1}}</mat-label>
+                                          <input (keyup)="calculate(i)" type="number" matInput placeholder="terrace"
+                                            formControlName="areaFreeFAR">
+                                        </mat-form-field>
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Net FAR Area</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12 position-relative">
+                                        <input type="hidden" placeholder="" formControlName="netFar"
+                                          style="border: none;background: transparent;" [disabled]="false" readonly>
+                    
+                                        <div class="d-flex justify-content-between">
+                                          <!-- <span class="h5 mb-4"> {{taraceFormControls[i].get('netFar')?.value}}
+                                          </span> -->
+                                          <mat-form-field appearance="fill" class="example-full-width">
+                                            <mat-label>Net FAR Area </mat-label>
+                                            <input type="number" matInput placeholder="0" [value]="taraceFormControls[i].get('netFar')?.value" readonly>                                          </mat-form-field>
+                                          
+                                          <!-- <div *ngIf="(FORM_NAME == 'SANCTION')">
+                                            <mat-icon matSuffix (click)="addFloorWiseTarace(i);calculate(i)"
+                                              class="add-row-icon d-flex align-items-center position-absolute" *ngIf="i==0">add</mat-icon>
+                    
+                                            <mat-icon matSuffix (click)="removeTarace(i);calculate(i)"
+                                              class="d-flex align-items-center add-row-icon position-absolute" *ngIf="i>0">close</mat-icon>
+                                          </div> -->
+                                        </div>
+                    
+                                        <!-- <div *ngIf="FORM_NAME == 'SANCTION'">
+                                          <mat-icon matSuffix (click)="addFloorWiseTarace(i);calculate(i)"
+                                            class="add-row-icon d-flex align-items-center position-absolute" *ngIf="i==0">add</mat-icon>
+                    
+                                          <mat-icon matSuffix (click)="removeTarace(i);calculate(i)"
+                                            class="d-flex align-items-center add-row-icon position-absolute" *ngIf="i>0">close</mat-icon>
+                                        </div> -->
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div formArrayName="others" *ngFor="let others of others.controls; index as i;let c = count">
+                                  <div [formGroupName]="i"  class="row align-items-center">
+                                    <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                                      <p class="fs-6" class="font-weight-bold">{{ stilt.controls.length + basement.controls.length+ floor.controls.length + tarace.controls.length+ 1}} </p>
+                                    </div>
+                                    <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                                      <p class="fs-6" class="font-weight-bold">Others (Canopy, Mumty, etc.)</p>
+                                      <input type="hidden" value="">
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Proposed Built-up Area</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                      <mat-form-field appearance="fill" class="example-full-width">
+                                        <mat-label>Type </mat-label>
+                                        <input type="number" (keyup)="calculate(i)" matInput placeholder="Type" formControlName="type">
+                                      </mat-form-field>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                      <p>Area free from FAR</p>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                      <mat-form-field appearance="fill" class="example-full-width">
+                                        <mat-label>Area</mat-label>
+                                        <input type="number" matInput placeholder="Area" formControlName="area">
+                                      </mat-form-field>
+                                    </div>
+                                    
+                                    
+                                  </div>
+                                  </div>
+                                <br/><br/>
+                                <div >
+                                    <div  class="row align-items-center">
+                                      <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                                        <!-- <p class="fs-6" class="font-weight-bold">{{ stilt.controls.length + basement.controls.length+ floor.controls.length + tarace.controls.length+ 1}} </p> -->
+                                      </div>
+                                      <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                                        <h1 class="fs-6" class="font-weight-bold">Total</h1>
+                                        <input type="hidden" value="">
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Proposed Built-up Area</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label>Total Proposed Built-up Area</mat-label>
+                                          <input type="number" matInput placeholder="Total Proposed Built-up Area (Including Basement & Stilt):-"
+                                            formControlName="totalProposedBuiltUpArea" [value]="floorWiseAreaSum.PBA" readonly>
+                                        </mat-form-field>
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Area free from FAR</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                                        <mat-form-field appearance="fill" class="example-full-width">
+                                          <mat-label>Total Area free from FAR:-</mat-label>
+                                          <input type="number" matInput placeholder="Total Area free from FAR:- "
+                                          formControlName="totalAreaFreeFromFar" [value]="floorWiseAreaSum.AFAR" readonly>
+                                        </mat-form-field>
+                                      </div>
+                                      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                                        <p>Net FAR Area</p>
+                                      </div>
+                                      <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12 position-relative">
+                                        <input type="hidden" placeholder="" formControlName="netFar"
+                                          style="border: none;background: transparent;" [disabled]="false" readonly>
+                    
+                                        <div class="d-flex justify-content-between">
+                                          <mat-form-field appearance="fill" class="example-full-width">
+                                            <mat-label>Total Net FAR Area:-</mat-label>
+                                            <input type="number" matInput placeholder="Total Net FAR Area:-"
+                                            formControlName="totoalNetFarArea" [max]="350" [value]="floorWiseAreaSum.PBA-floorWiseAreaSum.AFAR" readonly>
+                                          </mat-form-field>
+                                          <div *ngIf="floorWiseAreaSum.PBA-floorWiseAreaSum.AFAR > permissableArea" class="position-absolute bottom-0 mb-1">
+                                            <small class="text-danger mt-1">Total Net FAR Area should not be more than {{permissableArea}}.</small>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div >
+                                   
+                                  </div>
+                                
+                                  <!-- <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
+                                    <h2>Other(Canopy, Machine Room, etc.)</h2>
+                                  
+                                  </div>     -->
+                                <!-- <br><br>
+                                <h2>Area Details</h2>
+                                <hr>
+                                <div class="row align-items-center justify-content-center">
+                                  <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                                    <h4>Total Proposed Built-up Area (Including Basement & Stilt):-
+                                      <span>{{floorWiseAreaSum.PBA|number}} </span>
+                                      <input type="hidden" formControlName="totalProposedBuiltUpArea" [value]="floorWiseAreaSum.PBA"
+                                        class="border-0 background-none width-100px">
+                                    </h4>
+                                  </div>
+                                  <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                                    <h4>Total Covered Area (Countable In FAR):-
+                                      <span>{{floorWiseAreaSum.TFAR|number}}</span>
+                                      <input type="hidden" formControlName="totalCoveredArea" [value]="floorWiseAreaSum.TFAR"
+                                        class="border-0 background-none width-100px">
+                                    </h4>
+                                  </div>
+                  
+                                  <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                                    <h4>Total Area free from FAR:- <span>{{floorWiseAreaSum.AFAR|number}}</span>
+                                      <input type="hidden" formControlName="totalAreaFreeFromFar" [value]="floorWiseAreaSum.AFAR"
+                                        class="border-0 background-none width-100px">
+                                    </h4>
+                                  </div>
+                                  <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                                    <h3>Total Net FAR Area:- <span>{{floorWiseAreaSum.PBA-floorWiseAreaSum.AFAR|number}}</span>
+                                      <input type="hidden" formControlName="totoalNetFarArea"
+                                        [value]="floorWiseAreaSum.PBA-floorWiseAreaSum.AFAR" class="border-0 background-none width-100px">
+                  
+                                    </h3>
+                                  </div>
+                                </div> -->
+                              </div>
+                          <!-- </div> -->
+                    </div><br/><br/><hr>
+                    <div class="row">
+                        <div class="col-md-12 text-center mt-1">
+                          <button mat-raised-button color="none" (click)="reset()" type="button" class="me-3">Reset</button>
+                          <button mat-raised-button color="primary" type="submit">Fee Calculator</button>
+                        </div>
+                    </div><br/>
+                    
+                    <br/><br/>
+                  <div *ngIf="feeDetail">
+                    <h2><strong>Construction Fee(Head Wise)- Charges mentioned here are Indicative in nature. Actual Charges may differ.</strong></h2>
+                    <hr>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-xxl-6 col-xl-12 col-12" *ngIf="!isSaral">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Building Permit Fee <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Building Permit Fee" [value]="feeDetail?.buildingPermitFee" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12" *ngIf="isSaral">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Saral Plan Fee <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Saral Plan Fee" [value]="feeDetail?.saralPlanFee" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Stacking Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Stacking Charges" [value]="feeDetail?.stacking" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>C & D Charges<span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="C & D Charges" [value]="feeDetail?.c_D" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Compensatory Regulatory Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Compensatory Regulatory Charges" [value]="feeDetail?.compensatoryRegulatory" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Development Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Development Charges" [value]="feeDetail?.dev" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Interest Development Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Interest Development Charges" [value]="feeDetail?.interestDev" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Admin IT Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Admin IT Charges" [value]="feeDetail?.admin_IT" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12" *ngIf="!isSaral">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Betterment Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Betterment Charges" [value]="feeDetail?.betterment" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Labour Cesss Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Labour Cesss Charges" [value]="feeDetail?.labourCesss" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12" *ngIf="!isSaral">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Additional Levy Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Add Levy Charges" [value]="feeDetail?.addLevy" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12" *ngIf="!isSaral">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Levy Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Levy Charges" [value]="feeDetail?.levy" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-6 col-xl-12 col-12" *ngIf="feeDetail?.totalCharges!='0.0'">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Total Charges <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Total Charges" [value]="feeDetail?.totalCharges" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

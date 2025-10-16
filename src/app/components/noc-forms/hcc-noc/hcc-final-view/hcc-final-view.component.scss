@@ -1,0 +1,24 @@
+.noData{
+    position: absolute;
+    top:40%;
+    left:50%;
+}
+
+.aai-finalSubmit-view .requestAndStatus{
+    font-size: 18px;
+}
+
+@media (min-width: 992px) {
+    .aai-finalSubmit-view .requestAndStatus{
+        font-size:28px;
+    }
+    .setHeight{
+        height:45px;
+    }
+}
+
+.springLoader{
+    position:absolute;
+    top: 50%;
+    left: 50%;
+  }

@@ -1,0 +1,254 @@
+<div class="springLoader" *ngIf="saral1Loaded">
+  <mat-spinner></mat-spinner>
+
+</div>
+<app-caf-one-view (getZoneName)="getZoneName($event)"></app-caf-one-view>
+
+<app-caf-two-view></app-caf-two-view>
+<div class="payment-table container">
+  <h3 class="heading-title ">Payment Details</h3>
+  <div class="table  custome-table2 table-responsive-md">
+    <div class="table-header">
+      <div class="header__item"><a id="name" class="filter__link" href="">S No.</a></div>
+      <div class="header__item"><a id="wins" class="filter__link filter__link--number" href="">Fee Type</a>
+      </div>
+      <div class="header__item"><a id="draws" class="filter__link filter__link--number" href="">Amount</a>
+      </div>
+      <!-- <div class="header__item"><a id="draws" class="filter__link filter__link--number" href="">Date</a>
+      </div> -->
+      <div class="header__item d-flex justify-content-between">
+        <a id="draws" class="filter__link filter__link--number d-block pl-0" href="">Date</a>
+        <!-- <span (click)="getPaymentReceiptDownload('1')">
+          <mat-icon class="d-block">download</mat-icon>
+        </span> -->
+        <span *ngIf="downloadBiteStreem?.receiptUUID!=null" (click)="fileDownloadReceipt(downloadBiteStreem.receiptByteCode)">
+          <mat-icon class="d-block">download</mat-icon>
+        </span>
+        <span *ngIf="downloadBiteStreem?.receiptUUID==null" (click)="downloadAsPDF(result)">
+          <mat-icon class="d-block">download</mat-icon>
+        </span>
+      </div>
+
+
+    </div>
+
+    <div class="table-content">
+      <div class="table-row">
+        <div class="table-data"> 01</div>
+        <div class="table-data"> Building Permit Fee</div>
+        <div class="table-data">{{paymentHistoryDetails?.permitFee}}</div>
+        <div class="table-data">{{paymentHistoryDetails?.permitFeeDate?.split('T')[0] || '-' }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- payment receipt genrate function -->
+<!-- <div style="display: none;">
+  <div class="container">
+    <h2 class="text-center heading">Product detailed list</h2>
+    <table style="width:50%;font-size:9px;" class="table custome-table2 table-responsive" id="info-table">
+      <tr class="content border border-dark">
+        <td>
+          Building Plan Request ID: &nbsp;&nbsp;
+          {{ getJSON() }}
+        </td>
+        <td></td>
+      </tr>
+    </table>
+    <table style="font-size:9px;" class="table custome-table2 table-responsive" id="product-table">
+      <tr class="content border border-dark">
+        <th>PAYEE DETAILS</th>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>Payment Details</td>
+      </tr>
+    </table>
+    <table style="width:100%;" class="table custome-table2 table-responsive" id="number-table">
+      <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Delhi Jal Board Charges
+        </td>
+
+      </tr>
+      <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+        </td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='1'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div><button (click)="downloadAsPDF()">Export To PDF</button></div>
+  <br />
+  <br />
+  <br />
+  <div><button (click)="fileDownloads()">Download</button></div>
+</div> -->
+<!-- <div class="d-flex justify-content-center mt-5 mb-5">
+  <button class="btn btn-primary w-25" [routerLink]="['../../viewConfirmDocument/sanction']"
+    [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID, module:'4'}">View Confirm Document</button>
+</div> -->
+
+
+
+<div *ngIf="SUBMIT" [formGroup]="submitForm" class="justify-content-center customeForms">
+  <div class="d-flex justify-content-center mt-3">
+
+    <button class="btn btn-primary w-25" [routerLink]="['../referSCD']"
+      [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID}">View Confirm Document</button>
+  </div>
+  <div class="container">
+    <h3 class="heading-title ">Refer back remarks</h3>
+    <div class="row justify-content-center">
+
+      <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+        <div class="form-group">
+
+          <label>Remarks</label>
+          <textarea formControlName="remark" matInput autosize maxlength="10000" required class="form-control"
+            #remarkReasion></textarea>
+        </div>
+        <!-- <input matInput placeholder="Enter Remark" formControlName="remark" maxlength="10000"> -->
+        <!-- <mat-form-field appearance="fill" class="w-100 justify-content-center">
+          <mat-label>Remarks</mat-label>
+          
+          <textarea  formControlName="remark" matInput autosize maxlength="10000" required
+            #remarkReasion></textarea>
+
+        </mat-form-field>
+      </div> -->
+        <div *ngIf="SUBMIT" class="d-flex justify-content-center mb-5">
+          <button (click)="handleSubmit()" [disabled]="submitForm.invalid" class="btn btn-success"
+            type="submit">Submit</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div style="display: none;" >
+    <div >
+      <div class="container">
+        <h2 class="text-center heading">Product detailed list</h2>
+        <!-- <table *ngIf="FEE_TYPE !='U'" style="width:50%;font-size:12px;" class="table custome-table2 table-responsive" id="info-table">
+          <tr class=" border-dark text-left">
+            <td> <strong> Building Plan Request ID: </strong>
+              &nbsp;&nbsp;
+              {{ getJSON() }}
+            </td>
+            <td></td>
+          </tr>
+        </table> -->
+        <table *ngIf="FEE_TYPE!='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+          <tbody>
+            <tr class="text-center">
+              <td> <strong> Building Plan Request ID: </strong>
+                &nbsp;&nbsp;
+                {{ getJSON() }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+  
+        <table *ngIf="FEE_TYPE=='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+          <tbody>
+            <tr class="text-center">
+              <td> <strong> Building Plan Request ID: </strong>
+                &nbsp;&nbsp;
+                {{ getJSON() }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+    
+        <table class="table receipt-Table table-responsive mb-0" id="product-table">
+          <tbody>
+            <tr class="text-center">
+              <td> <strong>PAYEE DETAILS</strong></td>
+              <td> <strong>PAYMENT DETAILS</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <table style="width:100%;" class="table receipt-Table table-responsive mb-0" id="number-table">
+          <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2' || FEE_TYPE=='9'">
+            <td style="font-size: 12px;" class="bg-white">
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <span>
+                Municipal Corporation Charges
+              </span>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              
+              
+              <span>
+                Labour Department Charges
+              </span>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              
+              <span>
+                Delhi Jal Board Charges
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='7'">
+            <td style="font-size: 12px;" class="bg-white">
+              
+              
+              <span>
+                Municipal Corporation Charges
+              </span>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              
+              
+              <span>
+                Labour Department Charges
+              </span>
+              
+            </td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='U'" class="text-center">
+            <td> <strong>SARAL REVISE BUILDING PLAN PERMIT FEE DETAIL</strong></td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='U'">
+            <td style="font-size: 12px;" class="bg-white">
+              (A) Municipal Corporation Charges
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;
+              (B) Labour Department Charges
+            </td>
+          </tr>
+  
+          <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+            <td style="font-size: 12px;" class="bg-white">
+              (A) Municipal Corporation Charges
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;
+              (B) Labour Department Charges
+            </td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='1' || FEE_TYPE=='8' || FEE_TYPE=='6' " class="content border border-dark">
+            <td style="font-size: 12px;" class="bg-white">
+              Municipal Corporation Charges
+            </td>
+          </tr>
+        </table>
+      </div>
+  
+    </div>
+  </div>

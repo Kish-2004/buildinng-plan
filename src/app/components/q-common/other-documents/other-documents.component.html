@@ -1,0 +1,11 @@
+<div [formGroup]="form">
+  <h3 class="me-3 text-nowrap pt-2 col-xl-2 col-lg-2 col-md-2 col-sm-12 col-12">Reusable Component</h3>
+  <div class="col-xl-8 col-lg-8 col-md-10 col-sm-10 col-10">
+    <div class="input-group custom-upload-file-button">
+      <label class="input-group-text" for="inputGroupFile11">Upload - .dwg
+        format</label>
+      <input type="file" class="form-control" id="inputGroupFile11" (change)="uploadBuildingPlan($event)" required>
+    </div>
+
+  </div>
+</div>

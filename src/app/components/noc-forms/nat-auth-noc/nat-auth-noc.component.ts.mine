@@ -1,0 +1,853 @@
+//   /dummy/      need to be remove
+//  bug in desclaimer next
+//--------------Imports--------------------
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute, ParamMap } from '@angular/router';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  FormArray,
+  Form,
+  FormControl,
+} from '@angular/forms';
+import { McdService } from 'src/app/services/mcd.service';
+import { MatDialog } from '@angular/material/dialog';
+import { API_PATH } from 'src/app/utility/reference/api-constant';
+import { GalleriaThumbnails } from 'primeng/galleria';
+import { MatTable } from '@angular/material/table';
+import { VERSION } from '@angular/material/core';
+//--------------Interfaces--------------------
+interface dropdown {
+  value: string;
+  viewValue: string;
+}
+export interface DummyTable {
+  position: number;
+  undertakings: string;
+}
+export interface DummyTable1 {
+  position: number;
+  data: string;
+}
+export interface documentTable {
+  file: any;
+  name: string;
+  delete: any;
+}
+export interface layoutTable {
+  type: string;
+  file: any;
+  name: string;
+  delete: any;
+}
+export interface monument {
+  asiNocMonumentGenId: number;
+  monumentName: string;
+  monumentLocation: string;
+}
+@Component({
+  selector: 'app-nat-auth-noc',
+  templateUrl: './nat-auth-noc.component.html',
+  styleUrls: ['./nat-auth-noc.component.scss', '../../../shared-styles/saral-form-one.scss']
+})
+export class NatAuthNOCComponent implements OnInit {
+  //--------------State Variables--------------------
+
+  //disclaimerForm!: FormGroup;
+  nearestMonumentForm!: FormGroup;
+  siteDistailsForm!: FormGroup;
+  uploadDocumentsForm!: FormGroup;
+  declarationForm!: FormGroup;
+
+  otherOwner!: boolean;
+  otherNature!: boolean;
+  public selectedIndex: number = 0;
+  ALLDATASTORE: any = {};
+  fileData: any;
+  fileConvert: any;
+  showTabs: boolean = true;
+  apiConstant = API_PATH;
+  tableCol: string[] = ['DocumentName', 'View', 'Delete'];
+  tableCol2: string[] = ['DocumentType', 'DocumentName', 'View', 'Delete'];
+  nearestMonumentDisable!: boolean;
+  siteDistailsDisable!: boolean;
+  uploadDocumentsDisable!: boolean;
+  declarationDisable!: boolean;
+  spinerLoader!: boolean;
+  //@ViewChild(MatTable) table: MatTable<any>;
+  version = VERSION;
+  //--------------Data Items--------------------
+  eleVationDocTable!: documentTable[];
+  floorPlanDocTable!: documentTable[];
+  signatureDocTable!: documentTable[];
+  firmSignatureDocTable!: documentTable[];
+  firmDocTable!: documentTable[];
+  monumentPhotographDocTable!: documentTable[];
+  googleEarthImageDocTable!: documentTable[];
+  ownershipDocumentsTable!: documentTable[];
+  layoutDocTable!: layoutTable[];
+  otherDocTable!: documentTable[];
+  firmSealTable!: documentTable[];
+
+  monumentDropDown!: monument[];
+  propertyOwnerList: dropdown[] = [
+    { value: 'Government', viewValue: 'Government' },
+    {
+      value: 'Public sector undertaking',
+      viewValue: 'Public sector undertaking',
+    },
+    {
+      value: 'Private sector undertaking',
+      viewValue: 'Private sector undertaking',
+    },
+    { value: 'Firm', viewValue: 'Firm' },
+    { value: 'Other', viewValue: 'Other' },
+  ];
+  docType: dropdown[] = [
+    { value: 'Layout', viewValue: 'Layout' },
+    { value: 'Drawing', viewValue: 'Drawing file' },
+  ];
+  disrict: dropdown[] = [
+    { value: 'North west Delhi', viewValue: 'North west Delhi' },
+    { value: 'North Delhi', viewValue: 'North Delhi' },
+    { value: 'North east Delhi', viewValue: 'North east Delhi' },
+    { value: 'East Delhi', viewValue: 'East Delhi' },
+    { value: 'New Delhi', viewValue: 'New Delhi' },
+    { value: 'Central Delhi', viewValue: 'Central Delhi' },
+    { value: 'West Delhi', viewValue: 'West Delhi' },
+    { value: 'South west Delhi', viewValue: 'South west Delhi' },
+    { value: 'South Delhi', viewValue: 'South Delhi' },
+    { value: '	Shahdara', viewValue: '	Shahdara' },
+  ];
+  nameOfMonumentin: dropdown[] = [
+    { value: 'Municipal corporation', viewValue: 'Municipal corporation' },
+    { value: 'Municipalities', viewValue: 'Municipalities' },
+    { value: 'Nagar Panchayat', viewValue: 'Nagar Panchayat' },
+    { value: 'Village Panchayat', viewValue: 'Village Panchayat' },
+  ];
+  areaTypes: dropdown[] = [
+    { value: 'Municipal corporation', viewValue: 'Municipal corporation' },
+    { value: 'Municipalities', viewValue: 'Municipalities' },
+    { value: 'Nagar Panchayat', viewValue: 'Nagar Panchayat' },
+    { value: 'Village Panchayat', viewValue: 'Village Panchayat' },
+  ];
+  workNature: dropdown[] = [
+    { value: ' Construction ', viewValue: ' Construction' },
+    { value: 'Reconstruction ', viewValue: 'Reconstruction' },
+    { value: 'Addition / alteration', viewValue: 'Addition / alteration' },
+    { value: 'Other', viewValue: 'Other' },
+  ];
+
+  ALLDATA: any = {
+    propertyOwnedBy: 'string',
+    locality: 'string',
+    district: 'string',
+    state: 'string',
+    monumentDistance: 0,
+    wallDistance: 0,
+    natureofWork: 'string',
+    commencementDate: 'string',
+    duration: 'string',
+    elevationName: 'string',
+    elevationDocument: 'string',
+    elevationDocumentFileName: 'string',
+    elevationDocumentContentType: 'string',
+    elevationDocumentFileType: 'string',
+    elevationDocumentUUID: 'string',
+    elevationDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    sectionName: 'string',
+    sectionDocument: 'string',
+    sectionDocumentFileName: 'string',
+    sectionDocumentContentType: 'string',
+    sectionDocumentFileType: 'string',
+    sectionDocumentUUID: 'string',
+    sectionDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    typicalFloorPlanName: 'string',
+    typicalFloorPlanDocument: 'string',
+    typicalFloorPlanDocumentFileName: 'string',
+    typicalFloorPlanDocumentContentType: 'string',
+    typicalFloorPlanDocumentFileType: 'string',
+    typicalFloorPlanDocumentUUID: 'string',
+    typicalFloorPlanDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    signatureName: 'string',
+    signatureDocument: 'string',
+    signatureDocumentFileName: 'string',
+    signatureDocumentContentType: 'string',
+    signatureDocumentFileType: 'string',
+    signatureDocumentUUID: 'string',
+    signatureDocumentList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    headSignatureName: 'string',
+    headSignatureDocument: 'string',
+    headSignatureDocumentFileName: 'string',
+    headSignatureDocumentContentType: 'string',
+    headSignatureDocumentFileType: 'string',
+    headSignatureDocumentUUID: 'string',
+    headSignatureDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    photographName: 'string',
+    photographDocument: 'string',
+    photographDocumentFileName: 'string',
+    photographDocumentContentType: 'string',
+    photographDocumentFileType: 'string',
+    photographDocumentUUID: 'string',
+    photographDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    googleEarthName: 'string',
+    googleEarthDocument: 'string',
+    googleEarthDocumentFileName: 'string',
+    googleEarthDocumentContentType: 'string',
+    googleEarthDocumentFileType: 'string',
+    googleEarthDocumentUUID: 'string',
+    googleEarthDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    ownershipName: 'string',
+    ownershipDocument: 'string',
+    ownershipDocumentFileName: 'string',
+    ownershipDocumentContentType: 'string',
+    ownershipDocumentFileType: 'string',
+    ownershipDocumentUUID: 'string',
+    ownershipDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    anyOtherName: 'string',
+    anyOtherDocument: 'string',
+    anyOtherDocumentFileName: 'string',
+    anyOtherDocumentContentType: 'string',
+    anyOtherDocumentFileType: 'string',
+    anyOtherDocumentUUID: 'string',
+    anyOtherDocumentsList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    heightNearMonument: 0,
+    heightNearSite: 0,
+    location: 'string',
+    planApproved: 'string',
+    statusOfModernConstructions: 'string',
+    openArea: 'string',
+    roadExist: 'string',
+    remarks: 'string',
+    layoutDoctype: 'string',
+    otherDocument: 'string',
+    drawingASI: 'string',
+    drawingASIFileName: 'string',
+    drawingASIContentType: 'string',
+    drawingASIFileType: 'string',
+    drawingASIUUID: 'string',
+    drawingASIDocType: 'string',
+    drawingASIList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    declaration: 'string',
+    place: 'string',
+    sealOfFirm: 'string',
+    sealOfFirmFileName: 'string',
+    sealOfFirmContentType: 'string',
+    sealOfFirmFileType: 'string',
+    sealOfFirmUUID: 'string',
+    sealOfFirmDocType: 'string',
+    sealOfFirmList: [
+      {
+        docName: 'string',
+        docContentType: 'string',
+        docFileName: 'string',
+        docByteStream: 'string',
+      },
+    ],
+    contactNo: 'string',
+    heightIncluding: 0,
+    heightExcluding: 0,
+    depth: 'string',
+    area: 'string',
+    monumentName: 'string',
+    index: 0,
+    taluk: 'string',
+    buildingPlanReqDetailGenId: 0,
+    currentUserRole: 'string',
+    departmentAsiNocGenId: 0,
+    nameofMonument: 'string',
+    monumentLocation: 'string',
+    monumentGenId: 0,
+    flag: true,
+    document1: 'string',
+    document2: 'string',
+    document3: 'string',
+    document4: 'string',
+    document5: 'string',
+    document6: 'string',
+    document7: 'string',
+    document8: 'string',
+    document9: 'string',
+    document10: 'string',
+    document11: 'string',
+    document12: 'string',
+    createdBy: 'string',
+    natureOfWork2: 'string',
+    listOfMonument: [{}],
+    attachDocIndex: 'string',
+    attachDoc: 'string',
+    attachedFileName: 'string',
+    attachedDocFileName: 'string',
+    fileName: 'string',
+    departAsiGenId: 0,
+    asiObpFileDoclist: [
+      {
+        assignedNocDeptGenId: 0,
+        nocDocGenId: 0,
+        buildingPlanReqDetailGenId: 0,
+        createdBy: 'string',
+        createdDtm: '2023-01-28T06:34:39.971Z',
+        deletedDtm: '2023-01-28T06:34:39.971Z',
+        docType: 'string',
+        docUuid: 'string',
+        docVersion: 0,
+        fileName: 'string',
+        isDeleted: 'string',
+        nocDocType: 'string',
+        nocRequestScreen: 'string',
+        otherDocName: 'string',
+        referBackDocDescription: 'string',
+      },
+    ],
+    asiObpDrawinglist: [
+      {
+        assignedNocDeptGenId: 0,
+        nocDocGenId: 0,
+        buildingPlanReqDetailGenId: 0,
+        createdBy: 'string',
+        createdDtm: '2023-01-28T06:34:39.971Z',
+        deletedDtm: '2023-01-28T06:34:39.971Z',
+        docType: 'string',
+        docUuid: 'string',
+        docVersion: 0,
+        fileName: 'string',
+        isDeleted: 'string',
+        nocDocType: 'string',
+        nocRequestScreen: 'string',
+        otherDocName: 'string',
+        referBackDocDescription: 'string',
+      },
+    ],
+    propertyOwnedByOther: 'string',
+    statusOfNoc: 'string',
+    nocRequestScreen: 'string',
+    basement: 'string',
+    numberOfStoreys: 'string',
+    floorArea: 'string',
+  };
+
+  //--------------Computation Functions--------------------
+  print = (data: any) => {
+    console.log(data);
+  };
+  countTilln = (N: number) => {
+    return Array.from({ length: N }, (_, index) => index);
+  };
+
+  public set otherOwnerSet(v: boolean) {
+    this.otherOwner = v;
+  }
+  public set otherNatureSet(v: boolean) {
+    this.otherNature = v;
+  }
+
+  getFileByteStream = (file: File) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (event: any) => {
+      return reader.result;
+    };
+  };
+
+  ownerFieldAppear = () => {
+    if (this.nearestMonumentForm.get('propertyOwner')?.value === 'Other')
+      this.otherOwnerSet = true;
+    else this.otherOwnerSet = false;
+  };
+  natureFieldAppear = () => {
+    if (this.siteDistailsForm.get('natureOfWorkProposed')?.value === 'Other')
+      this.otherNatureSet = true;
+    else this.otherNatureSet = false;
+  };
+
+  //...............................................imp airportPermissionList
+  getListValues(form:string,arrList: any): FormArray {
+    if(form=='uploadDocumentsForm')
+    return (this.uploadDocumentsForm?.get([arrList]) as FormArray);
+    else if(form=='declarationForm') 
+    return (this.declarationForm?.get([arrList]) as FormArray);
+    return (this.uploadDocumentsForm?.get([arrList]) as FormArray);
+  }
+  uploadFile(event: any, inputList: string, index: number = 0, form:string='uploadDocumentsForm') {
+    if(form=='uploadDocumentsForm')
+    {
+    console.log(this.uploadDocumentsForm, index);
+    const fileData = event.target.files[0];
+    console.log((this.uploadDocumentsForm.get([inputList]) as FormArray).at(index));
+    console.log(this.uploadDocumentsForm.get([inputList]));
+    if (!fileData) {
+      (this.uploadDocumentsForm.get([inputList]) as FormArray).at(index).reset('');
+      console.log('file not present');
+      return;
+    }
+
+    if (fileData.size > 15728640) {
+      event.target.value = '';
+      (this.uploadDocumentsForm.get([inputList]) as FormArray).at(index).reset('');
+      alert('Please re-check file');
+      return;
+    }
+
+    let reader = new FileReader();
+    reader.readAsDataURL(fileData);
+    var inputValue = '';
+    reader.onload = (event: any) => {
+      inputValue = event.target.result;
+
+      (this.uploadDocumentsForm.get([inputList]) as FormArray)?.at(index).patchValue({
+        docByteStream: inputValue.slice(28),
+        docFileName: fileData.name,
+        docContentType:fileData.name.split('.')[1],
+        docName: fileData.name.split('.')[0],
+      });
+      console.log('this.dmrcForm', this.uploadDocumentsForm);
+    };}
+    else if(form=='declarationForm')
+    {
+    console.log(this.declarationForm, index);
+    const fileData = event.target.files[0];
+    console.log((this.declarationForm.get([inputList]) as FormArray).at(index));
+    console.log(this.declarationForm.get([inputList]));
+    if (!fileData) {
+      (this.declarationForm.get([inputList]) as FormArray).at(index).reset('');
+      console.log('file not present');
+      return;
+    }
+
+    if (fileData.size > 15728640) {
+      event.target.value = '';
+      (this.declarationForm.get([inputList]) as FormArray).at(index).reset('');
+      alert('Please re-check file');
+      return;
+    }
+
+    let reader = new FileReader();
+    reader.readAsDataURL(fileData);
+    var inputValue = '';
+    reader.onload = (event: any) => {
+      inputValue = event.target.result;
+
+      (this.declarationForm.get([inputList]) as FormArray)?.at(index).patchValue({
+        docByteStream: inputValue.slice(28),
+        docFileName: fileData.name,
+        docContentType:fileData.name.split('.')[1],
+        docName: fileData.name.split('.')[0],
+      });
+      console.log('this.dmrcForm', this.declarationForm);
+    };}
+  }
+  fileDownload(fileList: string, i: number,form:string='uploadDocumentsForm') {
+    var a = document.createElement('a');
+    if(form=='uploadDocumentsForm'){
+    a.href = `data:application/pdf;base64,${
+      (this.uploadDocumentsForm.get([fileList]) as FormArray).at(i).value.docByteStream
+    }`;
+    a.download =
+      `${
+        (this.uploadDocumentsForm.get([fileList]) as FormArray).at(i).value.docName
+      }.pdf` || 'unnamed.pdf';}
+    else if(form=='declarationForm'){
+      a.href = `data:application/pdf;base64,${
+        (this.declarationForm.get([fileList]) as FormArray).at(i).value.docByteStream
+      }`;
+      a.download =
+        `${
+          (this.declarationForm.get([fileList]) as FormArray).at(i).value.docName
+        }.pdf` || 'unnamed.pdf';}
+    a.click();
+  }
+  addMoreDocument(inputList: string, form:string='uploadDocumentsForm') {
+    if(form=='uploadDocumentsForm'){
+    (this.uploadDocumentsForm.get([inputList]) as FormArray).push(
+      this.fb.group({
+        docContentType: this.fb.control('', this.valiReq()),
+        docFileName: this.fb.control('', this.valiReq()),
+        docByteStream: this.fb.control('', this.valiReq()),
+        docName: this.fb.control('', this.valiReq()),
+      })
+    );}else if(form=='declarationForm'){
+      (this.declarationForm.get([inputList]) as FormArray).push(
+        this.fb.group({
+          docContentType: this.fb.control('', this.valiReq()),
+          docFileName: this.fb.control('', this.valiReq()),
+          docByteStream: this.fb.control('', this.valiReq()),
+          docName: this.fb.control('', this.valiReq()),
+        })
+      );}
+  }
+  removeDocument(inputList: string, index: number, form:string='uploadDocumentsForm') {
+    if(form=='uploadDocumentsForm'){
+    console.log('this.FINAL_FORM ', this.uploadDocumentsForm);
+    (this.uploadDocumentsForm.get([inputList]) as FormArray).removeAt(index);
+    }else if(form=='declarationForm'){
+      console.log('this.FINAL_FORM ', this.declarationForm);
+      (this.declarationForm.get([inputList]) as FormArray).removeAt(index);
+      }
+  }
+
+  //...............................................
+  onTabChanged = (event: any) => {
+    console.log(event);
+  };
+  //getMonument = () => {};
+
+  //---old----
+  //---------------------Constructor-------------------
+  constructor(
+    private service: McdService,
+    private fb: FormBuilder,
+    private dialogRef: MatDialog,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
+  ngOnInit(): void {
+    //--form builds
+    //this.buildDisclaimerForm();
+    this.buildNearestMonumentForm();
+    this.buildsiteDistailsForm();
+    this.buildUploadDocumentsForm();
+    this.builddeclarationForm();
+
+    //--set all tab diable
+    this.nearestMonumentDisable = true; //true
+    this.siteDistailsDisable = true; //true
+    this.uploadDocumentsDisable = true; //true
+    this.declarationDisable = true; //true
+    this.otherOwner = false;
+    this.otherNature = false;
+    this.spinerLoader = false;
+
+    //--Api funtion calls
+    this.getMonumentList();
+
+    //--Doc table initializations
+    this.eleVationDocTable = [];
+    this.floorPlanDocTable = [];
+    this.signatureDocTable = [];
+    this.firmSignatureDocTable = [];
+    this.firmDocTable = [];
+    this.monumentPhotographDocTable = [];
+    this.googleEarthImageDocTable = [];
+    this.ownershipDocumentsTable = [];
+    this.layoutDocTable = [];
+    this.otherDocTable = [];
+    this.firmSealTable = [];
+    //------Old----//
+  }
+  //----------------------Build Functions-----------
+
+  buildNearestMonumentForm() {
+    this.nearestMonumentForm = new FormGroup({
+      propertyOwner: new FormControl('', [Validators.required]),
+      other: new FormControl(''),
+      nameOfMonumentin: new FormControl('/dummy/', [
+        Validators.required,
+        Validators.maxLength(1000),
+      ]),
+      locality: new FormControl('', Validators.required),
+      district: new FormControl('', Validators.required),
+      state: new FormControl(
+        { value: 'Delhi', disabled: true },
+        Validators.required
+      ),
+    });
+  }
+  buildsiteDistailsForm() {
+    this.siteDistailsForm = new FormGroup({
+      distanceFromMonument: new FormControl('', [
+        Validators.required,
+        Validators.pattern('^[0-9]{1,11}(?:.[0-9]{1,3})?$'),
+      ]),
+      distanceFromMonumentProtectedBoundary: new FormControl('', [
+        Validators.required,
+        Validators.pattern('^[0-9]{1,11}(?:.[0-9]{1,3})?$'),
+      ]),
+      natureOfWorkProposed: new FormControl('', [Validators.required]),
+      otherNatureOfWorkProposed: new FormControl('', [
+        Validators.maxLength(200),
+      ]),
+      dateOfCommencement: new FormControl('', [Validators.required]),
+      durationInYears: new FormControl('', [Validators.required]),
+      durationInMonths: new FormControl('', [Validators.required]),
+
+      Nearthemonument: new FormControl('', [
+        Validators.required,
+        Validators.pattern('^[0-9]{1,11}(?:.[0-9]{1,3})?$'),
+      ]),
+      Nearthesite: new FormControl('', [
+        Validators.required,
+        Validators.pattern('^[0-9]{1,11}(?:.[0-9]{1,3})?$'),
+      ]),
+
+      locatedWithin: new FormControl('', [Validators.required]),
+      MasterPlanExists: new FormControl('no', [Validators.required]),
+      ConstructionStatus: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(50),
+      ]),
+      openspace: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(200),
+      ]),
+      roadExists: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(50),
+      ]),
+      remarks: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(200),
+      ]),
+    });
+  }
+  documentForm() {
+    return this.fb.array([
+      this.fb.group({
+        docContentType: this.fb.control('pdf', this.valiReq()),
+        docFileName: this.fb.control('', this.valiReq()),
+        docByteStream: this.fb.control('', this.valiReq()),
+        docName: this.fb.control('', this.valiReq()),
+      }),
+    ]);
+  }
+  valiReq() {
+    return [Validators.required];
+  }
+  buildUploadDocumentsForm() {
+    this.uploadDocumentsForm = new FormGroup({
+      elevationDocumentsList: this.documentForm(),
+      sectionDocumentsList: this.documentForm(),
+      typicalFloorPlanDocumentsList: this.documentForm(),
+      signatureDocumentList: this.documentForm(),
+      headSignatureDocumentsList: this.documentForm(),
+      photographDocumentsList: this.documentForm(),
+      googleEarthDocumentsList: this.documentForm(),
+      ownershipDocumentsList: this.documentForm(),
+      anyOtherDocumentsList: this.documentForm(),
+      drawingASIList: this.documentForm(),
+      //sealOfFirmList: this.documentForm(),
+      //asiObpFileDoclist: this.documentForm(),
+    });
+  }
+  builddeclarationForm() {
+    this.declarationForm = new FormGroup({
+      declarationUndertaking: new FormControl(true, [Validators.required]),
+      place: new FormControl({ value: 'New Delhi', disabled: true }, [
+        Validators.required,
+      ]),
+      sealOfFirmList:this.documentForm(),
+      contactNo: new FormControl('', [
+        Validators.required,
+        Validators.pattern('^[0-9]{10}$'),
+      ]),
+      date: new FormControl({ value: new Date(), disabled: true }, [
+        Validators.required,
+      ]),
+      
+    });
+  }
+
+
+  //-------------Submit Functions-----------
+  nextStep() {
+    if (this.selectedIndex < 3) {
+      this.selectedIndex = this.selectedIndex + 1;
+    }
+    // console.log(this.selectedIndex);
+  }
+  preStep() {
+    if (this.selectedIndex > 0) {
+      this.selectedIndex = this.selectedIndex - 1;
+    }
+    // console.log(this.selectedIndex);
+  }
+
+  nearestMonumentFormSubmit() {
+    if (this.nearestMonumentForm.invalid) {
+      console.log(this.nearestMonumentForm);
+    } else {
+      this.siteDistailsDisable = false;
+      this.nextStep();
+      console.log(this.selectedIndex);
+    }
+  }
+  siteDistailsSubmit() {
+    if (this.siteDistailsForm.invalid) {
+      console.log(this.siteDistailsForm);
+      // this.toaster.showError(this.utility.errorMsg);
+    } else {
+      this.uploadDocumentsDisable = false;
+      this.nextStep();
+      console.log(this.selectedIndex);
+    }
+  }
+  uploadDocumentsSubmit() {
+    if (this.uploadDocumentsForm.invalid) {
+      console.log(this.uploadDocumentsForm);
+    } else {
+      this.declarationDisable = false;
+      this.nextStep();
+      console.log(this.selectedIndex);
+    }
+  }
+  declarationSubmit() {
+    //this.ALLDATASTORE.uploadDocumentsFormDetails = this.declarationForm.value;
+    this.spinerLoader = true; //
+
+    const svalues = this.siteDistailsForm.value;
+    this.ALLDATA.monumentDistance = svalues.distanceFromMonument;
+    
+    this.ALLDATA.wallDistance = svalues.distanceFromMonumentProtectedBoundary;
+    this.ALLDATA.natureofWork =
+      svalues.natureOfWorkProposed == 'Other'
+        ? svalues.otherNatureOfWorkProposed
+        : svalues.natureOfWorkProposed;
+    this.ALLDATA.commencementDate = svalues.dateOfCommencement;
+    this.ALLDATA.duration = `${svalues.durationInMonths} M ${svalues.durationInYears} Y`;
+    this.ALLDATA.heightNearMonument = svalues.Nearthemonument;
+    this.ALLDATA.heightNearSite = svalues.Nearthesite;
+    this.ALLDATA.location = svalues.locatedWithin;
+    this.ALLDATA.planApproved = svalues.MasterPlanExists;
+    this.ALLDATA.statusOfModernConstructions = svalues.ConstructionStatus;
+    this.ALLDATA.openArea = svalues.openspace;
+    this.ALLDATA.roadExist = svalues.roadExists;
+    this.ALLDATA.remarks = svalues.remarks;
+
+    const nvalues = this.nearestMonumentForm.value;
+    this.ALLDATA.propertyOwnedBy =
+      nvalues.propertyOwner == 'Other' ? nvalues.Other : nvalues.propertyOwner;
+    this.ALLDATA.monumentName = nvalues.nameOfMonumentin; //
+    this.ALLDATA.locality = nvalues.locality;
+    this.ALLDATA.district = nvalues.district;
+    this.ALLDATA.state = nvalues.state || 'Delhi';
+
+    
+    const uvalues = this.uploadDocumentsForm.value;
+      this.ALLDATA.elevationDocumentsList=uvalues.elevationDocumentsList;
+      this.ALLDATA.sectionDocumentsList=uvalues.sectionDocumentsList;
+      this.ALLDATA.typicalFloorPlanDocumentsList=uvalues.typicalFloorPlanDocumentsList;
+      this.ALLDATA.signatureDocumentList=uvalues.signatureDocumentList;
+      this.ALLDATA.headSignatureDocumentsList=uvalues.headSignatureDocumentsList;
+      this.ALLDATA.photographDocumentsList=uvalues.photographDocumentsList;
+      this.ALLDATA.googleEarthDocumentsList=uvalues.googleEarthDocumentsList;
+      this.ALLDATA.ownershipDocumentsList=uvalues.ownershipDocumentsList;
+      this.ALLDATA.anyOtherDocumentsList=uvalues.anyOtherDocumentsList;
+      this.ALLDATA.drawingASIList=uvalues.drawingASIList;
+
+    const values = this.declarationForm.value;
+    this.ALLDATA.declaration = values.declarationUndertaking;
+    this.ALLDATA.place = values.place;
+    this.ALLDATA.contactNo = values.contactNo;
+    //this.ALLDATA.heightNearMonument=values.date
+    this.ALLDATA.sealOfFirmList = values.sealOfFirmList;
+    
+    this.declarationForm.disable()
+    this.siteDistailsForm.disable()
+    this.nearestMonumentForm.disable()
+    this.uploadDocumentsForm.disable()
+    console.log(this.ALLDATA);
+
+    if (this.declarationForm.invalid) {
+      console.log(this.uploadDocumentsForm);
+    } else {
+      //this.declarationDisable = false;
+      this.nextStep();
+      console.log(this.selectedIndex);
+    }
+    this.saveDocument();
+  }
+
+  //----------Old-------
+
+  //-------------Service Function-------------------
+  getMonumentList() {
+    let request = {};
+    this.service
+      .getService(this.apiConstant.Noc.getMonumnets, request)
+      .subscribe((data: any) => {
+        console.log(data, this.apiConstant.Noc.getMonumnets);
+        this.monumentDropDown = data;
+      });
+  }
+  saveDocument() {
+    let request = {};
+    this.service
+      .postService(this.apiConstant.Noc.saveForm, this.ALLDATA)
+      .subscribe((data: any) => {
+        console.log(data, this.apiConstant.Noc.saveForm);
+        this.spinerLoader = false;
+        this.router.navigate(['success'], { relativeTo: this.route });
+      });
+  }
+}
+

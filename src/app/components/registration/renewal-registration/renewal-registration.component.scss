@@ -1,0 +1,100 @@
+.margin-top-5 {
+    margin-top: 90px;
+}
+.min-height{
+    min-height:100%
+}
+.card-header {
+    background-color: rgb(228, 245, 252) !important;
+    top: 15px;
+    right: 10px;
+    border: unset;
+    z-index: 9999;
+}
+
+.custome-main-tabs {
+    background-color: rgb(228, 245, 252) !important;
+}
+
+@media(max-width: 1020px) {
+    .card {
+        margin-top: 130px
+    }
+}
+
+@media(max-width: 600px) {
+    .card-header {
+        top: 235px;
+        right: 10px;
+    }
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.captchaText {
+    user-select: none;
+}
+
+
+/// Text Animation css
+
+.text-animation {
+    animation: colorChange 6s infinite;
+    opacity: 0;
+    font-weight: 500;
+    /* Initially hide all headings */
+}
+
+.text-animation:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.text-animation:nth-child(2) {
+    animation-delay: 3s;
+    /* Delay the animation for the second heading by 3 seconds */
+}
+
+.text-animation:nth-child(3) {
+    animation-delay: 6s;
+    /* Delay the animation for the third heading by 6 seconds */
+}
+
+@keyframes colorChange {
+
+    0%,
+    100% {
+        color: red;
+        opacity: 1;
+    }
+
+    33.33% {
+        color: green;
+        opacity: 1;
+    }
+
+    66.66% {
+        color: blue;
+        opacity: 1;
+    }
+
+    
+}
+//  vishal start
+.filename-styled {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #007bff;  /* Choose a color that fits your design */
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 17px;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+  }
+  
+  .filename-styled:hover {
+    color: #0056b3; /* Darker shade when hovered */
+    text-decoration: none;
+  }
+ //  vishal end
+ 

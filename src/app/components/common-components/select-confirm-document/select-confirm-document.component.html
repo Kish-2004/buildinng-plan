@@ -1,0 +1,197 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+<div class="card">
+  <div class="card-header">{{TITLE}}</div>
+
+  <div class="card-body user-custome-tabs  customeForms">
+    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+      <div *ngFor="let heading of SUB_TYPES; let i = index" class="dynamic-component my-3">
+        <h3 class="d-flex justify-content-center heading">{{heading}} </h3>
+        <div *ngFor="let control of jsonFormData; let i = index">
+          <div *ngIf="i>=0?func(jsonFormData[i], heading):false" class="professional-details user-details mb-3">
+            <div class="row mt-2">
+              <div class="col-lg-6 col-nd-12 col-12 d-flex justify-content-between mt-2">
+                <p>{{control.description}}<span class="astrik" *ngIf="control.validators.required">*</span></p>
+                <div class="">
+                  <div class="d-flex justify-content-center" *ngIf="VIEW_DATA && VIEW_DATA.length > 0">
+                    <button class="text-nowrap" mat-raised-button color="primary" [disabled]="!VIEW_DATA[i].docUUID"
+                      (click)="downloadFile(control.name, VIEW_DATA[i].docUUID)" type="button">
+                      <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="download"
+                        class="text-light text-center me-0"></mat-icon>
+                    </button>
+                  </div>
+
+                  <div class="d-flex justify-content-center"
+                    *ngIf="control.formTemplateUid && VIEW_DATA && VIEW_DATA.length == 0">
+                    <a [href]="control.fileDownload" [download]="control.fileName">
+                      <button class="text-nowrap me-3" mat-raised-button color="primary" (click)="printForm()"
+                        type="button">
+                        <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="download"
+                          class="text-light text-center me-0"></mat-icon>
+                      </button>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 col-nd-12 col-12 mt-2">
+                <div [ngSwitch]="control.type">
+                  <div *ngSwitchCase="'input'" class="d-flex justify-content-md-end flex-column">
+                    <mat-form-field class=" w-100" appearance="fill" *ngIf="VIEW_DATA && VIEW_DATA.length > 0">
+                      <mat-label>{{control.name}}</mat-label>
+                      <input matInput [value]="VIEW_DATA[i].estimationCost" readonly>
+
+                    </mat-form-field>
+                    <mat-form-field appearance="fill" class=" w-100" *ngIf="VIEW_DATA && VIEW_DATA.length == 0">
+                      <mat-label>{{control.name}}</mat-label>
+                      <input matInput placeholder={{control.name}} formControlName={{control.name}}
+                        [min]="control.validators.min" type="number" *ngIf="control.name=='cess'">
+                      <input matInput placeholder={{control.name}} formControlName={{control.name}}
+                        [min]="control.validators.min" *ngIf="control.name!='cess'">
+
+                    </mat-form-field>
+                    <div class="text-danger">
+                      <p class="font-weight-bold">{{control?.note?.note1}}</p>
+                      <!-- <p class="font-weight-bold">{{control.note.note2}}</p> -->
+                    </div>
+                  </div>
+
+
+                  <div *ngSwitchCase="'file'">
+                    <div *ngIf="VIEW_DATA && VIEW_DATA.length == 0" class="d-flex">
+                      <div class="input-group custom-upload-file-button">
+
+                        <label class="input-group-text" [for]="control.name">Upload - .pdf</label>
+                        <input type="file" accept="application/pdf" id="{{control.name}}" accept="application/pdf"
+                          class="form-control" (change)="uploadFile($event, control.name, i)">
+                      </div>
+
+                      <button class="btn btn-primary ml-1" (click)="fileDownload(i, myForm, control.name)"
+                        *ngIf="myForm.get(control.name)?.value.length>0" type="button">
+                        <mat-icon class="">download</mat-icon>
+                      </button>
+
+                      <button class="btn btn-primary ml-1"
+                        (click)="removeDownload(i, myForm, control.name, 
+                        FINAL_DATA[i]?.docName,
+                         FINAL_DATA[i]?.docByteStream,
+                          FINAL_DATA[i]?.docFileName,
+                           FINAL_DATA[i]?.docUUID)"
+                        *ngIf="myForm.get(control.name)?.value.length>0" type="button">
+                        <mat-icon class="">close</mat-icon>
+                      </button>
+                      <!-- <button class="btn btn-primary ml-1" (click)="removeDownload(i, myForm, control.name)"
+                        *ngIf="FINAL_DATA[i]?.docFileName" type="button">
+                        <mat-icon class="">remove</mat-icon>
+                      </button> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="professional-details user-details mt-5" fxLayout="row" fxLayoutAlign="space-between center"
+        *ngIf="VIEW_DATA && VIEW_DATA.length == 0">
+        <h3 class="d-flex justify-content-center heading border-bottom">Other Documents</h3>
+        <form [formGroup]="otherDocForm">
+          <div formArrayName="otherPlan" *ngFor="let otherDocument of otherPlan.controls; index as i">
+            <div [formGroupName]="i">
+              <div class="row">
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100 me-4">
+                    <mat-label>Document Name</mat-label>
+                    <input matInput placeholder="Name of the document" formControlName="otherDocumentDescription">
+                  </mat-form-field>
+                </div>
+                <div class="d-flex align-self-start col-lg-6 mt-1 col-12">
+                  <div class="input-group custom-upload-file-button">
+                    <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload - .pdf</label>
+                    <input type="file" accept="application/pdf" class="form-control" id="inputGroupFile3+{{i}}"
+                      (change)="uploadOtherDocument($event,i)">
+                    <input type="hidden" name="" formControlName="docContentType">
+                    <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                      (click)="addmoreOtherDocument()" *ngIf="i-otherPlan.length==-1">
+                      <mat-icon class="darkIcon">add</mat-icon>
+                    </span>
+                    <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                      (click)="removemoreOtherDocument(i)" *ngIf="i-otherPlan.length!=-1">
+                      <mat-icon class="darkIcon">close</mat-icon>
+                    </span>
+                  </div>
+                  <button class="btn btn-primary ml-1" (click)="fileDownload(i, otherDocForm, 'otherPlan')"
+                    *ngIf="otherDocForm.value.otherPlan[i]?.docFileName" type="button">
+                    <mat-icon class="">download</mat-icon>
+                  </button>
+                  <button class="btn btn-primary ml-1" (click)="removeDownload(
+                    i,
+                     otherDocForm,
+                     'otherPlan',
+                      otherDocForm.value.otherPlan[i]?.docName,
+                      otherDocForm.value.otherPlan[i]?.docByteStream,
+                      otherDocForm.value.otherPlan[i]?.docFileName,
+                      otherDocForm.value.otherPlan[i]?.docUUID)
+                      " 
+                      *ngIf="otherDocForm.value.otherPlan[i]?.docFileName"
+                      type="button">
+                  <mat-icon class="">close</mat-icon>
+                </button>
+                 
+                  <!-- <button class="btn btn-primary ml-1" (click)="removeDownload(i, otherDocForm, 'otherPlan')"
+                    *ngIf="otherDocForm.value.otherPlan[i]?.docFileName" type="button">
+                    <mat-icon class="">close</mat-icon>
+                  </button> -->
+                  
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <span *ngIf="hasObtherDocument" class="text-danger">Duplicate Name not allowed Other Documents</span>
+          <div class="d-flex justify-content-end me-2 mt-5">
+            <button mat-raised-button color="primary" class="me" type="submit" [disabled]="!myForm.valid || disable"
+              (click)="onSubmit()">Submit</button>
+
+          </div>
+        </form>
+      </div>
+    </form>
+    <div class="" *ngIf="VIEW_DATA && VIEW_DATA.length > 0">
+      <div class="row">
+        <h3 class="d-flex justify-content-center heading">Other Documents</h3>
+        <div class="col-lg-6 col-nd-12 col-12 mt-2">
+          <div *ngFor="let otherDocument of OTHER_FILE; index as i"
+            class="d-flex justify-content-between w-100 flex-wrap">
+            <div>
+              {{OTHER_FILE[i].description}}
+            </div>
+            <div class="mb-3 d-flex  ">
+              <button mat-raised-button color="primary" (click)="printForm()"
+                (click)="downloadFile('other_file_'+i, OTHER_FILE[i].docUUID)"
+                [disabled]="!OTHER_FILE[i].docUUID || OTHER_FILE[i].docByteStream" type="button">
+                <!-- <mat-icon *ngIf="otherDocument.docUUID" aria-hidden="false" aria-label="Example home icon" fontIcon="download" class="text-light text-center me-0"></mat-icon> -->
+                <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="download"
+                  class="text-light text-center me-0"></mat-icon>
+                <!-- <span *ngIf="!otherDocument.docUUID ">No File</span> -->
+                <!-- {{otherDocument.docUUID ?
+                'Download File' :
+                'No File'}} -->
+              </button>
+              <!-- <button mat-raised-button color="primary" (click)="printForm()"
+                (click)="downloadFile('other_file_'+i, OTHER_FILE[i].docUUID)"
+                [disabled]="!OTHER_FILE[i].docUUID || OTHER_FILE[i].docByteStream" type="button">{{otherDocument.docUUID ?
+                'Download File' :
+                'No File'}}</button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center">
+        <button mat-raised-button color="none" type="button" class="me-2" (click)="backButton()">Back</button>
+      </div>
+    </div>
+  </div>
+
+</div>

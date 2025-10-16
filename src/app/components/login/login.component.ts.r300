@@ -1,0 +1,101 @@
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { throwError } from 'rxjs';
+import { AuthService } from 'src/app/auth.service';
+import { API_PATH } from 'src/app/utility/reference/api-constant';
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss' , '../../shared-styles/saral-form-one.scss'],
+  
+})
+export class LoginComponent {
+  loginForm!: FormGroup;
+  apiConstant: any = API_PATH;
+  userIdValid:boolean=false
+  userPassValid:boolean=false
+// userName: any;
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private fb: FormBuilder,
+  ) {
+    const user = JSON.parse(localStorage.getItem('userData') || "{}");
+    if (user && user?.jwtToken) {
+      const MCD_Employee = !isNaN(parseFloat(user?.mcdApplicationUser?.biometricId))
+
+      if (MCD_Employee) {
+        this.router.navigate(['/main/department']);
+        return
+      }
+      this.router.navigate(['/main']);
+      return
+    }
+    this.generateForm();
+  }
+
+  generateForm() {
+    this.loginForm = this.fb.group({
+      userName: ['', [Validators.required]],
+      userPassword: ['', [Validators.required, Validators.minLength(6)]],
+    });
+  }
+  get userName(){
+    return this.loginForm.get('userName')
+  }
+  get userPassword(){
+    return this.loginForm.get('userPassword')
+  }
+  submitLogin() {
+    if (this.loginForm.invalid) {
+      return;
+    }
+
+    this.authService.login(this.loginForm.value).subscribe((res: any) => {
+      console.log('Respone in login component is ---->', res);
+     // this.timeCalculateJWT(res.jwtToken)
+     if (res.jwtToken) {
+       const user = JSON.parse(localStorage.getItem('userData') || "{}");
+      // console.log(user);
+       const MCD_Employee = !isNaN(parseFloat(user?.mcdApplicationUser?.biometricId))
+       console.log(MCD_Employee);
+       if (MCD_Employee) {
+         this.router.navigate(['/main/department']);
+         return
+       }
+       else {    
+        // console.log(user.mcdApplicationUser.biometricId);
+         if (user.mcdApplicationUser.biometricId == "Railway-deptt" || user.mcdApplicationUser.biometricId == "ce-dmrc") {    
+           console.log(user.mcdApplicationUser.biometricId); 
+           this.router.navigate(['/main/noc-dashboard']); 
+           return;
+         }
+         else {
+           console.log("main");
+           this.router.navigate(['/main']);
+           return
+         }
+
+
+       }
+
+     }
+     if (res.jwtToken == null) {
+       console.error(">>>>>>>>", res.error.search("username"))
+       if (res.error.search("username") > 0) {
+         console.log('please enter your email')
+         this.userIdValid = true;
+       } else {
+         console.log('please enter your password')
+         this.userPassValid = true;
+       }
+     }
+   });
+  }
+  // timeCalculateJWT(token:any){
+  //   const jwtToken=JSON.parse(atob(token.split('.')[1]))
+  //   const expireJWT=new Date(jwtToken.exp*1000)
+  //   console.log("token************** ", expireJWT)
+  // }
+}

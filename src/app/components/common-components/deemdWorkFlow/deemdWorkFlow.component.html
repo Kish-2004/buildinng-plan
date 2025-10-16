@@ -1,0 +1,94 @@
+<div class="container">
+  <!-- <hr> -->
+  <h2 class="heading-title d-flex justify-content-between align-items-center cursor-pointer"
+    (click)="workFlowExtendable()">
+    Workflow History
+    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_down" *ngIf="!workFlowExtend">
+    </mat-icon>
+    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="keyboard_arrow_up" *ngIf="workFlowExtend">
+    </mat-icon>
+  </h2>
+  <div *ngIf="workFlowExtend" class="">
+    <table class="d-initial  table table-hover custome-table2 table-responsive " >
+      <thead>
+        <!-- vishal start -->
+        <tr>
+          <th scope="col" class="text-primary">SNo</th>
+          <th scope="col" class="text-primary">Assigned By</th>
+          <th scope="col" class="text-primary">Assigned On</th>
+          <th scope="col" class="text-primary">Assigned To</th>
+          <th scope="col" class="text-primary">Status</th>
+          <th scope="col" class="text-primary">Completed By</th>
+          <th scope="col" class="text-primary">Completed On</th>
+          <th scope="col" class="text-primary">Remarks</th>
+          <th scope="col" class="text-primary">Processing Time</th>
+        </tr>
+        <!-- vishal end -->
+      </thead>
+      <tbody class="tbodyu">
+        <ng-container *ngFor="let user of userDetails; index as i" class="ng-container">
+          <tr *ngIf="user.status!='START'">
+            <td scope="row">{{i+1}}</td>
+            <td>
+              {{user.assignedBy}}
+            </td>
+            <td>
+              {{user.assignedOn| date:'medium'}}
+            </td>
+            <td>
+              {{user.assignedTo}}
+
+            </td>
+            <td>
+              {{user.status}}
+
+            </td>
+            <td>
+              {{user.completedBy}}
+
+            </td>
+            <td>
+              <!-- {{user.completedOn|date: 'dd/MM/yyyy'}} -->
+              {{user.completedOn| date:'medium'}}
+
+            </td>
+            <td>
+              {{user.remarks}}
+
+            </td>
+            <td>
+              {{user.processingTime}}
+            </td>
+
+          </tr>
+          <tr *ngIf="user.status=='START'" class="ngif">
+            <th scope="row">{{i+1}}</th>
+
+            <td>
+              {{user.assignedBy}}
+            </td>
+            <td>{{user.assignedOn| date:'medium'}}</td>
+            <td>{{user.assignedTo}}</td>
+            <td>{{user.status}}</td>
+            <td>{{user.completedBy}}</td>
+            <td>
+              {{user.completedOn| date:'medium'}}
+            </td>
+
+            <td>
+              {{user.remarks}}
+
+            </td>
+            <td>
+              {{user.processingTime}}
+
+            </td>
+
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+
+  </div>
+  <hr>
+</div>

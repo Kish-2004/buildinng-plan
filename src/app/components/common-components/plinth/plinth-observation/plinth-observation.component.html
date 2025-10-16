@@ -1,0 +1,188 @@
+
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+    <p class="ml-4 mt-2"> Loading...</p>   
+  </div>
+<div class="inspection-header mb-5" >
+  <h3 class="heading-title py-2">Plinth Inspection and Observation</h3>
+  <div class="customeForms pb-5 pt-3">
+    <form [formGroup]="plinthInspection" (ngSubmit)="inspectionFormSubmit()">
+<div *ngIf="timeSlotOfInspection" class="row">
+  <div class="col-md-12 text-center">
+    <p class="animated-text text-danger">Date and Time Slot has been Schedule to {{timeSlotOfInspection?.inspectionDate}} at {{timeSlotOfInspection?.slotTime}}</p>
+
+   
+   
+  </div>
+</div>
+      <div class="row  align-items-center">
+        <div class="col-12 col-md-6">
+          <strong>Inspection Date </strong><span class="text-danger">*</span>
+        </div>
+        <div class="col-12 col-md-6 mt-3">
+          <!-- <mat-form-field class="example-full-width" appearance="fill">
+            <mat-label>DD/MM/YYYY</mat-label>
+            <input matInput [matDatepicker]="topicker1" formControlName="inspectionDate">
+            <mat-datepicker-toggle matSuffix [for]="topicker1"></mat-datepicker-toggle>
+            <mat-datepicker #topicker1></mat-datepicker>
+          </mat-form-field> -->
+          <mat-form-field class="example-full-width" appearance="fill">
+            <mat-label>DD/MM/YYYY</mat-label>
+            <input [max]="currentDate" [min]="startAfterDate45"matInput [matDatepicker]="topicker1" formControlName="inspectionDate">
+            <mat-datepicker-toggle matSuffix [for]="topicker1"></mat-datepicker-toggle>
+            <mat-datepicker #topicker1></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-lg-6 pt-4">
+          <strong>Inspection Document </strong><span class="text-danger">*</span>
+        </div>
+        <div class="col-lg-6">
+          <div class="row">
+            <div formArrayName="plinthInspectionDocument" class="col-12 mt-3"
+              *ngFor="let otherDocument of getListValues(plinthInspection, 'plinthInspectionDocument').controls; index as i">
+              <div [formGroupName]="i" class="row">
+                <div class="col-12">
+                  <div class="d-flex align-items-start">
+                    <div class="input-group custom-upload-file-button position-relative">
+                      <label class="input-group-text" for="inputGroupFile+{{i}}">Upload-pdf</label>
+                      <input accept=".pdf" #myInputVariable type="file" class="form-control " id="inputGroupFile+{{i}}"
+                        (change)="uploadFile($event, plinthInspection, 'plinthInspectionDocument', i)">
+                      <input type="hidden" name="docFileName" formControlName="docFileName">
+                      <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                    </div>
+                    <button (click)="FileDownload(plinthInspection.value.plinthInspectionDocument[i]['docFileName'], plinthInspection.value.plinthInspectionDocument[i]['docUUID'])" class="btn btn-primary py-2 ml-1"
+                      *ngIf="plinthInspection.value.plinthInspectionDocument[i].docUUID" type="button">
+                      <mat-icon>download</mat-icon>
+                    </button>
+                  </div>
+                  <span *ngIf="(plinthInspection?.value?.plinthInspectionDocument[i]['docUUID']  === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(plinthInspection?.value.plinthInspectionDocument[i]['docByteStream'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(plinthInspection?.value?.plinthInspectionDocument[i]['docByteStream'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-lg-6 pt-4">
+          <strong>Inspection Photograph </strong><span class="text-danger">*</span>
+        </div>
+        <div class="col-lg-6">
+          <div class="row">
+            <div formArrayName="plinthInspectionPhotosList" class="col-12 my-3"
+              *ngFor="let otherDocument of getListValues(plinthInspection, 'plinthInspectionPhotosList').controls; index as i">
+              <div [formGroupName]="i" class="row">
+                <div class="col-12">
+                  <div class="d-flex align-items-start">
+                    <div class="input-group custom-upload-file-button position-relative">
+                      <label class="input-group-text" for="inputGroupFile1+{{i}}">Upload-pdf</label>
+                      <input accept=".pdf" type="file" class="form-control " id="inputGroupFile1+{{i}}"
+                        (change)="uploadFile($event, plinthInspection, 'plinthInspectionPhotosList', i)">
+                      <input type="hidden" name="docFileName" formControlName="docFileName">
+                      <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                      <span class="position-absolute add-row-icon"
+                        *ngIf="plinthInspection.value.plinthInspectionPhotosList[i].docUUID && i<=0"
+                        (click)="addMoreDocument(plinthInspection,'plinthInspectionPhotosList')">
+                        <mat-icon class="darkIcon">add</mat-icon>
+                      </span>
+                      <span class="position-absolute remove-row-icon ABC"
+                        *ngIf="plinthInspection.value.plinthInspectionPhotosList[i].docFileName && i == 0 "
+                        (click)="removeDocument('plinthInspectionPhotosList', i)">
+                        <mat-icon class="darkIcon">close</mat-icon>
+                      </span>
+                      <span class="position-absolute add-row-icon DEF" *ngIf="i>0"
+                        (click)="removeDocument('plinthInspectionPhotosList', i)">
+                        <mat-icon class="darkIcon">close</mat-icon>
+                      </span>
+                    </div>
+                    <button (click)="FileDownload(plinthInspection.value.plinthInspectionPhotosList[i]['docFileName'], plinthInspection.value.plinthInspectionPhotosList[i]['docUUID'])" class="btn btn-primary py-2 ml-1"
+                      *ngIf="plinthInspection.value.plinthInspectionPhotosList[i].docUUID" type="button">
+                      <mat-icon>download</mat-icon>
+                    </button>
+                  </div>
+                  <span *ngIf="(plinthInspection.value.plinthInspectionPhotosList[i]['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span
+                    *ngIf="(plinthInspection.value.plinthInspectionPhotosList[i]['docByteStream'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="(plinthInspection.value.plinthInspectionPhotosList[i]['docByteStream']  === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6 mt-2">
+          <label><strong>Any observation/Deviation Found </strong><span class="text-danger">*</span></label>
+        </div>
+        <div class="col-md-6 col-12">
+          <mat-radio-group formControlName="anyDeviation" (change)="deviationFound($event)">
+            <mat-radio-button value="Y">Yes</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+
+      <div *ngIf="listOfDeviation && itemsOfDaviations" class="row mb-3">
+        <div *ngFor="let item of itemsOfDaviations; let i = index">
+          <mat-checkbox [value]="item.deviationId" (change)="itemsOfDaviationsfun($event, i)"
+            formControlName="deviationIdList"> {{item.deviationReason}}</mat-checkbox>
+        </div>
+      </div>
+
+
+      <div *ngIf="deviationRemarks" class="row mb-3">
+        <div class="col-md-6 mt-2">
+          <strong>Deviation Remark </strong><span class="text-danger">*</span>
+        </div>
+
+        <div class="col-md-6 col-12">
+          <mat-form-field appearance="fill" class="custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea matInput placeholder="Up to 5000 Text" formControlName="foundDeviationOtherRemarks" required
+              maxlength="5000"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6 mt-2">
+          <strong>Remark </strong><span class="text-danger">*</span>
+        </div>
+
+        <div class="col-md-6 col-12">
+          <mat-form-field appearance="fill" class="custome-textArea">
+            <mat-label>Remarks</mat-label>
+            <textarea matInput placeholder="Up to 5000 Text" formControlName="remarks" required
+              maxlength="5000"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+
+
+
+      <div class="d-flex justify-content-end mt-4 my-3">
+        <button mat-raised-button color="basic" type="button" class="mr-3">Clear</button>
+        <button mat-raised-button color="primary" type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+
+
+</div>

@@ -1,0 +1,576 @@
+<div class="saral-part-1-view user-custome-tabs container customeForms">
+    <div class="row align-items-center">
+  
+      <div class="col-md-4 col-12">
+  
+        <h1 class="">
+          Status: {{fireNocStatusDetails?.dfsStatusDesc}}
+          <span>
+            <span></span>
+          </span>
+        </h1>
+      </div>
+      <div class="col-md-4 col-12 text-md-end">
+        <h1>Request ID:- {{planGenId}}</h1>
+      </div>
+    </div>
+    <!-- Owner Details -->
+    <div class="row mb-5">
+      <h3 class="heading-title">
+        Owner Personal Details
+      </h3>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Name of the Owner<span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Name of the Owner" [value]="ownersDetails?.firstName||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Date of Birth <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Date of Birth" [value]="ownersDetails?.ownerDob||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Nationality<span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Nationality" [value]="ownersDetails?.nationality||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Landline Number</mat-label>
+          <input matInput placeholder="Landline Number" [value]="ownersDetails?.landlineNo||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Mobile Number" [value]="ownersDetails?.mobileNo||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Email <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Email" [value]="ownersDetails?.ownerEmail||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Alternate Email</mat-label>
+          <input matInput placeholder="Alternate Email" [value]="ownersDetails?.alternateEmail||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Aadhar Number</mat-label>
+          <input matInput placeholder="Aadhar Number" [value]="ownersDetails?.aadhaar_card_no||'NA'" [disabled]="true">
+        </mat-form-field>
+  
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <!-- <mat-form-field appearance="fill" class="w-100 ">
+            <mat-label>File Name</mat-label>
+            <input
+              matInput
+              placeholder="File Name"
+              [value]=""
+              [disabled]="true"
+            />
+          </mat-form-field> -->
+        <a class="col-2">
+          <button
+            (click)="downloadFileDocUUIDPdf(ownersDetails.aadharCard.docFileName, ownersDetails.aadharCard.docUUID, 'pdf')"
+            class="btn btn-primary ms-2 download">
+            <mat-icon class="">download</mat-icon>
+          </button>
+        </a>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>PAN Number</mat-label>
+          <input matInput placeholder="PAN Number" [value]="ownersDetails?.panNumber||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <!-- <mat-form-field appearance="fill" class="w-100 ">
+            <mat-label>File Name</mat-label>
+            <input
+              matInput
+              placeholder="File Name"
+              [value]=""
+              [disabled]="true"
+            />
+          </mat-form-field> -->
+        <a class="col-2">
+          <button (click)="downloadFileDocUUIDPdf(ownersDetails.
+          panCardFile.docFileName, ownersDetails.
+          panCardFile.docUUID, 'pdf')" class="btn btn-primary ms-2 download">
+            <mat-icon class="">download</mat-icon>
+          </button>
+        </a>
+      </div>
+      <div class=" col-lg-8 col-12 mt-1">
+        <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Profile Photo</h2>
+        <div class="d-flex  mb-2">
+          <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+            Owner Photo
+          </h3>
+          <div class="w-100">
+            <div class="input-group custom-upload-file-button">
+              <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+              ownerPhoto.docFileName, ownersDetails.
+              ownerPhoto.docUUID, 'pdf')" class="d-flex align-items-center">
+                Profile photo
+              </a>
+            </div>
+          </div>
+          <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+          ownerPhoto.docFileName, ownersDetails.
+          ownerPhoto.docUUID, 'pdf')">
+            <span class="ms-2 download cursor-pointer">
+              <mat-icon class="text-primary">download</mat-icon>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class=" col-lg-8 col-12 mt-1">
+        <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Property Ownership Document/Title</h2>
+        <div class="d-flex  mb-2">
+          <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+            Property Ownership Document
+          </h3>
+          <div class="w-100">
+            <div class="input-group custom-upload-file-button">
+              <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+              propertyOwnership.docFileName, ownersDetails.
+              propertyOwnership.docUUID, 'pdf')" class="d-flex align-items-center">
+                Property Ownership Document File
+              </a>
+            </div>
+          </div>
+          <a (click)="downloadFileDocUUIDPdf(ownersDetails.
+          propertyOwnership.docFileName, ownersDetails.
+          propertyOwnership.docUUID, 'pdf')">
+            <span class="ms-2 download cursor-pointer">
+              <mat-icon class="text-primary">download</mat-icon>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Owner Details -->
+  
+    <div class="row mb-5">
+      <h3 class="heading-title">
+        Owner's Address
+      </h3>
+      <div class="row mt-3">
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line1" [value]="ownersDetails?.ownerAddress1||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line2" [value]="ownersDetails?.ownerAddress2||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>City <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="City" [value]="ownersDetails?.city||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Pin Code" [value]="ownersDetails?.pincode||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>State <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="State" [value]="ownersDetails?.state||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+      </div>
+      <h2><strong>Official Address:</strong></h2>
+      <hr>
+      <div class="row mt-3">
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line1" [value]="ownersDetails?.officAddress1||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line2" [value]="ownersDetails?.officAddress1||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>City <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="City" [value]="ownersDetails?.officeCity||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Pin Code" [value]="ownersDetails?.officePincode||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>State <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="State" [value]="ownersDetails?.officeState||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Applicant's/User Persoanl details -->
+  
+    <div class="row mb-5">
+      <h3 class="heading-title">
+        Applicant's/User Personal Details
+      </h3>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Name of the Applicant <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Name of the Applicant" [value]="applicantDetails?.firstName" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Date of Birth <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Date of Birth" [value]="applicantDetails?.applicantDob||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Nationality<span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Nationality" [value]="applicantDetails?.nationality||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Landline Number</mat-label>
+          <input matInput placeholder="Landline Number" [value]="applicantDetails?.landLineNo||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Mobile Number" [value]="applicantDetails?.mobileNumber||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Email <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Email" [value]="applicantDetails?.email||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Alternate Email</mat-label>
+          <input matInput placeholder="Alternate Email" [value]="applicantDetails?.altEmail||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Aadhar Number</mat-label>
+          <input matInput placeholder="Aadhar Number" [value]="applicantDetails?.aadharNo||'NA'" [disabled]="true">
+        </mat-form-field>
+  
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <!-- <mat-form-field appearance="fill" class="w-100 ">
+            <mat-label>File Name</mat-label>
+            <input
+              matInput
+              placeholder="File Name"
+              [value]=""
+              [disabled]="true"
+            />
+          </mat-form-field> -->
+        <a class="col-2">
+          <button (click)="downloadFileDocUUIDPdf(applicantDetails.
+          aadharCard.docFileName, applicantDetails.
+          aadharCard.docUUID, 'pdf')" class="btn btn-primary ms-2 download">
+            <mat-icon class="">download</mat-icon>
+          </button>
+        </a>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>PAN Number</mat-label>
+          <input matInput placeholder="PAN Number" [value]="applicantDetails?.panNumber||'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <!-- <mat-form-field appearance="fill" class="w-100 ">
+            <mat-label>File Name</mat-label>
+            <input
+              matInput
+              placeholder="File Name"
+              [value]=""
+              [disabled]="true"
+            />
+          </mat-form-field> -->
+        <a class="col-2">
+          <button (click)="downloadFileDocUUIDPdf(applicantDetails.
+          panCardFile.docFileName, applicantDetails.
+          panCardFile.docUUID, 'pdf')" class="btn btn-primary ms-2 download">
+            <mat-icon class="">download</mat-icon>
+          </button>
+        </a>
+      </div>
+      <div class=" col-lg-8 col-12 mt-1">
+        <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Applicant's Photo</h2>
+        <div class="d-flex  mb-2">
+          <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+            Applicant's Photo
+          </h3>
+          <div class="w-100">
+            <div class="input-group custom-upload-file-button">
+              <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+              ownerPhoto.docFileName, applicantDetails.
+              ownerPhoto.docUUID, 'pdf')" class="d-flex align-items-center">
+                Applicant's Photo FileName
+              </a>
+            </div>
+          </div>
+          <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+          ownerPhoto.docFileName, applicantDetails.
+          ownerPhoto.docUUID, 'pdf')">
+            <span class="ms-2 download cursor-pointer">
+              <mat-icon class="text-primary">download</mat-icon>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class=" col-lg-8 col-12 mt-1">
+        <h2 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">Rent/Lease Agreement</h2>
+        <div class="d-flex  mb-2">
+          <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">
+            Rent/Lease Agreement
+          </h3>
+          <div class="w-100">
+            <div class="input-group custom-upload-file-button">
+              <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+              rentAgreement.docFileName, applicantDetails.
+              rentAgreement.docUUID, 'pdf')" class="d-flex align-items-center">
+                Rent/Lease Agreement FileName
+              </a>
+            </div>
+          </div>
+          <a (click)="downloadFileDocUUIDPdf(applicantDetails.
+          rentAgreement.docFileName, applicantDetails.
+          rentAgreement.docUUID, 'pdf')">
+            <span class="ms-2 download cursor-pointer">
+              <mat-icon class="text-primary">download</mat-icon>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Applicant Address -->
+  
+    <div class="row mb-5">
+      <h3 class="heading-title">
+        Applicant's Address
+      </h3>
+      <h2><strong>Residential Address:</strong></h2>
+      <div class="row mt-3">
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line1" [value]="applicantDetails?.resAddress1||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line2" [value]="applicantDetails?.resAddress2||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>City <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="City" [value]="applicantDetails?.city||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Pin Code" [value]="applicantDetails?.pinCode||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>State <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="State" [value]="applicantDetails?.state||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+      </div>
+      <h2><strong>Official Address:</strong></h2>
+      <hr>
+      <div class="row mt-3">
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line1" [value]="applicantDetails?.officeAddress1||'NA'"
+              [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Address Line2" [value]="applicantDetails?.officeAddress2||'NA'"
+              [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>City <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="City" [value]="applicantDetails?.officeCity||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="Pin Code" [value]="applicantDetails?.officePinCode||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+  
+        <div class="col-xxl-4 col-xl-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>State <span class="text-danger">*</span></mat-label>
+            <input matInput placeholder="State" [value]="applicantDetails?.officeState||'NA'" [disabled]="true">
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Architect's Personal details -->
+  
+    <div class="row mb-5">
+      <form [formGroup]="archiectDetailsForm">
+        <div class="container">
+            <h2><strong>Professional Personal Details</strong></h2>
+            <hr>
+            <div class="row">
+      <!-- <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Name of the Architect <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Name of the Architect" [value]="USER.mcdApplicationUser.firstName"
+            [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>COA Registration No. <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="COA Registration No." [value]="USER.mcdApplicationUser.registrationId"
+            [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Mobile Number" [value]="" [disabled]="true">
+        </mat-form-field>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-12">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Email <span class="text-danger">*</span></mat-label>
+          <input matInput placeholder="Email" [value]="USER.mcdApplicationUser.emailId" [disabled]="true">
+        </mat-form-field>
+      </div> -->
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Name of the Professional</mat-label>
+            <input matInput name="nameArchitect" id="nameArchitect" placeholder="Should be less then 50 characters"
+                appUppercaseInput formControlName="nameArchitect" readonly>
+        </mat-form-field>
+    </div>
+
+    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <mat-form-field appearance="fill" class="w-100">
+            <mat-label>COA Registration Number</mat-label>
+            <input matInput name="COARegistrationNo" id="COARegistrationNo"
+                placeholder="Should be less then 50 characters" appUppercaseInput
+                formControlName="COARegistrationNo" readonly>
+        </mat-form-field>
+    </div>
+
+    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Validation</mat-label>
+          <input matInput name="Validation" 
+              placeholder="Should be less then 50 characters" appUppercaseInput
+              formControlName="validation" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+        <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Mobile Number</mat-label>
+            <input matInput placeholder="Should be a valid number" formControlName="mobileNumberArchitect" readonly>
+        </mat-form-field>
+    </div>
+
+    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+      <mat-form-field appearance="fill" class="w-100">
+          <mat-label>LandLine Number</mat-label>
+          <input matInput placeholder="Should be a valid number" formControlName="landLineNo" readonly>
+      </mat-form-field>
+  </div>
+
+    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Email ID </mat-label>
+            <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                formControlName="emailIdArchitect" readonly>
+        </mat-form-field>
+    </div>
+
+    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Alternate Email ID </mat-label>
+          <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+              formControlName="alternateEmail" readonly>
+      </mat-form-field>
+  </div>
+  <div class="col-xxl-6 col-lg-12  col-12">
+    <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Address</mat-label>
+        <textarea matInput [disabled]="true" formControlName="address" readonly></textarea>
+    </mat-form-field>
+</div>
+</div>
+</div>
+</form>
+    </div>
+  </div>

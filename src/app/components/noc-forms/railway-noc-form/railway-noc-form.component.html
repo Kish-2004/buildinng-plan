@@ -1,0 +1,769 @@
+<div class="card">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+  </div>
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-sm-6 col-12">
+        <p class="m-0">Railway NOC Form</p>
+      </div>
+      <div class="col-sm-6 col-12 text-sm-end">
+        <p class="m-0">Request ID:- {{requestId}}</p>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="card-body user-custome-tabs  customeForms">
+    <mat-tab-group dynamicHeight class="custome-main-tabs" [selectedIndex]="selectedIndex">
+      <mat-tab label="Part 1" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="railwayFormOne" (ngSubmit)="railwayFormOneSubmit()">
+              <div class="row">
+                <div class="col-12 col-md-5 mt-3">
+                  <h3>Plot Area</h3>
+                </div>
+                <div class="col-12 col-md-7">
+                  <mat-form-field appearance="fill">
+                    <mat-label>(Length x Breadth)</mat-label>
+                    <input matInput placeholder="Enter Plot Area" formControlName="plotArea1" type="number" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-md-5 mt-3">
+                  <h3>Railway Landmark</h3>
+                </div>
+                <div class="col-12 col-md-7">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Landmark</mat-label>
+                    <input matInput placeholder="Enter Landmark" maxlength="40" formControlName="railwayLandmark" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-5 mt-3">
+                  <h3>Whether the Property owned by Government/public sector undertaking/private sector undertaking/Firm
+                    (If so details to be furnished with complete address and phone numbers)</h3>
+                </div>
+                <div class="col-12 col-lg-7">
+                  <mat-form-field appearance="fill">
+                    <mat-select placeholder="Plan Type" formControlName="propertyOwnedBy" required>
+                      <mat-option [value]="">-- Select --</mat-option>
+                      <mat-option [value]="'government'">Government</mat-option>
+                      <mat-option [value]="'private'">Private</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-5 mt-3">
+                  <h3>Locality of the proposed Construction</h3>
+                </div>
+                <div class="col-12 col-lg-7">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Locality of the proposed Construction</mat-label>
+                    <input matInput placeholder="Enter Locality" maxlength="50" formControlName="locality" required>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end mt-3 mb-4">
+                <button mat-raised-button color="primary" type="submit">Next</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Part 2" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="railwayFormTwo" (ngSubmit)="railwayFormTwoSubmit()">
+              <div class="row">
+                <div class="col-sm-3 col-md-5 col-12 mt-3">
+                  <h3>Locality </h3>
+                </div>
+                <div class="col-sm-9 col-md-7 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Locality </mat-label>
+                    <input matInput placeholder="Enter Locality" maxlength="50" formControlName="locality1" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3 col-md-5 col-12 mt-3">
+                  <h3>Taluk </h3>
+                </div>
+                <div class="col-sm-9 col-md-7 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Taluk </mat-label>
+                    <input matInput placeholder="Enter Taluk" maxlength="25" formControlName="taluk" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3 col-md-5 col-12 mt-3">
+                  <h3>District </h3>
+                </div>
+                <div class="col-sm-9 col-md-7 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>District </mat-label>
+                    <input matInput placeholder="Enter District" maxlength="25" formControlName="district" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3 col-md-5 col-12 mt-3">
+                  <h3>State </h3>
+                </div>
+                <div class="col-sm-9 col-md-7 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>State </mat-label>
+                    <input matInput placeholder="Enter State" maxlength="25" formControlName="state" required>
+                  </mat-form-field>
+                </div>
+              </div>
+           
+              <div>
+                <h3 class="">Enclose area map showing the permanent structure of railway asset/benchmark w.r.t. the site
+                  of
+                  construction/redevelopment</h3>
+                <div formArrayName="areaMapDocumentsList"
+                  *ngFor="let otherDocument of  getListValues(railwayFormTwo,'areaMapDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile1+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile1+{{i}}"
+                          (change)="uploadFile($event, railwayFormTwo, 'areaMapDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormTwo, 'areaMapDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormTwo, 'areaMapDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>                     
+                        <span *ngIf="(railwayFormTwo.value.areaMapDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                        <span *ngIf="(railwayFormTwo.value.areaMapDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                        <span *ngIf="(railwayFormTwo.value.areaMapDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>                 
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end  mt-3 mb-5">
+                <!-- <button mat-raised-button color="primary" [disabled]="selectedIndex==0" (click)="decrementIndex()"
+                  type="button" class="mr-5">Back</button> -->
+                  <button mat-raised-button color="none" (click)="preStep()" type="button" class="me-3">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Part 3" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="railwayFormThree" (ngSubmit)="railwayFormThreeSubmit()">
+              <div class="row">
+                <div class="col-12 col-lg-4 mt-3">
+                  <h3>Nature of Work Proposed</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-select placeholder="Plan Type" formControlName="natureOfWork" required>
+                      <mat-option [value]="">-- Select Nature of Work --</mat-option>
+                      <mat-option [value]="'construction'">Construction</mat-option>
+                      <mat-option [value]="'reConstruction'">Reconstruction</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div>
+                <h3 class="">Clear title of land in favour of the applicant supported by all related documents i.e.
+                  jamabandi/khatauni etc.</h3>
+                <div formArrayName="titleOfLandDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormThree, 'titleOfLandDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile2+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile2+{{i}}"
+                        (change)="uploadFile($event, railwayFormThree, 'titleOfLandDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormThree, 'titleOfLandDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormThree, 'titleOfLandDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span *ngIf="(railwayFormThree.value.titleOfLandDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormThree.value.titleOfLandDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormThree.value.titleOfLandDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="mt-3 mt-lg-0">Detailed Drawing of the building showing complete layout (including height width & length)
+                </h3>
+                <div formArrayName="drawingDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormThree, 'drawingDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile3+{{i}}"
+                        (change)="uploadFile($event, railwayFormThree, 'drawingDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormThree, 'drawingDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormThree, 'drawingDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span *ngIf="(railwayFormThree.value.drawingDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormThree.value.drawingDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormThree.value.drawingDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row mt-3">
+                <div class="col-12 col-lg-4">
+                  <h3 class="pt-1">Height (Including mumty, parapet, water-storage tank etc.)</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Height</mat-label>
+                    <input matInput placeholder="In meters" formControlName="heightIncluding" type="number" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-4">
+                  <h3 class="pt-1">Height (excluding mumty, parapet, water-storage tank etc.)</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Height</mat-label>
+                    <input matInput placeholder="In meters" formControlName="heightExcluding" type="number" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row  mt-1">
+                <div class="col-12 col-lg-4">
+                  <h3 class="pt-2">Basement, If any proposed with details</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Basement</mat-label>
+                    <input matInput placeholder="Enter Basement" maxlength="50" formControlName="basement" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row  mt-1">
+                <div class="col-12 col-lg-4">
+                  <h3 class="pt-2">Width of the building</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Width</mat-label>
+                    <input matInput placeholder="In meters" formControlName="width" type="number" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-4">
+                  <h3 class="pt-2">Length of building</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Length</mat-label>
+                    <input matInput placeholder="In meters" formControlName="length" type="number" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-xl-4">
+                  <h3>Distance from C/L of nearest track to the nearest edge of the building</h3>
+                </div>
+                <div class="col-12 col-xl-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Distance</mat-label>
+                    <input matInput placeholder="In meters" formControlName="distance1" type="number" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-xl-4">
+                  <h3>Distance from C/L of nearest track to the nearest edge of the boundary of the site</h3>
+                </div>
+                <div class="col-12 col-xl-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Distance</mat-label>
+                    <input matInput placeholder="In meters" formControlName="distance2" type="number" required>
+                  </mat-form-field>
+                </div>
+              </div>
+  
+              <div>
+                <h3 class="">Building structure stability certificate by a Civil/Structural Engineer.</h3>
+                <div formArrayName="structuralStabilityCertificateDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormThree, 'structuralStabilityCertificateDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name {{i}}</mat-label>
+                        <input matInput placeholder="File Name" maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile4+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile4+{{i}}"
+                          (change)="uploadFile($event, railwayFormThree, 'structuralStabilityCertificateDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormThree, 'structuralStabilityCertificateDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormThree, 'structuralStabilityCertificateDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span *ngIf="(railwayFormThree.value.structuralStabilityCertificateDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormThree.value.structuralStabilityCertificateDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormThree.value.structuralStabilityCertificateDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="mt-3 mt-lg-0">
+                <h3>Construction methodology & structural design & drawing prepared by reputed Consultant & for high
+                  rise building i.e More then G+4, must be proof checked by IIT/NIT/Reputed Engineering college/reputed
+                  Consultant.</h3>
+                <div formArrayName="structuralDesignDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormThree, 'structuralDesignDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile5+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile5+{{i}}"
+                          (change)="uploadFile($event, railwayFormThree, 'structuralDesignDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormThree, 'structuralDesignDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormThree, 'structuralDesignDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span *ngIf="(railwayFormThree.value.structuralDesignDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormThree.value.structuralDesignDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormThree.value.structuralDesignDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+  
+  
+              <div class="mt-3 mt-lg-0">
+                <h3>Detailed Rough Sketch in A4 Size.</h3>
+                <div formArrayName="detailRoughSketchDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormThree, 'detailRoughSketchDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile6+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile6+{{i}}"
+                          (change)="uploadFile($event, railwayFormThree, 'detailRoughSketchDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormThree, 'detailRoughSketchDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormThree, 'detailRoughSketchDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span *ngIf="(railwayFormThree.value.detailRoughSketchDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormThree.value.detailRoughSketchDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormThree.value.detailRoughSketchDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="row">
+                <div class="col-12 col-lg-7 col-xl-4  mt-3">
+                  <h3>Approximate date of the commencement of the proposed works</h3>
+                </div>
+                <div class="col-12 col-md-8 col-lg-5 col-xl-4">
+                  <mat-form-field class="example-full-width" appearance="fill">
+                    <mat-label>DD/MM/YYYY</mat-label>
+                    <input matInput [matDatepicker]="topicker1" formControlName="commencementDate">
+                    <mat-datepicker-toggle matSuffix [for]="topicker1"></mat-datepicker-toggle>
+                    <mat-datepicker #topicker1></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-7 col-xl-4 mt-3">
+                  <h3>Approximate duration of the Completion of the proposed works</h3>
+                </div>
+                <div class="col-12 col-md-8 col-lg-5 col-xl-4">
+                  <mat-form-field class="example-full-width" appearance="fill">
+                    <mat-label>Approximate duration</mat-label>
+                    <input matInput [matDatepicker]="topicker2" formControlName="duration">
+                    <mat-datepicker-toggle matSuffix [for]="topicker2"></mat-datepicker-toggle>
+                    <mat-datepicker #topicker2></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+  
+              <div>
+                <h3>Details of any existing/proposed road/(s) exits between the railway land boundary and the site of
+                  construction/redevelopment (enclose the site map)</h3>
+                <div formArrayName="roadDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormThree, 'roadDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile7+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile7+{{i}}"
+                          (change)="uploadFile($event, railwayFormThree, 'roadDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormThree, 'roadDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormThree, 'roadDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span *ngIf="(railwayFormThree.value.roadDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormThree.value.roadDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormThree.value.roadDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="row">
+                <div class="col-12 col-lg-4 mt-3">
+                  <h3>Status of road : (existing /proposed)</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Status of Road</mat-label>
+                    <input matInput placeholder="Status" maxlength="50" formControlName="statusOfRoad" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-4 mt-3">
+                  <h3>Width of the road</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Width</mat-label>
+                    <input matInput placeholder="Width" type="number" formControlName="widthOfRoad" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-4 mt-3">
+                  <h3>Purpose of the road/roads use: (light/heavy vehicles)</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>light/heavy vehicles</mat-label>
+                    <input matInput placeholder="Purpose" maxlength="40" formControlName="purposeOfRoad" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-lg-4 mt-3">
+                  <h3>Type of Road: (Kutcha/Pukka)</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill">
+                    <mat-label>(Kutcha/Pukka)</mat-label>
+                    <input matInput placeholder="Type" maxlength="40" formControlName="typeOfRoad" required>
+                  </mat-form-field>
+                </div>
+              </div>
+  
+              <div>
+                <h3>Details of existing/proposed system of the sullage and storm water from the proposed building</h3>
+                <div formArrayName="sullageDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormThree, 'sullageDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-4">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name"maxlength="40" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile8+{{i}}">Upload- .dwg/pdf</label>
+                        <input type="file" class="form-control" id="inputGroupFile8+{{i}}"
+                          (change)="uploadFile($event, railwayFormThree, 'sullageDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addMoreDocument(railwayFormThree, 'sullageDocumentsList')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removeDocument(railwayFormThree, 'sullageDocumentsList', i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span>
+                      </div>
+                      <span *ngIf="(railwayFormThree.value.sullageDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormThree.value.sullageDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormThree.value.sullageDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+  
+  
+              <div class="row">
+                <div class="col-12 col-lg-4 mt-3">
+                  <h3>Remark/Additional Information, If any</h3>
+                </div>
+                <div class="col-12 col-lg-8">
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Max 300 characters </mat-label>
+                    <textarea matInput placeholder="Max 200 characters" formControlName="remarks" maxlength="200"></textarea>  
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end mt-3 mb-4">
+                <button mat-raised-button color="primary" [disabled]="selectedIndex==0" (click)="preStep()"
+                type="button" class="mr-5">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Part 4" [disabled]="spinerLoader">
+        <div class="professional-details container user-details my-5">
+          <div class="container">
+            <form [formGroup]="railwayFormFourth" (ngSubmit)="railwayFormFourthSubmit()">                    
+                <div formArrayName="stabilityCertificateDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormFourth, 'stabilityCertificateDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-12 col-xl-4 pt-3 d-flex justify-content-between">
+                      <h3 class="mt-1">Download Stability Certificate</h3>
+                      <button (click)="downloadFile('stability certificate','docx')" type = "button" class="btn btn-primary ml-1 download align-self-start">
+                        <mat-icon>download</mat-icon>
+                      </button>
+                    </div>
+                    <div class="col-12 col-lg-6 col-xl-3 mt-2">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="50" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+  
+                    <div class="col-12 col-lg-6 col-xl-5 mt-2">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile9+{{i}}">Upload pdf</label>
+                        <input accept=".pdf" type="file" class="form-control" id="inputGroupFile9+{{i}}"
+                          (change)="uploadFile($event, railwayFormFourth, 'stabilityCertificateDocumentsList', i)">
+                        <input  type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                      </div>
+                      <span *ngIf="(railwayFormFourth.value.stabilityCertificateDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormFourth.value.stabilityCertificateDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormFourth.value.stabilityCertificateDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div> 
+             
+                <div formArrayName="siteVerificationDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormFourth, 'siteVerificationDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-12 col-xl-4 pt-3 d-flex justify-content-between">
+                      <h3 class="mt-1">Download Site Verification Report</h3>
+                      <button (click)="downloadFile('Site verification report','docx')" type = "button" class="btn btn-primary ml-1 download align-self-start">
+                        <mat-icon>download</mat-icon>
+                      </button>
+                    </div>
+                    <div class="col-12 col-lg-6 col-xl-3 mt-2">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="50" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+  
+                    <div class="col-12 col-lg-6 col-xl-5 mt-2">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile10+{{i}}">Upload pdf</label>
+                        <input accept=".pdf" type="file" class="form-control" id="inputGroupFile10+{{i}}"
+                          (change)="uploadFile($event, railwayFormFourth, 'siteVerificationDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                      </div>
+                      <span *ngIf="(railwayFormFourth.value.siteVerificationDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormFourth.value.siteVerificationDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormFourth.value.siteVerificationDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+  
+                <div formArrayName="checkListDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormFourth, 'checkListDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-12 col-xl-4 pt-3 d-flex justify-content-between">
+                      <h3 class="mt-1">Download Check List Performa</h3>                     
+                        <button (click)="downloadFile('Checklist_Performa','docx')" type = "button" class="btn btn-primary ml-1 download align-self-start">
+                        <mat-icon>download</mat-icon>
+                        </button>                   
+                    </div>
+                    <div class="col-12 col-lg-6 col-xl-3 mt-2">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="50" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+  
+                    <div class="col-12 col-lg-6 col-xl-5 mt-2">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile11+{{i}}">Upload pdf</label>
+                        <input accept=".pdf" type="file" class="form-control" id="inputGroupFile11+{{i}}"
+                          (change)="uploadFile($event, railwayFormFourth, 'checkListDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                      </div>
+                      <span *ngIf="(railwayFormFourth.value.checkListDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormFourth.value.checkListDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormFourth.value.checkListDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>   
+  
+                <div formArrayName="declarationDocumentsList"
+                  *ngFor="let otherDocument of getListValues(railwayFormFourth, 'declarationDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-12 col-xl-4 pt-3 d-flex justify-content-between">
+                      <h3 class="mt-1">Download Declaration</h3>
+                      <button (click)="downloadFile('undertaking','docx')" type = "button" class="btn btn-primary ml-1 download align-self-start">
+                        <mat-icon class="">download</mat-icon>
+                        </button>
+                    </div>
+                    <div class="col-12 col-lg-6 col-xl-3 mt-2">
+                      <mat-form-field appearance="fill">
+                        <mat-label>File Name</mat-label>
+                        <input matInput placeholder="File Name" maxlength="50" formControlName="docName" required>
+                      </mat-form-field>
+                    </div>
+  
+                    <div class="col-12 col-lg-6 col-xl-5 mt-2">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile12+{{i}}">Upload pdf</label>
+                        <input accept=".pdf" type="file" class="form-control" id="inputGroupFile12+{{i}}"
+                          (change)="uploadFile($event, railwayFormFourth, 'declarationDocumentsList', i)">
+                        <input type="hidden" name="docContentType" formControlName="docContentType">
+                        <input type="hidden" name="docFileName" formControlName="docFileName">
+                        <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                      </div>
+                      <span *ngIf="(railwayFormFourth.value.declarationDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(railwayFormFourth.value.declarationDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(railwayFormFourth.value.declarationDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+
+              <div class="d-flex justify-content-end mt-3 mb-4">
+                <button mat-raised-button color="primary" [disabled]="selectedIndex==0" (click)="decrementIndex()"
+                type="button" class="mr-5">Back</button>
+                <button mat-raised-button color="primary" type="submit">Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</div>

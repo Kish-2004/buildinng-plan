@@ -1,0 +1,515 @@
+<div class="container-fluid"></div>
+  <div class="card" *ngIf="success">
+    <div class="bg-dark text-white card-header py-2">
+      <div class="d-flex align-items-center justify-content-between">
+        <h1 class="m-0">Debar Professional</h1>
+      </div>
+    </div>
+    <div class="card-body user-custome-tabs customeForms">
+      <mat-tab-group class="custome-main-tabs " dynamicHeight [selectedIndex]="selectedIndex">
+        <mat-tab label="1. Professional Selection">
+          <form [formGroup]="archiectDetailsForm" (ngSubmit)="debarProfessionalSubmit()">
+            <div class="row">
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Select Professional</mat-label>
+                  <mat-select formControlName="architectNo" (selectionChange)="userDetail($event)">
+                      <mat-select-filter [array]="clubbedProfiles"
+                        (filteredReturn)="filteredLicence =$event"></mat-select-filter>
+                      <mat-option *ngFor="let i of filteredLicence" [value]="i">{{i}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+              </div>
+              <p style="text-align: center;">OR</p>
+              <hr>
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Professional login</mat-label>
+                  <input matInput name="loginId" id="loginId" formControlName="loginId" (keyup)="checkLoginId()"
+                    placeholder="">
+                </mat-form-field>
+              </div>
+              <div *ngIf="userDetailsFlag" class="container">
+
+                <h2><strong>Professional Personal Details</strong></h2>
+                <hr>
+                <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Name of the Professional</mat-label>
+                      <input matInput name="nameArchitect" id="nameArchitect"
+                        placeholder="Should be less then 50 characters" appUppercaseInput formControlName="nameArchitect"
+                        readonly>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>COA Registration Number</mat-label>
+                      <input matInput name="COARegistrationNo" id="COARegistrationNo"
+                        placeholder="Should be less then 50 characters" appUppercaseInput
+                        formControlName="COARegistrationNo" readonly>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Validation</mat-label>
+                      <input matInput name="Validation" placeholder="Should be less then 50 characters" appUppercaseInput
+                        formControlName="validation" readonly>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Mobile Number</mat-label>
+                      <input matInput placeholder="Should be a valid number" formControlName="mobileNumberArchitect"
+                        readonly>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>LandLine Number</mat-label>
+                      <input matInput placeholder="Should be a valid number" formControlName="landLineNo" readonly>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Email ID </mat-label>
+                      <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                        formControlName="emailIdArchitect" readonly>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Alternate Email ID </mat-label>
+                      <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                        formControlName="alternateEmail" readonly>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xxl-6 col-lg-12  col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Address</mat-label>
+                      <textarea matInput [disabled]="true" formControlName="address"></textarea>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <hr>
+              </div>
+              <div class="row">
+              <div *ngIf="userDetailsFlag" class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>PAN Number </mat-label>
+                <input matInput placeholder="Enter valid Pan-number" [readonly]="true" maxlength="10"
+                  (keyup)="checkpanExist()" formControlName="panNumber">
+              </mat-form-field>
+              <!-- (input)="onInputChange($event)" ok -->
+              <!-- <div *ngIf="ownerDetailsForm.get('panNumber')?.hasError('panExists')" class="position-absolute bottom-0 mb-1">
+                      <small class="text-danger mt-1">PAN is Already Registered.</small>
+                    </div> -->
+
+            </div>
+            <div class="col-xl-2 col-lg-6 col-md-6 col-sm-12 col-xs-12" *ngIf="userDetailsFlag">
+              <button mat-raised-button color="primary" type="button" (click)="getLoginId()">Go</button>
+            </div>
+            
+            <!-- <div *ngIf="userDetailsFlag" class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+            <button mat-raised-button color="primary" (click)="getLoginId()">Go</button>
+          </div> -->
+          </div>
+            <div *ngIf="userDetailsFlag && structuralEng" class="login-row">
+              <mat-label><strong>SE Login</strong></mat-label>
+              <mat-checkbox formControlName="seLogin" class="example-margin"></mat-checkbox><b>{{seLogin}}</b>&nbsp;&nbsp;
+              <button mat-raised-button color="" (click)="viewUser('SE',seLogin)" type="button">View Profile</button>
+            </div>
+
+            <div *ngIf="userDetailsFlag && architect" class="login-row">
+              <mat-label><strong>Architect Login</strong></mat-label>
+              <mat-checkbox formControlName="architectLogin" class="example-margin"></mat-checkbox><b>{{aLogin}}</b>&nbsp;&nbsp;
+              <button mat-raised-button color="" (click)="viewUser('A',aLogin)" type="button">View Profile</button>
+            </div>
+
+            <div *ngIf="userDetailsFlag && engineer" class="login-row">
+              <mat-label><strong>Engineer Login</strong></mat-label>
+              <mat-checkbox formControlName="engineerLogin" class="example-margin"></mat-checkbox><b>{{eLogin}}</b>&nbsp;&nbsp;
+              <button mat-raised-button color="" (click)="viewUser('E',eLogin)" type="button">View Profile</button>
+            </div>
+
+            <div *ngIf="userDetailsFlag && supervisor" class="login-row">
+              <mat-label><strong>Supervisor Login</strong></mat-label>
+              <mat-checkbox formControlName="supervisorLogin" class="example-margin"></mat-checkbox><b>{{sLogin}}</b>&nbsp;&nbsp;
+              <button mat-raised-button color="" (click)="viewUser('S',eLogin)" type="button">View Profile</button>
+            </div>
+            <div *ngIf="userDetailsFlag" class="col-md-12 text-center mt-1">
+              <!-- <button mat-raised-button color="" class="me-2" type="button">Back</button> -->
+              <button mat-raised-button color="primary" type="submit">Debar</button>
+            </div>
+          </form>
+          <div *ngIf="userDetailsFlag" class="col-md-12 text-center my-4">
+            <!-- <button mat-raised-button color="" type="reset" class="me-3" (click)="previousStep()">Back</button> -->
+            <!-- <button mat-raised-button color="primary" type="button" (click)="getLoginId()">Go</button> -->
+        </div>
+        </mat-tab>
+        <mat-tab label="2.Duration">
+          <!-- <div *ngIf="userDetailsFlag" class="container">
+              <h2><strong>Duration of Debar</strong></h2>
+              <hr>
+              <div class="row">
+
+              </div>
+            </div> -->
+
+          <form [formGroup]="debarForm" (ngSubmit)="submitForm()">
+            <div class="container-fluid">
+              <div class="row pt-6">
+                <h2><strong>Duration of Debar</strong></h2>
+                <hr>
+                <!-- <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Licence Number</mat-label>
+                  <mat-select formControlName="licenceNo" (selectionChange)="userDetail($event)">
+                    <mat-select-filter [array]="clubbedProfiles" (filteredReturn)="filteredLicence =$event"></mat-select-filter>
+                    <mat-option *ngFor="let i of filteredLicence" [value]="i">{{i}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div> -->
+
+                <div class="col-12 col-md-4 col-lg-4">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Zone</mat-label>
+                    <mat-select formControlName="zoneId">
+                      <mat-option *ngFor="let i of allZones" [value]="i.zoneId">{{i.zoneName}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <!-- <div class="col-12 col-md-4 col-lg-4">
+                <div class="row">
+                    <div class="col-lg-12 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Name</mat-label>
+                          <input matInput name="Name" id="name" placeholder="Should be less then 50 characters" formControlName="name" readonly
+                            appUppercaseInput>
+                        </mat-form-field>
+                    </div>
+                    
+                </div>
+               </div> -->
+
+                <div class="col-12 col-md-4 col-lg-4">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Reference Number</mat-label>
+                    <input matInput name="Reference Number" id="referenceNumber"
+                      placeholder="Should be less then 50 characters" formControlName="debarReferenceNo"
+                      appUppercaseInput>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-12 col-md-4 col-lg-4">
+                  <mat-form-field class="w-100">
+                    <mat-label>Order Date </mat-label>
+                    <input matInput [matDatepicker]="orderDate" placeholder="MM/DD/YYYY" [max]="todayDate"
+                      formControlName="orderDate">
+                    <mat-datepicker-toggle matIconSuffix [for]="orderDate"></mat-datepicker-toggle>
+                    <mat-datepicker #orderDate></mat-datepicker>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-12 col-md-4 col-lg-4">
+                  <mat-form-field class="w-100">
+                    <mat-label>Date of start </mat-label>
+                    <input matInput [matDatepicker]="dateofstart" placeholder="MM/DD/YYYY" [max]="todayDate"
+                      formControlName="debarStartDate" (dateChange)="startDate($event)">
+                    <mat-datepicker-toggle matIconSuffix [for]="dateofstart"></mat-datepicker-toggle>
+                    <mat-datepicker #dateofstart></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="col-12 col-md-4 col-lg-4">
+                  <mat-form-field class="w-100">
+                    <mat-label>Date of End </mat-label>
+                    <input matInput [matDatepicker]="dateofEnd" placeholder="MM/DD/YYYY" [min]="todayDate"
+                      formControlName="debarEndDate"  (dateChange)="startDate($event)">
+                    <mat-datepicker-toggle matIconSuffix [for]="dateofEnd"></mat-datepicker-toggle>
+                    <mat-datepicker #dateofEnd></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="col-12 col-md-4 col-lg-4">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>No of years</mat-label>
+                    <input matInput type="email"
+                    formControlName="noOfYears" readonly>
+                  </mat-form-field>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                  <div class="input-group custom-upload-file-button">
+                    <label class="input-group-text" for="debarLetter">Debar Letter</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="debaredOrderLetterUUID"
+                      class="form-control" id="inputGroupFile01"
+                      (change)="uploadFile($event, debarForm, 'debaredOrderLetterUUID',  'DebarLetter')">
+                  </div>
+
+                  <span *ngIf="(debarForm.value.debaredOrderLetterUUID['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span
+                    *ngIf="((debarForm.value.debaredOrderLetterUUID['docUUID'] === '') || (debarForm.value.debaredOrderLetterUUID['docUUID'] === null)) && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(debarForm.value.debaredOrderLetterUUID['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div>
+
+
+                <div class="col-12 col-md-64 col-lg-4">
+                  <div class="input-group custom-upload-file-button">
+                    <label class="input-group-text" for="debarLetter">Document 1</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="debarOtherDoc1UUID"
+                      class="form-control" id="inputGroupFile02"
+                      (change)="uploadFile($event, debarForm, 'debarOtherDoc1UUID', 'DebarOtherDocUUID')">
+                  </div>
+
+                  <span *ngIf="(debarForm.value.debarOtherDoc1UUID['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small>
+                  </span>
+                  <span
+                    *ngIf="((debarForm.value.debarOtherDoc1UUID['docUUID'] === '') || (debarForm.value.debarOtherDoc1UUID['docUUID'] === null)) && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> 
+                  </span>
+                  <span *ngIf="(debarForm.value.debarOtherDoc1UUID['docUUID'] === null) && fileTypeValidate"
+                  class="text-danger ml-2"><small>Incorrect File Type</small> 
+                </span>
+              </div>
+                  <!-- <span *ngIf="(debarForm.value.debarOtherDoc1UUID['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(debarForm.value.debarOtherDoc1UUID['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(debarForm.value.debarOtherDoc1UUID['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div> -->
+
+                <div class="row">
+                  <div class="col-12 col-md-4 col-lg-4 pt-3">
+                    <div class="input-group custom-upload-file-button">
+                      <label class="input-group-text" for="debarLetter">Document 2</label>
+                      <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="debarOtherDoc2UUID"
+                        class="form-control" id="inputGroupFile03"
+                        (change)="uploadFile($event, debarForm, 'debarOtherDoc2UUID', 'DebarOtherUUID')">
+                    </div>
+
+                    <span *ngIf="(debarForm.value.debarOtherDoc2UUID['docUUID'] === null) && fileSizeValidate"
+                      class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                    <!-- <span *ngIf="(debarForm.value.debarOtherDoc2UUID['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span> -->
+                    <span *ngIf="(debarForm.value.debarOtherDoc2UUID['docUUID'] === null) && fileTypeValidate"
+                      class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                  </div>
+
+                  <div class="col-12 col-md-4 col-lg-4 pt-3">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Other Remark</mat-label>
+                      <input matInput name="debarOtherRemarks" id="debarOtherRemarks"
+                        placeholder="Should be more then 100 characters" formControlName="debarOtherRemarks"
+                        appUppercaseInput>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+
+                <div class="col-12 col-md-6 col-lg-6">
+                  <h3 class="font-weight-bold mb-2">Remark <span class="text-danger">*</span></h3>
+                  <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remark </mat-label>
+                    <textarea matInput placeholder="Minimum 100 to 500 text" formControlName="remark" required
+                      minlength="100" maxlength="500"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-12 text-center my-4">
+                  <button mat-raised-button color="" type="reset" class="me-3" (click)="previousStep()">Back</button>
+                  <button mat-raised-button color="primary" type="submit">Submit</button>
+                </div>
+
+              </div>
+
+
+
+
+            </div>
+          </form>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+    <!-- <div class="card-body" style="margin-top: 10px;">
+
+        <form [formGroup]="debarForm" (ngSubmit)="debarFormSubmit()">
+          <div class="container-fluid">
+            <div class="row pt-6">
+
+               <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Licence Number</mat-label>
+                  <mat-select formControlName="licenceNo" (selectionChange)="userDetail($event)">
+                    <mat-select-filter [array]="clubbedProfiles" (filteredReturn)="filteredLicence =$event"></mat-select-filter>
+                    <mat-option *ngFor="let i of filteredLicence" [value]="i">{{i}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Zone</mat-label>
+                  <mat-select formControlName="zoneId">
+                    <mat-option *ngFor="let i of allZones" [value]="i.zoneId">{{i.zoneName}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-4 col-lg-4">
+                <div class="row">
+                    <div class="col-lg-12 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Name</mat-label>
+                          <input matInput name="Name" id="name" placeholder="Should be less then 50 characters" formControlName="name" readonly
+                            appUppercaseInput>
+                        </mat-form-field>
+                    </div>
+                    
+                </div>
+               </div>
+
+              <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Reference Number</mat-label>
+                    <input matInput name="Reference Number" id="referenceNumber" placeholder="Should be less then 50 characters" formControlName="debarReferenceNo"
+                      appUppercaseInput>
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field class="w-100">
+                    <mat-label>Order Date </mat-label>
+                    <input matInput [matDatepicker]="orderDate" placeholder="MM/DD/YYYY" [max]="todayDate" formControlName="orderDate">
+                    <mat-datepicker-toggle matIconSuffix [for]="orderDate"></mat-datepicker-toggle>
+                    <mat-datepicker #orderDate></mat-datepicker>
+                  </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field class="w-100">
+                    <mat-label>Date of start </mat-label>
+                    <input matInput [matDatepicker]="dateofstart" placeholder="MM/DD/YYYY" [max]="todayDate" formControlName="debarStartDate" (dateChange)="startDate($event)">
+                    <mat-datepicker-toggle matIconSuffix [for]="dateofstart"></mat-datepicker-toggle>
+                    <mat-datepicker #dateofstart></mat-datepicker>
+                  </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>No of years</mat-label>
+                  <mat-select formControlName="noOfYears" (selectionChange)="durationYear($event)" >
+                    <mat-option *ngFor="let year of noOfYrs" [value]="year">{{year}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field class="w-100">
+                    <mat-label>Date of End </mat-label>
+                    <input matInput [matDatepicker]="dateofEnd" placeholder="MM/DD/YYYY" [min]="todayDate" formControlName="debarEndDate">
+                    <mat-datepicker-toggle matIconSuffix [for]="dateofEnd"></mat-datepicker-toggle>
+                    <mat-datepicker #dateofEnd></mat-datepicker>
+                  </mat-form-field>
+              </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="input-group custom-upload-file-button">
+                    <label class="input-group-text" for="debarLetter">Debar Letter</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="debaredOrderLetterUUID"
+                        class="form-control" id="inputGroupFile01"
+                        (change)="uploadFile($event, debarForm, 'debaredOrderLetterUUID',  'DebarLetter')">
+                </div>
+            
+                <span *ngIf="(debarForm.value.debaredOrderLetterUUID['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                <span *ngIf="((debarForm.value.debaredOrderLetterUUID['docUUID'] === '') || (debarForm.value.debaredOrderLetterUUID['docUUID'] === null)) && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                <span *ngIf="(debarForm.value.debaredOrderLetterUUID['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+            </div>
+            
+
+            <div class="col-12 col-md-64 col-lg-4">
+                <div class="input-group custom-upload-file-button">
+                    <label class="input-group-text" for="debarLetter">Document 1</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="debarOtherDoc1UUID"
+                        class="form-control" id="inputGroupFile02"
+                        (change)="uploadFile($event, debarForm, 'debarOtherDoc1UUID', 'DebarOtherDocUUID')">
+                </div>
+            
+                <span *ngIf="(debarForm.value.debarOtherDoc1UUID['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                <span *ngIf="(debarForm.value.debarOtherDoc1UUID['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+            </div>
+    
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="input-group custom-upload-file-button">
+                    <label class="input-group-text" for="debarLetter">Document 2</label>
+                    <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="debarOtherDoc2UUID"
+                        class="form-control" id="inputGroupFile03"
+                        (change)="uploadFile($event, debarForm, 'debarOtherDoc2UUID', 'DebarOtherUUID')">
+                </div>
+            
+                <span *ngIf="(debarForm.value.debarOtherDoc2UUID['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                <span *ngIf="(debarForm.value.debarOtherDoc2UUID['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Other Remark</mat-label>
+                    <input matInput name="debarOtherRemarks" id="debarOtherRemarks" placeholder="Should be more then 100 characters" formControlName="debarOtherRemarks"
+                        appUppercaseInput>
+                    </mat-form-field>
+            </div>
+
+
+            <div class="col-12 col-md-6 col-lg-6">
+                <h3 class="font-weight-bold mb-2">Remark <span class="text-danger">*</span></h3>
+                <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Remark </mat-label>
+                    <textarea matInput placeholder="Minimum 100 to 500 text" formControlName="remark" required
+                        minlength="100" maxlength="500"></textarea>
+                </mat-form-field>
+            </div>
+
+            <div class="col-md-12 text-center my-4">
+                <button mat-raised-button color="" type="reset" class="me-3" (click)="reset()">Reset</button>
+                <button mat-raised-button color="primary"  type="submit">Submit</button>
+            </div>
+
+        </div>
+
+        
+
+
+            </div>
+        </form>
+    </div> -->
+  </div>
+  <mat-card class="p-5" *ngIf="!success">
+    <div class="text-center">
+      <h1 class="text-center">Your application form has been Submitted for the debar professional processing.</h1><br>
+
+      <div class="d-flex justify-content-center">
+        <!-- <h3>Your Request ID is: -</h3> -->
+        <!-- <h1 class="text-success underline "><a class="cursors-pointer">
+            &nbsp;{{data.loginId}}</a></h1> -->
+      </div>
+      <!-- <p>kindly save this id for future references.</p> -->
+      <button class="btn btn-primary" routerLink="/main/dashboard">Go back to Dashboard</button>
+    </div>
+  </mat-card>

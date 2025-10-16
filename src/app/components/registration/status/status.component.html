@@ -1,0 +1,51 @@
+<div class="margin-bottom-90">
+
+    <app-loginHeader></app-loginHeader>
+</div>
+<div class="card position-relative" style="height: 100%; padding-top: 5%;">
+    <div class="professional-details user-details pb-5">
+        <div class="container pb-5">
+            <div class="row border rounded">
+                <mat-card style="padding: 0px; background-color: rgb(228, 245, 252) !important;">
+                    <form [formGroup]="statusRegistrationForm">
+                        <mat-card-header style="background-color: #001530; padding-bottom: 13px;">
+                            <mat-card-title style="color: white;">Status Registration</mat-card-title>
+                        </mat-card-header>
+                        <mat-card-content style="padding-top: 3%;">
+                            <div class="row mt-3">
+
+                                <div class="row">
+                                    <div class="col-xl-6 col-lg-12 mt-2 col-12">
+                                        <div class="row">
+                                            <mat-form-field appearance="fill" class="w-100">
+                                                <mat-label>Registration Number</mat-label>
+                                                <input matInput placeholder="Enter registration number"
+                                                    formControlName="registrationNumber">
+                                            </mat-form-field>
+                                            <mat-hint>[Eg: CA/1999/12345 or E/1999 or S/1999 or
+                                                SE/1999]</mat-hint>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </mat-card-content>
+                        <div class="col-md-12 text-center my-4" style="margin-bottom: 80px;">
+                            <button mat-raised-button style="margin-bottom: 55px; background-color: blue; color: white;"
+                                class="me-2" (click)="submitResigration()">Submit</button>
+                            <button mat-raised-button class="me-2" (click)="clearForm()"
+                                style="margin-bottom: 55px; background-color: blue; color: white">Clear</button>
+                                <button mat-raised-button (click)="goToLogin()"
+                                style="margin-bottom: 55px; background-color: blue; color: white">Go To Login</button>
+                        </div>
+                    </form>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div>
+    <app-footer></app-footer>
+</div>

@@ -1,0 +1,21 @@
+footer {
+    // height: 100px;
+    background-image: linear-gradient(to right, rgb(255 255 255 / 60%), rgb(215 236 255 / 60%)), url('/assets/img/login/login-background.jpg');
+    padding: 0;
+    .footer-tag {
+        background-color: #17263a;
+        color: white;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        margin-top: 100px;
+        z-index: 100000000000;
+    }
+}
+.haslogin{
+    .footer-tag {        
+        position: inherit;        
+        margin-top: 0;
+    }
+}

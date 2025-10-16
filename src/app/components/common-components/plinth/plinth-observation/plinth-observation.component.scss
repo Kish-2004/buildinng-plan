@@ -1,0 +1,49 @@
+
+  
+.remove-row-icon {
+    right: 40px;
+    top: 13px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 0;
+  }
+  
+  .add-row-icon {
+    right: 10px !important;
+  }
+  
+  
+    .custom-radio-style{
+      background-color: whitesmoke; 
+      border-bottom: 3px solid grey; 
+      border-top-right-radius: 4px; 
+      border-top-left-radius: 4px;
+      line-height: 50px; 
+      padding: 0 16px;
+    }
+  
+
+
+//css Animation
+
+@keyframes animateText {
+  0% {
+    font-size: 16px;
+  }
+  25% {
+    font-size: 18px; 
+  }
+  50% {
+    font-size: 20px;
+  }
+  75% {
+    font-size: 18px; 
+  }
+  100% {
+    font-size: 16px; 
+  }
+}
+
+.animated-text {
+  animation: animateText 3s infinite; 
+}

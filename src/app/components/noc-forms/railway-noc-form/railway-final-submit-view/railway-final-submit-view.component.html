@@ -1,0 +1,579 @@
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+    <p class="ml-4 mt-2"> Loading...</p>
+  </div>
+  
+  <div *ngIf="obpDepartmentRailwayNocDetails == null && !spinerLoader">
+    <h1 class="noData">No data found!</h1>
+  </div>
+ 
+    <div *ngIf="obpDepartmentRailwayNocDetails !== null && !spinerLoader" class="container railwayNocView">
+        <div class="row align-items-center">
+            <div class="col-md-6 col-12">
+                <h1 class="">Status: <span [ngSwitch]="getNocStatus && getNocStatus?.statusOfNoc"> 
+                    <span *ngSwitchCase="'R'">Rejected</span>
+                    <span *ngSwitchCase="'P'">Pending</span>
+                    <span *ngSwitchCase="'A'">Approved</span>
+                    <span *ngSwitchCase="null">Submitted</span>
+                    <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+                    <span *ngSwitchDefault>Not Submitted</span>
+                </span>
+                </h1>
+            </div>
+            <div class="col-md-6 col-12 text-md-end">
+                <h1>Request ID:- {{requestId}}</h1>
+            </div>
+    </div>
+
+    <h3 class="font-weight-bold">Part 1</h3>
+    <hr>
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Plot Area </mat-label>               
+                <input matInput placeholder="Plot Area" [value]="(obpDepartmentRailwayNocDetails.plotArea) ? obpDepartmentRailwayNocDetails.plotArea : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Railway Landmark</mat-label>
+                <input matInput placeholder="Railway Landmark" [value]="(obpDepartmentRailwayNocDetails.railwayLandmark) ? obpDepartmentRailwayNocDetails
+                .railwayLandmark : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">  
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Plan Type</mat-label>
+                <select matNativeControl [disabled]="true">
+                      <option>{{(obpDepartmentRailwayNocDetails.propertyOwnedBy) ? obpDepartmentRailwayNocDetails.propertyOwnedBy : 'NA'}}</option>
+                  </select>
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Locality of the proposed Construction</mat-label>
+                <input matInput placeholder="Locality of the proposed Construction" [value]="(obpDepartmentRailwayNocDetails.locality) ? obpDepartmentRailwayNocDetails
+                .locality : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+    </div>
+
+    <h3 class="font-weight-bold">Part 2</h3>
+    <hr>
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Locality</mat-label>
+                <input matInput placeholder="Locality" [value]="(obpDepartmentRailwayNocDetails.locality1) ? obpDepartmentRailwayNocDetails
+                .locality1 : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Taluk</mat-label>
+                <input matInput placeholder="Taluk"[value]="(obpDepartmentRailwayNocDetails.taluk) ? obpDepartmentRailwayNocDetails
+                .taluk : 'NA'"  [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">  
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>District</mat-label>
+                <input matInput placeholder="District"[value]="(obpDepartmentRailwayNocDetails.district) ? obpDepartmentRailwayNocDetails
+                .district : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>State</mat-label>
+                <input matInput placeholder="State" [value]="(obpDepartmentRailwayNocDetails.state) ? obpDepartmentRailwayNocDetails
+                .state : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+
+        <ng-container *ngFor="let areaMap of allStoredData.areaMapDocumentsList; index as i">
+            <div class="col-md-6 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>File Name</mat-label>
+                    <input matInput placeholder="File Name" [value]="areaMap.docType" [disabled]="true"> 
+                </mat-form-field>
+            </div>
+            <div class="col-md-6 col-12" *ngIf="areaMap">
+                <div class="d-flex align-items-center mb-2"> 
+                    <div class="w-100">
+                        {{ areaMap.fileName}}
+                    </div>
+                    <a (click)="downloadFile(areaMap.fileName, areaMap.byteStream, 'pdf')">
+                        <button class="btn btn-primary ms-2 download">
+                        <mat-icon class="">download</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </ng-container>   
+    </div>
+
+    <h3 class="font-weight-bold">Part 3</h3>
+    <hr>
+    <div class="row mb-5">
+        <div class="col-md-6 d-flex align-items-center">
+            <h3>Nature of Work Proposed</h3>
+        </div>
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Plan Type</mat-label>
+                <select matNativeControl [disabled]="true">                   
+                      <option>{{(obpDepartmentRailwayNocDetails.natureOfWork) ? obpDepartmentRailwayNocDetails.natureOfWork : 'NA'}}</option>
+                  </select>
+            </mat-form-field>
+        </div>
+        <div class="col-md-12">
+            <h3>Clear title of land in favour of the applicant supported by all related documents i.e. jamabandi/khatauni etc.</h3>
+            <div class="row">
+                <ng-container *ngFor="let landTitle of allStoredData.titleOfLandDocumentsList; index as i">
+                    <div class="col-md-6 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="landTitle.docType" [disabled]="true"> 
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6 col-12" *ngIf="landTitle">
+                        <div class="d-flex align-items-center mb-2">          
+                            <div class="w-100">
+                                {{ landTitle.fileName}}
+                            </div>
+                            <a (click)="downloadFile(landTitle.fileName, landTitle.byteStream, 'pdf')">
+                                <button class="btn btn-primary ms-2 download">
+                                <mat-icon class="">download</mat-icon>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container> 
+            </div>
+        </div>
+        <div class="col-md-12">
+            <h3>Detailed Drawing of the building showing complete layout (including height width & length)
+            </h3>
+            <div class="row">
+                <ng-container *ngFor="let drawingDoc of allStoredData.drawingDocumentsList; index as i">
+                    <div class="col-md-6 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="drawingDoc.docType" [disabled]="true"> 
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6 col-12" *ngIf="drawingDoc">
+                        <div class="d-flex align-items-center mb-2">          
+                            <div class="w-100">
+                                {{ drawingDoc.fileName}}
+                            </div>
+                            <a (click)="downloadFile(drawingDoc.fileName, drawingDoc.byteStream, 'pdf')">
+                                <button class="btn btn-primary ms-2 download">
+                                <mat-icon class="">download</mat-icon>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container> 
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Height (Including mumty, parapet, water-storage tank etc.)</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Height </mat-label>               
+                <input matInput placeholder="Height(In meters)" [value]="(obpDepartmentRailwayNocDetails.heightIncluding) ? obpDepartmentRailwayNocDetails.heightIncluding : 'NA'"  [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <h3>Height (excluding mumty, parapet, water-storage tank etc.)</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Height</mat-label>
+                <input matInput placeholder="Height(In meters)" [value]="(obpDepartmentRailwayNocDetails.heightExcluding) ? obpDepartmentRailwayNocDetails.heightExcluding : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-12">
+            <div class="row">               
+                    <div class="col-md-6 col-12">
+                        <h3 class="mt-2">Basement, If any proposed with details</h3>
+                    </div>
+                    <div class="col-md-6 col-12">
+                        <div class="d-flex align-items-center mb-2">    
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Height</mat-label>
+                                <input matInput placeholder="Basement" [value]="(obpDepartmentRailwayNocDetails.basement) ? obpDepartmentRailwayNocDetails.basement : 'NA'" [disabled]="true"> 
+                            </mat-form-field>
+                        </div>
+                    </div>
+              
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Width of the building</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Width</mat-label>               
+                <input matInput placeholder="Width(In meters)" [value]="(obpDepartmentRailwayNocDetails.widthOfBuilding) ? obpDepartmentRailwayNocDetails.widthOfBuilding : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <h3>Length of building</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Length</mat-label>
+                <input matInput placeholder="Width(In meters)" [value]="(obpDepartmentRailwayNocDetails.lengthOfBuilding) ? obpDepartmentRailwayNocDetails.lengthOfBuilding : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Distance from C/L of nearest track to the nearest edge of the building</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Distance</mat-label>               
+                <input matInput placeholder="Distance(In meters)" [value]="(obpDepartmentRailwayNocDetails.distanceFromBuilding) ? obpDepartmentRailwayNocDetails.distanceFromBuilding : 'NA'"  [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <h3>Distance from C/L of nearest track to the nearest edge of the boundary of the site</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Distance</mat-label>
+                <input matInput placeholder="Distance(In meters)" [value]="(obpDepartmentRailwayNocDetails.distanceFromBoundary) ? obpDepartmentRailwayNocDetails.distanceFromBoundary : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-12">
+            <h3>Building structure stability certificate by a Civil/Structural Engineer.
+            </h3>
+            <div class="row">
+                <ng-container *ngFor="let stabilityStructure of allStoredData.structuralStabilityCertificateDocumentsList; index as i">
+                    <div class="col-md-6 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="stabilityStructure.docType" [disabled]="true"> 
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6 col-12" *ngIf="stabilityStructure">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="w-100">
+                                {{ stabilityStructure.fileName}}
+                            </div>
+                            <a (click)="downloadFile(stabilityStructure.fileName, stabilityStructure.byteStream, 'pdf')">
+                                <button class="btn btn-primary ms-2 download">
+                                <mat-icon class="">download</mat-icon>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container> 
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <h3>Construction methodology & structural design & drawing prepared by reputed Consultant & for high
+                rise building i.e More then G+4, must be proof checked by IIT/NIT/Reputed Engineering college/reputed
+                Consultant.
+            </h3>
+            <div class="row">
+                <ng-container *ngFor="let docList of allStoredData.structuralDesignDocumentsList; index as i">
+                    <div class="col-md-6 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="docList.docType" [disabled]="true"> 
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6 col-12" *ngIf="docList">
+                        <div class="d-flex align-items-center mb-2">               
+                            <div class="w-100">
+                                {{ docList.fileName}}
+                            </div>
+                            <a (click)="downloadFile(docList.fileName, docList.byteStream, 'pdf')">
+                                <button class="btn btn-primary ms-2 download">
+                                <mat-icon class="">download</mat-icon>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container> 
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <h3>Detailed Rough Sketch in A4 Size.</h3>
+            <div class="row">
+                <ng-container *ngFor="let roughSketchdocList of allStoredData.detailRoughSketchDocumentsList; index as i">
+                    <div class="col-md-6 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="roughSketchdocList.docType" [disabled]="true"> 
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6 col-12" *ngIf="roughSketchdocList">
+                        <div class="d-flex align-items-center mb-2">     
+                            <div class="w-100">
+                                {{ roughSketchdocList.fileName}}
+                            </div>
+                            <a (click)="downloadFile(roughSketchdocList.fileName, roughSketchdocList.byteStream, 'pdf')">
+                                <button class="btn btn-primary ms-2 download">
+                                <mat-icon class="">download</mat-icon>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container> 
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Approximate date of the commencement of the proposed works</h3>
+            <div class="row">
+                <div class="col-md-9 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>DD/MM/YYYY</mat-label>
+                        <input matInput placeholder="date of the commencement" [value]="(obpDepartmentRailwayNocDetails.commencementDate) ? obpDepartmentRailwayNocDetails.commencementDate : 'NA'" [disabled]="true"> 
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Approximate duration of the Completion of the proposed works</h3>
+            <div class="row">
+                <div class="col-md-9 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>DD/MM/YYYY</mat-label>
+                        <input matInput placeholder="duration of the Completion" [value]="(obpDepartmentRailwayNocDetails.duration) ? obpDepartmentRailwayNocDetails.duration : 'NA'" [disabled]="true">  
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <h3>Details of any existing/proposed road/(s) exits between the railway land boundary and the site of
+                construction/redevelopment (enclose the site map)</h3>
+            <div class="row">
+                <ng-container *ngFor="let roadDocList of allStoredData.roadDocumentsList; index as i">
+                    <div class="col-md-6 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="roadDocList.docType" [disabled]="true"> 
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6 col-12" *ngIf="roadDocList">
+                        <div class="d-flex align-items-center mb-2">              
+                            <div class="w-100">
+                                {{ roadDocList.fileName}}
+                            </div>
+                            <a (click)="downloadFile(roadDocList.fileName, roadDocList.byteStream, 'pdf')">
+                                <button class="btn btn-primary ms-2 download">
+                                <mat-icon class="">download</mat-icon>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container> 
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Status of road : (existing /proposed)</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Status of Road</mat-label>               
+                <input matInput placeholder="Status" [value]="(obpDepartmentRailwayNocDetails.statusOfRoad) ? obpDepartmentRailwayNocDetails.statusOfRoad : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <h3>Width of the road</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Width</mat-label>               
+                <input matInput placeholder="Width" [value]="(obpDepartmentRailwayNocDetails.widthOfRoad) ? obpDepartmentRailwayNocDetails.widthOfRoad : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <h3>Purpose of the road/roads use: (light/heavy vehicles)</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>light/heavy vehicles</mat-label>               
+                <input matInput placeholder="Width"[value]="(obpDepartmentRailwayNocDetails.purposeOfRoad) ? obpDepartmentRailwayNocDetails.purposeOfRoad : 'NA'"  [disabled]="true"> 
+            </mat-form-field>
+        </div>
+        <div class="col-md-6">
+            <h3>Type of Road: (Kutcha/Pukka)</h3>
+            <mat-form-field appearance="fill" class="w-100">
+                <mat-label>(Kutcha/Pukka)</mat-label>               
+                <input matInput placeholder="Width" [value]="(obpDepartmentRailwayNocDetails.typeOfRoad) ? obpDepartmentRailwayNocDetails.typeOfRoad : 'NA'" [disabled]="true"> 
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-12">
+            <h3>Details of existing/proposed system of the sullage and storm water from the proposed building</h3>
+            <div class="row">
+                <ng-container *ngFor="let stormWater of allStoredData.sullageDocumentsList; index as i">
+                    <div class="col-md-6 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="stormWater.docType" [disabled]="true"> 
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-6 col-12" *ngIf="stormWater">
+                        <div class="d-flex align-items-center mb-2">            
+                            <div class="w-100">
+                                {{ stormWater.fileName}}
+                            </div>
+                            <a (click)="downloadFile(stormWater.fileName, stormWater.byteStream, 'pdf')">
+                                <button class="btn btn-primary ms-2 download">
+                                <mat-icon class="">download</mat-icon>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container> 
+            </div>
+        </div>
+
+        <div class="col-md-6 d-flex align-items-center">
+            <h3>Remark/Additional Information, If any</h3>
+        </div>
+        <div class="col-md-6">
+            <!-- <mat-form-field appearance="fill" class="w-100 long-text-break">
+                <mat-label>Max 300 characters</mat-label>               
+                <input matInput placeholder="Remark"[value]="(obpDepartmentRailwayNocDetails.remarks) ? obpDepartmentRailwayNocDetails.remarks : 'NA'" [disabled]="true"> 
+            </mat-form-field> -->
+
+            <mat-form-field appearance="fill" class="custome-textArea w-100 ">
+                <textarea class="scroll" matInput [value]="(obpDepartmentRailwayNocDetails.remarks) ? obpDepartmentRailwayNocDetails.remarks : 'NA'" [disabled]="true"></textarea>  
+              </mat-form-field>
+        </div>
+    </div>
+
+    <h3 class="font-weight-bold">Part 4</h3>
+    <hr>
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="row">
+                <ng-container *ngFor="let stabilityCertificate of allStoredData.stabilityCertificateDocumentsList; index as i">
+                    <div class="col-12 col-lg-12 col-xl-6 pt-3 d-flex justify-content-between">
+                        <h3 class="mt-1">Download Stability Certificate</h3>
+                        <a (click)="downloadFile(stabilityCertificate.fileName, stabilityCertificate.byteStream, 'pdf')">
+                          <button class="btn btn-primary ml-2 download">
+                          <mat-icon>download</mat-icon>
+                          </button>
+                       </a>
+                      </div>
+                      <div class="col-12 col-sm-8  col-xl-4 mt-2">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="stabilityCertificate.docType" [disabled]="true"> 
+                        </mat-form-field>
+                      </div>
+      
+                      <div *ngIf="stabilityCertificate" class="col-12 col-sm-4 col-xl-2  justify-content-sm-end d-flex align-items-center">
+                        <div class="d-flex align-items-center mb-2">              
+                            <div class="w-100 long-text-break">
+                                {{ stabilityCertificate.fileName}}
+                            </div>
+                        </div>
+                      </div>
+                </ng-container>
+            </div>
+        </div>   
+        
+        <div class="col-md-12">
+            <div class="row">
+                <ng-container *ngFor="let siteVerification of allStoredData.siteVerificationDocumentsList; index as i">
+                    <div class="col-12 col-lg-12 col-xl-6 pt-3 d-flex justify-content-between">
+                        <h3 class="mt-1">Download Site Verification Report</h3>
+                        <a (click)="downloadFile(siteVerification.fileName, siteVerification.byteStream, 'pdf')">
+                          <button class="btn btn-primary ml-2 download">
+                          <mat-icon>download</mat-icon>
+                          </button>
+                       </a>
+                      </div>
+                      <div class="col-12 col-sm-8  col-xl-4 mt-2">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="siteVerification.docType" [disabled]="true"> 
+                        </mat-form-field>
+                      </div>
+      
+                      <div *ngIf="siteVerification" class="col-12 col-sm-4 col-xl-2  justify-content-sm-end d-flex align-items-center">
+                        <div class="d-flex align-items-center mb-2">              
+                            <div class="w-100 long-text-break">
+                                {{ siteVerification.fileName}}
+                            </div>
+                        </div>
+                      </div>
+                </ng-container>
+            </div>
+        </div> 
+        <div class="col-md-12">
+            <div class="row">
+                <ng-container *ngFor="let chkList of allStoredData.checkListDocumentsList; index as i">
+                    <div class="col-12 col-lg-12 col-xl-6 pt-3 d-flex justify-content-between">
+                        <h3 class="mt-1">Download Check List Performa</h3>
+                        <a (click)="downloadFile(chkList.fileName, chkList.byteStream, 'pdf')">
+                          <button class="btn btn-primary ml-2 download">
+                          <mat-icon>download</mat-icon>
+                          </button>
+                       </a>
+                      </div>
+                      <div class="col-12 col-sm-8  col-xl-4 mt-2">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="chkList.docType" [disabled]="true"> 
+                        </mat-form-field>
+                      </div>
+      
+                      <div *ngIf="chkList" class="col-12 col-sm-4 col-xl-2  justify-content-sm-end d-flex align-items-center">
+                        <div class="d-flex align-items-center mb-2">              
+                            <div class="w-100 long-text-break">
+                                {{ chkList.fileName}}
+                            </div>
+                        </div>
+                      </div>
+                </ng-container>
+            </div>
+        </div> 
+
+        <div class="col-md-12">           
+            <div class="row">
+                <ng-container *ngFor="let declaration of allStoredData.declarationDocumentsList; index as i">
+                    <div class="col-12 col-lg-12 col-xl-6 pt-3 d-flex justify-content-between">
+                        <h3 class="mt-1">Download Declaration</h3>
+                        <a (click)="downloadFile(declaration.fileName, declaration.byteStream, 'pdf')">
+                          <button class="btn btn-primary ml-2 download">
+                          <mat-icon>download</mat-icon>
+                          </button>
+                       </a>
+                      </div>
+                      <div class="col-12 col-sm-8  col-xl-4 mt-2">
+                        <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>File Name</mat-label>
+                            <input matInput placeholder="File Name" [value]="declaration.docType" [disabled]="true"> 
+                        </mat-form-field>
+                      </div>
+      
+                      <div *ngIf="declaration" class="col-12 col-sm-4 col-xl-2  justify-content-sm-end d-flex align-items-center">
+                        <div class="d-flex align-items-center mb-2">              
+                            <div class="w-100 long-text-break">
+                                {{ declaration.fileName}}
+                            </div>
+                        </div>
+                      </div>
+                </ng-container>
+            </div>
+        </div> 
+
+        <div class="col-sm-12 mt-3 text-center">
+            <button *ngIf="hideBackBtn" (click)="backToPrevious()" mat-raised-button color="primary" type="button"
+                class="me-3">Back</button>
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+</div>

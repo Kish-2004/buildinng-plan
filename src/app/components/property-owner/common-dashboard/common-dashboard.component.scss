@@ -1,0 +1,11 @@
+a {
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer; /* Ensures the cursor shows as a pointer */
+  }
+  
+  a:hover {
+    text-decoration: none; /* Optional: remove underline on hover */
+    color: darkblue;
+  }
+  

@@ -1,0 +1,287 @@
+
+<div class="professional-details user-details mt-3 container">
+  <h2 class="heading-title ">Payment Details</h2>
+  <div class="row">
+    <div class=" " *ngIf="!LOADING">
+      <div class="table custome-table2 table-responsive-md">
+        <div class="table-header">
+          <div class="header__item">
+            <span id="name" class="filter__link">Fee Type</span>
+            <!-- <a id="name" class="filter__link" href=""></a> -->
+          </div>
+          <div class="header__item">
+            <span id="wins" class="filter__link filter__link--number" href="">Amount</span>
+          </div>
+          <div class="header__item d-flex justify-content-between">
+            <a id="draws" class="filter__link filter__link--number d-block pl-0" href="">Date</a>
+          </div>
+          <div class="header__item d-flex justify-content-between">
+            <a id="draws" class="filter__link filter__link--number d-block pl-0" href="">download</a>
+          </div>
+        </div>
+        <div class="table-content">
+          <div class="table-row">
+            <div class="table-data">Completion Permit Fee</div>
+            <div class="table-data">{{obj?.permitFee}}</div>
+            <div class="table-data">{{ paymentHistoryDetails?.permitFeeDate?.split('T')[0] || '-' }}</div>
+            <div class="table-data">
+              <span *ngIf="paymentHistoryDetails?.permitFeeDate!=null" (click)="getPaymentReceiptDownload($event, moduleType)">
+                <mat-icon class="d-block">download</mat-icon>
+              </span>
+            </div>
+          </div>
+          <div class="table-row" *ngIf="paymentHistoryDetails?.recPayConDtm!=null">
+            <div class="table-data"> Completion Plan Fee</div>
+            <div class="table-data">{{obj?.totalPayableAmount || 0 |number}}</div>
+            <div class="table-data">{{paymentHistoryDetails?.recPayConDtm?.split('T')[0] || '-' }}</div>
+            <div class="table-data">
+              <span *ngIf="paymentHistoryDetails?.permitFeeDate!=null" (click)="getPaymentReceiptDownload($event, moduleType=='8'?'9':'2')">
+                <mat-icon class="d-block">download</mat-icon>
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="table custome-table2 table-responsive-md">
+        <div class="table-header">
+          <div>
+          </div>
+          <div class="header__item">
+            <span id="name" class="filter__link">S No.</span>
+          </div>
+          <div class="header__item">
+            <span id="wins" class="filter__link filter__link--number">Fee Type</span>
+          </div>
+          <div class="header__item">
+            <span id="draws" class="filter__link filter__link--number">Old Amount</span>
+          </div>
+          <!-- <div class="header__item d-flex justify-content-between">
+            <a id="draws" class="filter__link filter__link--number d-block pl-0" href="">Modified Amount</a>
+          </div> -->
+        </div>
+        <div class="table-content">
+          <div class="table-row">
+            <div class="table-data">1</div>
+            <div class="table-data">Admin IT Charge</div>
+            <div class="table-data">{{obj?.adminItCharges|| 0}}</div>
+            <!-- <div class="table-data">{{obj?.adminItChargesMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">2</div>
+            <div class="table-data">Labour CESS Charge</div>
+            <div class="table-data">{{obj?.cessCharge|| 0}}</div>
+            <!-- <div class="table-data">{{obj?.cessChargeMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">3</div>
+            <div class="table-data">Area beyond sanction but within permissible limit</div>
+            <div class="table-data">{{obj?.sanctionWithinPermissibleLimit || 0}}</div>
+            <!-- <div class="table-data">{{obj?.sanctionWithinPermissibleLimitMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">4</div>
+            <div class="table-data">Pre-occupancy Charges </div>
+            <div class="table-data">{{obj?.preOccupancyCharge || 0}}</div>
+            <!-- <div class="table-data">{{obj?.preOccupancyChargeMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">5</div>
+            <div class="table-data">Infringement of Set Back (in cm)</div>
+            <div class="table-data">{{obj?.infringementSetback || 0}}</div>
+            <!-- <div class="table-data">{{obj?.infringementSetbackMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">6</div>
+            <div class="table-data">Deviation of areas of various component</div>
+            <div class="table-data">{{obj?.areaDeviationComponent || 0}} </div>
+            <!-- <div class="table-data">{{obj?.areaDeviationComponentMcd || 0}} </div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">7</div>
+            <div class="table-data">Deviation of height</div>
+            <div class="table-data">{{obj?.deviationHeight || 0}}</div>
+            <!-- <div class="table-data">{{obj?.deviationHeightMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">8</div>
+            <div class="table-data">Deviation of width & length</div>
+            <div class="table-data">{{obj?.deviationWidthLength || 0}}</div>
+            <!-- <div class="table-data">{{obj?.deviationWidthLength || 0}}</div> -->
+          </div>
+          <div class="table-row ">
+            <div class="table-data">9</div>
+            <div class="table-data">Increase in size of canopy</div>
+            <div class="table-data">{{obj?.increasedSizeCanopy || 0}}</div>
+            <!-- <div class="table-data">{{obj?.increasedSizeCanopyMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">10</div>
+            <div class="table-data">End Walls Upto 0.9 Meter in width in terrace type construction</div>
+            <div class="table-data">{{obj?.terraceTypeConstruction || 0}}</div>
+            <!-- <div class="table-data">{{obj?.terraceTypeConstructionMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">11</div>
+            <div class="table-data">Enclosing of front balcony by Jali Wall</div>
+            <div class="table-data">{{obj?.jaliWallBalcony || 0}} </div>
+            <!-- <div class="table-data">{{obj?.jaliWallBalconyMcd || 0}} </div> -->
+          </div>
+          <div class="table-row ">
+            <div class="table-data">12</div>
+            <div class="table-data">Toilet on Terce</div>
+            <div class="table-data">{{obj?.toiletOnTerrece || 0}}</div>
+            <!-- <div class="table-data">{{obj?.toiletOnTerreceMcd || 0}}</div> -->
+          </div>
+          <div class="table-row ">
+            <div class="table-data">13</div>
+            <div class="table-data">Plinth steps in set-back portion</div>
+            <div class="table-data">{{obj?.plinthSetbackPortion || 0}}</div>
+            <!-- <div class="table-data">{{obj?.plinthSetbackPortionMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">14</div>
+            <div class="table-data">Partition walls provided without sanction</div>
+            <div class="table-data">{{obj?.partitionWallsWithoutSanction || 0}}</div>
+            <!-- <div class="table-data">{{obj?.partitionWallsWithoutSanctionMcd || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">15</div>
+            <div class="table-data">Extra slab in mumty constructed without sanction</div>
+            <div class="table-data">{{obj?.extraSlabWithoutSanction || 0}}</div>
+            <!-- <div class="table-data">{{obj?.extraSlabWithoutSanction || 0}}</div> -->
+          </div>
+          <div class="table-row">
+            <div class="table-data">16</div>
+            <div class="table-data">Compounding Charges</div>
+            <div class="table-data">{{obj?.compoundingCharge || 0}}</div>
+            <!-- <div class="table-data">{{obj?.parkingChargeMcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges1">
+            <div class="table-data">17</div>
+            <div class="table-data">Other Charges 1</div>
+            <div class="table-data">{{obj?.otherCharges1 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges1Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges2">
+            <div class="table-data">18</div>
+            <div class="table-data">Other Charges 2</div>
+            <div class="table-data">{{obj?.otherCharges2 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges2Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges3">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 3</div>
+            <div class="table-data">{{obj?.otherCharges3 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges3Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges4">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 4</div>
+            <div class="table-data">{{obj?.otherCharges4 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges4Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges5">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 5</div>
+            <div class="table-data">{{obj?.otherCharges5 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges5Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges6">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 6</div>
+            <div class="table-data">{{obj?.otherCharges6 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges6Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges7">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 7</div>
+            <div class="table-data">{{obj?.otherCharges7 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges7Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges8">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 8</div>
+            <div class="table-data">{{obj?.otherCharges8 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges8Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges9">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 9</div>
+            <div class="table-data">{{obj?.otherCharges9 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges9Mcd || 0}}</div> -->
+          </div>
+          <div class="table-row" *ngIf="obj?.otherCharges10">
+            <div class="table-data">19</div>
+            <div class="table-data">Other Charges 10</div>
+            <div class="table-data">{{obj?.otherCharges10 || 0}}</div>
+            <!-- <div class="table-data">{{obj?.otherCharges10Mcd || 0}}</div> -->
+          </div>
+          
+          <div class="table-row bold">
+            <div class="table-data">Total Amount</div>
+            <div class="table-data"></div>
+            
+            <div class="table-data">{{obj?.totalAmountPayable || 0 |number}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+</div>
+
+<!-- payment receipt genrate function -->
+<div style="display: none;">
+  <div class="container">
+    <h2 class="text-center heading">Product detailed list</h2>
+    <table style="width:50%;font-size:9px;" class="table custome-table2 table-responsive" id="info-table">
+      <tr class="content border border-dark">
+        <td>
+          Building Plan Request ID: &nbsp;&nbsp;
+          {{ getJSON() }}
+        </td>
+        <td></td>
+      </tr>
+    </table>
+    <table style="font-size:9px;" class="table custome-table2 table-responsive" id="product-table">
+      <tr class="content border border-dark">
+        <th>PAYEE DETAILS</th>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>Payment Details</td>
+      </tr>
+    </table>
+    <table style="width:100%;" class="table custome-table2 table-responsive" id="number-table">
+      <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Delhi Jal Board Charges
+        </td>
+
+      </tr>
+      <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          Labour Department Charges
+        </td>
+      </tr>
+      <tr *ngIf="FEE_TYPE=='1'" class="content border border-dark">
+        <td style="font-size:9px">
+          Municipal Corporation Charges
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div><button (click)="downloadAsPDF()">Export To PDF</button></div>
+  <br />
+  <br />
+  <br />
+  <div><button (click)="fileDownloads()">Download</button></div>
+</div>

@@ -1,0 +1,2408 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+  <p class="ml-4 mt-2">Loading...</p>
+</div>
+
+<div *ngIf="dfsNocDetails == null && !spinerLoader">
+  <h1 class="noData">No data found!</h1>
+</div>
+
+<div
+  *ngIf="dfsNocDetails !== null && !spinerLoader"
+  class="container dfs-finalSubmit-view"
+>
+  <div class="row align-items-center">
+    <div class="col-md-6 col-12">
+      <h1 class="">
+        Status:
+        <span [ngSwitch]="getNocStatus && getNocStatus?.statusOfNoc">
+          <span *ngSwitchCase="'R'">Rejected</span>
+          <span *ngSwitchCase="'P'">Pending</span>
+          <span *ngSwitchCase="'A'">Approved</span>
+          <span *ngSwitchCase="null">Submitted</span>
+          <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+          <span *ngSwitchDefault>Not Submitted</span>
+        </span>
+      </h1>
+    </div>
+    <div class="col-md-6 col-12 text-md-end">
+      <h1>Request ID:- {{ requestId }}</h1>
+    </div>
+  </div>
+
+  <!--<mat-tab-group class="custome-main-tabs ">-->
+
+  <!--<mat-tab label="NOC Form Part 1"> -->
+
+  <div class="row mb-5">
+    <h4
+      class="p-1"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Disclaimer: Check list according to DFS Act 2007, rules 2010 and NBC (part
+      IV)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Division</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{
+              dfsNocDetails.divison
+                ? divisionValues[dfsNocDetails.divison - 1]
+                : "NA"
+            }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Type of Occupancy (As per clause 1.4.75 of UBBL 2016)</mat-label
+        >
+        <input
+          matInput
+          placeholder="Type of Occupancy (As per clause 1.4.75 of UBBL 2016)"
+          type="text"
+          [value]="
+            dfsNocDetails.typeOfOccupancy ? dfsNocDetails.typeOfOccupancy : 'NA'
+          "
+          [disabled]="true"
+          appUppercaseInput
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Height of the building (In meters)</mat-label>
+        <input
+          matInput
+          placeholder="Height of the building (In meters)"
+          type="number"
+          [value]="dfsNocDetails.buildingHt ? dfsNocDetails.buildingHt : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of floors</mat-label>
+        <input
+          matInput
+          placeholder="Number of floors"
+          type="number"
+          [value]="
+            dfsNocDetails.numberOfFloors ? dfsNocDetails.numberOfFloors : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Covered area at ground floor (In Sq mt.)</mat-label>
+        <input
+          matInput
+          placeholder="Covered area at ground floor (In Sq mt.)"
+          type="number"
+          [value]="
+            dfsNocDetails.coveredAreaAtGroundFloor
+              ? dfsNocDetails.coveredAreaAtGroundFloor
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Typical floor area (In Sq mt.)</mat-label>
+        <input
+          matInput
+          placeholder="Typical floor area (In Sq mt.)"
+          type="number"
+          [value]="dfsNocDetails.floorArea ? dfsNocDetails.floorArea : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of basement</mat-label>
+        <input
+          matInput
+          placeholder="No. of basement"
+          type="number"
+          [value]="
+            dfsNocDetails.numberOfBasement
+              ? dfsNocDetails.numberOfBasement
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basement floor area (In Sq mt.)</mat-label>
+        <input
+          matInput
+          placeholder="Basement floor area (In Sq mt.)"
+          type="number"
+          [value]="
+            dfsNocDetails.basementFloorAreaIfAny
+              ? dfsNocDetails.basementFloorAreaIfAny
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Total covered area on all floor (including stilt and basements) (In
+          Sq mt.)</mat-label
+        >
+        <input
+          matInput
+          placeholder="Total covered area on all floor (including stilt and basements) (In Sq mt.)"
+          type="number"
+          [value]="
+            dfsNocDetails.totalCoveredAreaInDFS
+              ? dfsNocDetails.totalCoveredAreaInDFS
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-1"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Access to building (As per clause 8.2/7.13.3 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Road width (In meter)</mat-label>
+        <input
+          matInput
+          placeholder="Road width (In meter)"
+          type="number"
+          [value]="dfsNocDetails.roadWidth ? dfsNocDetails.roadWidth : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Gate width (In meter)</mat-label>
+        <input
+          matInput
+          placeholder="Gate width (In meter)"
+          type="number"
+          [value]="dfsNocDetails.gateWidth ? dfsNocDetails.gateWidth : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Width of Internal Road (In meter)</mat-label>
+        <input
+          matInput
+          placeholder="Width of Internal Road (In meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.internalRoadWidth
+              ? dfsNocDetails.internalRoadWidth
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Distance of the internal road from building line (In
+          meter)</mat-label
+        >
+        <input
+          matInput
+          placeholder="Distance of the internal road from building line (In meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.buildingLineDistance
+              ? dfsNocDetails.buildingLineDistance
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.accessRemarks ? dfsNocDetails.accessRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-1"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Number, width, type & arrangement of exits(As per clause 7.8 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Travel distance (In meter)</mat-label>
+        <input
+          matInput
+          placeholder="Travel distance (In meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.travelDistance ? dfsNocDetails.travelDistance : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Dead end travel distance (In meter)</mat-label>
+        <input
+          matInput
+          placeholder="Dead end travel distance (In meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.deadTravelDistance
+              ? dfsNocDetails.deadTravelDistance
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+
+    <h4
+      class="p-1 mt-1"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      No of Staircases (As per clause 7.10.1 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Upper Floors</mat-label>
+        <input
+          matInput
+          placeholder="Upper Floors"
+          type="number"
+          [value]="
+            dfsNocDetails.upperFloorStaicase
+              ? dfsNocDetails.upperFloorStaicase
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basements</mat-label>
+        <input
+          matInput
+          placeholder="Basements"
+          type="number"
+          [value]="
+            dfsNocDetails.basementStaircase
+              ? dfsNocDetails.basementStaircase
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-1"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Width of staircase (As per clause 8.4.3 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Upper floor (In meter)</mat-label>
+        <input
+          matInput
+          placeholder="Upper floor (In meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.widthOfUpperFloorStaircase
+              ? dfsNocDetails.widthOfUpperFloorStaircase
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basement (In meter)</mat-label>
+        <input
+          matInput
+          placeholder="Basement (In meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.widthOfBasementsStaircase
+              ? dfsNocDetails.widthOfBasementsStaircase
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <div class="custom-radio-style mb-4">
+        <mat-label
+          >Provision of Staircase (As per clause 7.11 of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.provisionOfStaircase === 'Y'"
+            [value]="'YES'"
+            [checked]="dfsNocDetails?.provisionOfStaircase === 'Y'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.provisionOfStaircase === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Fire Tower (As per clause 1.4.46 /9.3.13 of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.fireTower === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.fireTower === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >No. of continuous staircases to terrace. (As per clause 7.11(m) of
+          UBBL 2016)</mat-label
+        >
+        <input
+          matInput
+          placeholder="No. of continuous staircases to terrace. (As per clause 7.11(m) of UBBL 2016)"
+          type="number"
+          [value]="
+            dfsNocDetails.noOfStairCaseToTerrace
+              ? dfsNocDetails.noOfStairCaseToTerrace
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Ramp if any(width in meter) (As per clause 8.4.7 of UBBL
+          2016)</mat-label
+        >
+        <input
+          matInput
+          placeholder="Ramp if any(width in meter) (As per clause 8.4.7 of UBBL 2016)"
+          type="number"
+          [value]="dfsNocDetails.ramp ? dfsNocDetails.ramp : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-1"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Protection of Exits (As per clause 7.5 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <div class="custom-radio-style mb-4">
+        <mat-label
+          >Fire Check door. (As per clause 8.4.5 (c)of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireCheckDoorProtectionExits === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireCheckDoorProtectionExits === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Pressurization. (As per clause 9.3.2 of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isPressurizationProtectionExits === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isPressurizationProtectionExits === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL
+          2016)</mat-label
+        >
+        <input
+          matInput
+          placeholder="Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL 2016)"
+          type="number"
+          [value]="
+            dfsNocDetails.widthOfCorridor ? dfsNocDetails.widthOfCorridor : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Door Size (Width In meter) (As per clause 7.12/7.23of UBBL
+          2016)</mat-label
+        >
+        <input
+          matInput
+          placeholder="Door Size (In meter) (As per clause 7.12/7.23of UBBL 2016)"
+          type="number"
+          [value]="dfsNocDetails.doorWidth ? dfsNocDetails.doorWidth : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Door Size (Length In meter) (As per clause 7.12/7.23of UBBL
+          2016)</mat-label
+        >
+        <input
+          matInput
+          placeholder="Door Size (In meter) (As per clause 7.12/7.23of UBBL 2016)"
+          type="number"
+          [value]="dfsNocDetails.doorLength ? dfsNocDetails.doorLength : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.exitsRemarks ? dfsNocDetails.exitsRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!--</mat-tab>-->
+
+  <!-- <mat-tab label="NOC Form Part 2">-->
+
+  <div class="row mb-5">
+    <h4
+      class="p-1"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Compartmentation(As per clause 8.4.6 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Compartment size (Area in Sq mt.)</mat-label>
+        <input
+          matInput
+          placeholder="Compartment size (Area in Sq mt.)"
+          type="number"
+          [value]="
+            dfsNocDetails.compartmentLength
+              ? dfsNocDetails.compartmentLength
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of fire compartments at upper floor</mat-label>
+        <input
+          matInput
+          placeholder="No of fire compartments at upper floor"
+          type="number"
+          [value]="
+            dfsNocDetails.compartmentsAtUpperLevel
+              ? dfsNocDetails.compartmentsAtUpperLevel
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of fire compartments at Basement Level</mat-label>
+        <input
+          matInput
+          placeholder="No of fire compartments at Basement Level"
+          type="number"
+          [value]="
+            dfsNocDetails.compartmentsAtBasementLevel
+              ? dfsNocDetails.compartmentsAtBasementLevel
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Type of Compartmentation
+    </h4>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>By Fire resisting wall of 02 hrs rating</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.compartmentFireWall === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.compartmentFireWall === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>By Fire curtain of 02 hrs rating</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-3">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireCurtainRating === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireCurtainRating === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>By water curtain</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.waterCurtain === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.waterCurtain === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Dampers</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireDampers === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireDampers === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire check door</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireCheckDoorCompartment === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.isFireCheckDoorCompartment === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.compartmentRemarks
+              ? dfsNocDetails.compartmentRemarks
+              : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Smoke Management System
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Mechanical / Natural</mat-label>
+        <input
+          matInput
+          placeholder="Mechanical / Natural"
+          type="text"
+          [value]="
+            dfsNocDetails.mechanicalNaturalVentilation
+              ? dfsNocDetails.mechanicalNaturalVentilation
+              : 'NA'
+          "
+          [disabled]="true"
+          appUppercaseInput
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Basement air changes (12 ACPH)</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.basementsAirChanges === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.basementsAirChanges === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Upper floors air changes (12 ACPH)</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.upperFloorsAirChange === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.upperFloorsAirChange === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fresh air supply at bottom level</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.freshAir === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.freshAir === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Exhaust air discharge at ceiling level</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.exhaustAirDischargeCeilingLevel === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.exhaustAirDischargeCeilingLevel === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Provision of fresh air cut outs</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.locOfFreshAir === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.locOfFreshAir === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Provision of exhaust air cut outs</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.exhaustAirCutOuts === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.exhaustAirCutOuts === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Ventilation calculations</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.ventilationOfFreshAir === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.ventilationOfFreshAir === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.smokeRemarks ? dfsNocDetails.smokeRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Fire Extinguishers As per clause 9.3.9 of UBBL 2016& (IS 2190)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total numbers on each floor</mat-label>
+        <input
+          matInput
+          placeholder="Total numbers on each floor"
+          type="number"
+          [value]="
+            dfsNocDetails.totalNoFireExtinguishersEachFloor
+              ? dfsNocDetails.totalNoFireExtinguishersEachFloor
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.fireExtinguishersRemarks
+              ? dfsNocDetails.fireExtinguishersRemarks
+              : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      First-aid hose reels As per clause 9.3.9 of UBBL 2016
+    </h4>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Location near stairs</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.firstAidlocation === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.firstAidlocation === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total no. of each floor</mat-label>
+        <input
+          matInput
+          placeholder="Total no. of each floor"
+          type="number"
+          [value]="
+            dfsNocDetails.firstAidNoOnFloor
+              ? dfsNocDetails.firstAidNoOnFloor
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.firstAidRemarks ? dfsNocDetails.firstAidRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Automatic fire detection and alarming system As per clause 9.3.9 of UBBL
+      2016& (IS 2189)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Type of detectors</mat-label>
+        <input
+          matInput
+          placeholder="Type of detectors"
+          type="text"
+          [value]="
+            dfsNocDetails.typeOfDetectors ? dfsNocDetails.typeOfDetectors : 'NA'
+          "
+          [disabled]="true"
+          appUppercaseInput
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6"></div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Detector above false ceiling</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.falseCeiling === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.falseCeiling === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Provision of detectors in duct, shaft etc.</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.provisionOfDetectorsInDuct === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.provisionOfDetectorsInDuct === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.fireDetectionRemarks
+              ? dfsNocDetails.fireDetectionRemarks
+              : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Manually operated electric fire alarm(MOEFA) (As per clause 9.3.9 of
+          UBBL 2016)</mat-label
+        ><br />
+        <mat-radio-group [disabled]="true" class="w-100 ml-2">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.electricFireAlarm === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.electricFireAlarm === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Public address system (As per clause 9.3.9 of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.publicAddressSystem === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.publicAddressSystem === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+  </div>
+
+  <!-- </mat-tab>-->
+  <!-- <mat-tab label="NOC Form Part 3">-->
+
+  <div class="row mb-5">
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Automatic sprinkler system(As per clause 9.3.9 of UBBL 2016 & IS 15105)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label
+          >Total no of sprinkler head in one installation (approx.) as per
+          IS-15105</mat-label
+        >
+        <input
+          matInput
+          placeholder="Total no of sprinkler head in one installation (approx.) as per IS-15105"
+          type="number"
+          [value]="
+            dfsNocDetails.numberOfSprinklerHead
+              ? dfsNocDetails.numberOfSprinklerHead
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Basement</mat-label>
+        <input
+          matInput
+          placeholder="Basement"
+          type="number"
+          [value]="
+            dfsNocDetails.basementSprinkler
+              ? dfsNocDetails.basementSprinkler
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Upper floor</mat-label>
+        <input
+          matInput
+          placeholder="Upper floor"
+          type="number"
+          [value]="
+            dfsNocDetails.upperFloorSprinkler
+              ? dfsNocDetails.upperFloorSprinkler
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Sprinkler above false ceiling</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.sprinklerFalseCeiling === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.sprinklerFalseCeiling === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Calculation as per IS 15105</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.calculation === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.calculation === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Service Inlet</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.sprinklerfireServicesInlet === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.sprinklerfireServicesInlet === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Internal hydrants (As per clause IS 3844)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Size of riser/down comer (in mm)</mat-label>
+        <input
+          matInput
+          placeholder="Size of riser/down comer (in mm)"
+          type="number"
+          [value]="dfsNocDetails.sizeOfRiser ? dfsNocDetails.sizeOfRiser : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of hydrants per floor</mat-label>
+        <input
+          matInput
+          placeholder="Number of hydrants per floor"
+          type="number"
+          [value]="
+            dfsNocDetails.noOfHydrantsPerFloor
+              ? dfsNocDetails.noOfHydrantsPerFloor
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Location near to staircase</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.staircaseLocation === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.staircaseLocation === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Hose boxes near each landing valve</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.hoseBoxesNearLandingValve === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.hoseBoxesNearLandingValve === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Service Inlet</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.internalHydrantfireServicesInlet === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.internalHydrantfireServicesInlet === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.internalHydrantsRemarks
+              ? dfsNocDetails.internalHydrantsRemarks
+              : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Yard hydrants as per IS 13039
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Total no of yard hydrants</mat-label>
+        <input
+          matInput
+          placeholder="Total no of yard hydrants"
+          type="number"
+          [value]="
+            dfsNocDetails.noOfYardHydrantsPerFloor
+              ? dfsNocDetails.noOfYardHydrantsPerFloor
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of hose box</mat-label>
+        <input
+          matInput
+          placeholder="Number of hose box"
+          type="number"
+          [value]="
+            dfsNocDetails.distbetweenHydrants
+              ? dfsNocDetails.distbetweenHydrants
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Distance between two yard hydrants (in meter)</mat-label>
+        <input
+          matInput
+          placeholder="Distance between two yard hydrants (in meter)"
+          type="number"
+          [value]="dfsNocDetails.hoseBox ? dfsNocDetails.hoseBox : 'NA'"
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.yardHydrantsRemarks
+              ? dfsNocDetails.yardHydrantsRemarks
+              : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Pumping Arrangements (As per clause 9.3.9 of UBBL 2016)
+    </h4>
+    <h4 class="p-1 mt-2" style="font-weight: 500">Ground Level</h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Location of pump room</mat-label>
+        <input
+          matInput
+          placeholder="Location of pump room"
+          type="text"
+          [value]="
+            dfsNocDetails.locationOfPumpRoom
+              ? dfsNocDetails.locationOfPumpRoom
+              : 'NA'
+          "
+          [disabled]="true"
+          appUppercaseInput
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Discharge of main pump (liter per minute)</mat-label>
+        <input
+          matInput
+          placeholder="Discharge of main pump (liter per minute)"
+          type="number"
+          [value]="
+            dfsNocDetails.dischargeOfGroundLevelPump
+              ? dfsNocDetails.dischargeOfGroundLevelPump
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Head of main pump (in meter)</mat-label>
+        <input
+          matInput
+          placeholder="Head of main pump (in meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.headOfGroundLevelPMainPump
+              ? dfsNocDetails.headOfGroundLevelPMainPump
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of main pumps</mat-label>
+        <input
+          matInput
+          placeholder="Number of main pumps"
+          type="number"
+          [value]="
+            dfsNocDetails.noOfMainPump ? dfsNocDetails.noOfMainPump : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Jockey pump output (LPM)</mat-label>
+        <input
+          matInput
+          placeholder="Jockey pump output (LPM)"
+          type="number"
+          [value]="
+            dfsNocDetails.jockeyPumpOutput
+              ? dfsNocDetails.jockeyPumpOutput
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Jockey pump head (in meter)</mat-label>
+        <input
+          matInput
+          placeholder="Jockey pump head (in meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.jockeyPumpHead ? dfsNocDetails.jockeyPumpHead : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Number of Jockey Pumps</mat-label>
+        <input
+          matInput
+          placeholder="Number of Jockey Pumps"
+          type="number"
+          [value]="
+            dfsNocDetails.numberOfJockeyPumps
+              ? dfsNocDetails.numberOfJockeyPumps
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Standby pump output(LPM)</mat-label>
+        <input
+          matInput
+          placeholder="Standby pump output(LPM)"
+          type="number"
+          [value]="
+            dfsNocDetails.standbyPumpOutput
+              ? dfsNocDetails.standbyPumpOutput
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Standby pump head (in meter)</mat-label>
+        <input
+          matInput
+          placeholder="Standby pump head (in meter)"
+          type="number"
+          [value]="
+            dfsNocDetails.standbyPumpHead ? dfsNocDetails.standbyPumpHead : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Direct access to pump house from ground level</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.pumpHouseAccess === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.pumpHouseAccess === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <h4 class="p-1 mt-2" style="font-weight: 500">Terrace level</h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Discharge of pump(LPM)</mat-label>
+        <input
+          matInput
+          placeholder="Discharge of pump(LPM)"
+          type="number"
+          [value]="
+            dfsNocDetails.dischargeOfTerraceLevelPump
+              ? dfsNocDetails.dischargeOfTerraceLevelPump
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Head of the pump</mat-label>
+        <input
+          matInput
+          placeholder="Head of the pump"
+          type="number"
+          [value]="
+            dfsNocDetails.headTerraceLevelPump
+              ? dfsNocDetails.headTerraceLevelPump
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.pumpingRemarks ? dfsNocDetails.pumpingRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- </mat-tab>-->
+  <!--<mat-tab label="NOC Form Part 4">-->
+
+  <div class="row mb-5">
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Captive water storage for firefighting (As per clause 9.3.9of UBBL 2016&
+      IS 15105)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Location of underground tank</mat-label>
+        <input
+          matInput
+          placeholder="Location of underground tank"
+          type="text"
+          [value]="
+            dfsNocDetails.locationOfUndergroundTank
+              ? dfsNocDetails.locationOfUndergroundTank
+              : 'NA'
+          "
+          [disabled]="true"
+          appUppercaseInput
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Underground tank capacity (In Liters)</mat-label>
+        <input
+          matInput
+          placeholder="Underground tank capacity (In Liters)"
+          type="number"
+          [value]="
+            dfsNocDetails.undergroundTankCapacity
+              ? dfsNocDetails.undergroundTankCapacity
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Draw off Connection</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.drawOffConnection === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.drawOffConnection === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Fire Service Inlet</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.fireServiceInlet === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.fireServiceInlet === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Access to tank</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.accessToTank === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.accessToTank === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Overhead tank capacity (In Liters)</mat-label>
+        <input
+          matInput
+          placeholder="Overhead tank capacity (In Liters)"
+          type="number"
+          [value]="
+            dfsNocDetails.overheadTankCapacity
+              ? dfsNocDetails.overheadTankCapacity
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Ladder for inspection</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-2">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.ladderForInspection === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.ladderForInspection === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6"></div>
+    <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Cross section drawing of tanks</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.crossSectionDrawingTank === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.crossSectionDrawingTank === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.buildingHt ? dfsNocDetails.waterStorageRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Exit Signage (As per clause 7.11 (r) of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.exitSignage === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.exitSignage === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Provision of lifts (As per clause 8.4.4/9.3.3 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of passenger lifts</mat-label>
+        <input
+          matInput
+          placeholder="No of passenger lifts"
+          type="number"
+          [value]="
+            dfsNocDetails.noOfPassengerLifts
+              ? dfsNocDetails.noOfPassengerLifts
+              : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No of car lifts</mat-label>
+        <input
+          matInput
+          placeholder="No of car lifts"
+          type="number"
+          [value]="
+            dfsNocDetails.noOfCarLifts ? dfsNocDetails.noOfCarLifts : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>No. of fire lifts</mat-label>
+        <input
+          matInput
+          placeholder="No. of fire lifts"
+          type="number"
+          [value]="
+            dfsNocDetails.noOfFireLifts ? dfsNocDetails.noOfFireLifts : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Firemans grounding switch</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-1">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.firemenLiftSwich === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.firemenLiftSwich === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Pressurization of lift shaft. (As per clause 8.4.4 m of UBBL
+          2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.pressurizationOfLiftShaft === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.pressurizationOfLiftShaft === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Pressurization of lift lobby. (As per clause 8.4.4 m of UBBL
+          2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.pressurizationOfLiftLobby === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.pressurizationOfLiftLobby === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.provisonRemarks ? dfsNocDetails.provisonRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Standby power supply (As per clause 8.5.3 of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.powerSupply === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.powerSupply === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Refuge Area (As per clause 9.3.6/ 9.3.7 of UBBL 2016)
+    </h4>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Levels or floors</mat-label>
+        <input
+          matInput
+          placeholder="Levels or floors"
+          type="text"
+          [value]="dfsNocDetails.levelFloor ? dfsNocDetails.levelFloor : 'NA'"
+          [disabled]="true"
+          appUppercaseInput
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Area at each Level (In sq mt.)</mat-label>
+        <input
+          matInput
+          placeholder="Area at each Level (In sq mt.)"
+          type="number"
+          [value]="
+            dfsNocDetails.areaAtEachLevel ? dfsNocDetails.areaAtEachLevel : 'NA'
+          "
+          [disabled]="true"
+        />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Direct access to nearest staircase</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.directAccessToStaircase === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.directAccessToStaircase === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Fire check floor (As per clause 9.3.8 of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.fireCheckFloor === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.fireCheckFloor === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.refugeRemarks ? dfsNocDetails.refugeRemarks : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Fire control room ( 9.3.10/ 9.3.14 of UBBL 2016)
+    </h4>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label>Location near main entrance at ground floor</mat-label>
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.proposedLocationOfControl === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.proposedLocationOfControl === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="custom-radio-style mb-3">
+        <mat-label
+          >Provision of fire safety officer (9.3.14 of UBBL 2016)</mat-label
+        >
+        <mat-radio-group [disabled]="true" class="w-100 ml-4">
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.provisionOfFireSafetyOfficer === 'Y'"
+            [value]="'YES'"
+            >Yes</mat-radio-button
+          >
+          <mat-radio-button
+            class="mt-3"
+            [checked]="dfsNocDetails?.provisionOfFireSafetyOfficer === 'N'"
+            [value]="'NO'"
+            >No</mat-radio-button
+          >
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.controlRoomRemarks
+              ? dfsNocDetails.controlRoomRemarks
+              : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+    <div class="col-md-6 mt-2"></div>
+    <div class="col-md-6 mt-2">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label
+          >Special fire protection systems for protection of special risks, if
+          any (special risks-transformer, electrical panel, petroleum products,
+          boiler room etc.)</mat-label
+        >
+        <textarea
+          matInput
+          autosize
+          [value]="
+            dfsNocDetails.fireProtectionSystems
+              ? dfsNocDetails.fireProtectionSystems
+              : 'NA'
+          "
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- </mat-tab>-->
+
+  <!--<mat-tab label="NOC Form Part 5">-->
+
+  <div class="row mb-5">
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Drawing/document for Fire NOC (dwg/pdf) :
+    </h4>
+    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Division</mat-label>
+        <select matNativeControl [disabled]="true">
+          <option>
+            {{ dfsNocDetails.ownerShipProofDocContentType }}
+          </option>
+        </select>
+      </mat-form-field>
+    </div>
+    <ng-container *ngFor="let drawfile of dfsNocDetails.fileList; index as i">
+      <div class="col-md-6 d-flex">
+        <mat-form-field appearance="fill" class="w-100 col-9">
+          <mat-label>File Name</mat-label>
+          <input
+            matInput
+            placeholder="File Name"
+            [value]="drawfile.docFileName"
+            [disabled]="true"
+          />
+        </mat-form-field>
+        <a
+          class="col-2"
+          (click)="
+            downloadFile(drawfile.docFileName, drawfile.docByteStream, 'pdf')
+          "
+        >
+          <button class="btn btn-primary ms-2 download">
+            <mat-icon class="">download</mat-icon>
+          </button>
+        </a>
+      </div>
+    </ng-container>
+
+    <!-- <div class="col-xl-3 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                           <mat-form-field appearance="fill" class="w-100">
+                             <input matInput placeholder="Document name" maxlength="100" [value]="(dfsNocDetails.buildingHt) ? dfsNocDetails.buildingHt : 'NA'"  [disabled]="true"     "noOfCarLifts" appUppercaseInput >
+                           </mat-form-field>
+                         </div>
+                         <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-4">
+                           <div class="input-group custom-upload-file-button">
+                             <label class="input-group-text" for="degreeCertificate">Upload File</label>
+                             <input type="file" class="form-control" id="degreeCertificate">
+                           </div>
+                         </div>
+                        -->
+    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <mat-form-field appearance="fill" class="custome-textArea w-100">
+        <mat-label>Remarks (if any)</mat-label>
+        <textarea
+          matInput
+          autosize
+          [value]="dfsNocDetails.remarks ? dfsNocDetails.remarks : 'NA'"
+          [disabled]="true"
+          maxlength="500"
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <h4
+      class="p-1 mt-2"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Address of the Competent authority
+    </h4>
+    <span>
+      Chief Fire Officers <br />
+      Delhi Fire Services <br />
+      Barakhamba Rd, New Super Bazar, Block M <br />
+      Connaught Place, New Delhi, Delhi 110001 <br />
+      Phone:011 2341 4444 <br />
+      Email Id - Dohqfpw.dlfire@nic.in <br />
+    </span>
+
+    <h4
+      class="p-1 mt-3"
+      style="
+        background-color: lightgrey;
+        border: 1px solid grey;
+        font-weight: 500;
+      "
+    >
+      Declaration
+    </h4>
+    <div>
+      <mat-checkbox
+        [checked]="true || dfsNocDetails?.declaration1 === 'Y'"
+        [disabled]="true"
+        >That the aforesaid building has been planned and designed strictly as
+        per the provisions of the unified building bye law -2016.</mat-checkbox
+      >
+      <mat-checkbox
+        class="mt-3"
+        [checked]="true || dfsNocDetails?.declaration2 === 'Y'"
+        [disabled]="true"
+        >That fire and life safety provision in the aforesaid building have been
+        planned as per the provisions of unified building bye law 2016/ national
+        building code of India 2005 and relevant code of
+        standards.</mat-checkbox
+      >
+    </div>
+  </div>
+
+  <!-- </mat-tab>-->
+
+  <!-- </mat-tab-group>-->
+  <div class="row">
+    <div class="col-sm-12 mt-3 mb-5 text-center">
+      <button
+        *ngIf="hideBackBtn"
+        (click)="backToPrevious()"
+        mat-raised-button
+        color="primary"
+        type="button"
+        class="me-3"
+      >
+        Back
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- <div  class="container dmrc-finalSubmit-view">
+     <div class="row align-items-center">
+         <div class="col-lg-6 col-12">
+             <h1 class="">Status: {{status}}</h1>
+         </div>
+         <div class="col-lg-6 col-12 text-lg-end">
+             <h1>Request ID:- </h1>
+         </div>
+     </div>
+     <h3 class="font-weight-bold">Fire Service NOC Form</h3>
+     <hr>
+     <div class="row mb-5">
+         <div class="col-md-12 mt-2">
+             <h3>Enter Plot Details(Details of Geo Coordinate)</h3>
+             </div>
+         <div class="col-md-6 mt-3">
+             <mat-form-field appearance="fill" class="w-100" >
+                 <mat-label>Division</mat-label>
+                  <select matNativeControl > -->
+<!-- <option>{{(departmentDmrcDetails.district) ? departmentDmrcDetails.district : 'NA'}}</option> -->
+<!-- </select>
+             </mat-form-field>
+         </div> 
+         <div class="col-md-6">
+             <mat-form-field appearance="fill" class="w-100" >
+                 <mat-label>Type of Occupancy (As per clause 1.4.75 of UBBL 2016)</mat-label>
+                 <input matInput placeholder="Longitude">
+             </mat-form-field>
+         </div> 
+         </div> -->

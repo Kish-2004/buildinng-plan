@@ -1,0 +1,729 @@
+<div class="saral-part-1-view user-custome-tabs container customeForms">
+    <h3 class="heading-title">Owners Details</h3>
+
+  <div class="ml-2" *ngIf="ownerTempview?.individualOwner?.length">
+    <div>
+      <div *ngFor="let employee of ownerTempview?.individualOwner; let i=index">
+        <h4 class="fw-bolder">Individual Owner-{{i+1}}</h4>
+        <div class="row mb-5">
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Name of the owner </mat-label>
+              <input matInput placeholder="Name of the owner" [value]="employee.ownerName|uppercase" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+              <mat-label>Address </mat-label>
+              <textarea matInput placeholder="address" [disabled]="true" [value]="employee.address|uppercase" maxlength="1000"></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>PIN Code </mat-label>
+              <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$" [value]="employee.pinCode" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Landline Number </mat-label>
+              <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Mobile Number </mat-label>
+              <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum" [disabled]="true" maxlength="10">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Email ID </mat-label>
+              <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Alternate Email Id</mat-label>
+              <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12" *ngIf="employee.salutation">
+            <mat-form-field appearance="fill">
+              <mat-label>Salutation</mat-label>
+              <select matNativeControl [disabled]="true">
+                <option>{{employee.salutation || 'Mr.'}}</option>
+              </select>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-8 col-12" *ngFor="let signatory of employee.signatoryFile; index as i">
+            <div class="" *ngIf="signatory">
+              <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{signatory.docContentType}}</h3> -->
+                <div class="w-100">
+                  <div class="input-group custom-upload-file-button">
+                    <span class="font-weight-bold">{{signatory.docFileName}}</span>
+                    <!-- Aman -- End -->
+                  </div>
+                </div>
+                <!-- Aman -- Start -->
+                <a (click)="viewDocument($event, signatory.docUUID, signatory.docContentType)">
+                  <span class="ms-2 cursor-pointer">
+                    <mat-icon class="text-primary">visibility</mat-icon>
+                  </span>
+                </a>
+                <!-- Aman -- End -->
+                <a (click)="downloadFileDocUUIDPdf(signatory.docFileName, signatory.docByteStream, 'pdf')">
+                  <span class="ms-2 download cursor-pointer">
+                    <mat-icon class="text-primary">download</mat-icon>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8 col-12" *ngIf="employee.propertyOwnership">
+            <mat-label>Property Ownership Document</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{employee.propertyOwnership.docContentType}}</h3> -->
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.propertyOwnership.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.propertyOwnership.docUUID, employee.propertyOwnership.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a (click)="downloadFileDocUUIDPdf(employee.propertyOwnership.docContentType, employee.propertyOwnership.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-12" *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+            <mat-label>Photo Id Proof {{i+1}}</mat-label>
+            <div class="" *ngIf="photoProoffile">
+              <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{photoProoffile.docContentType}}</h3> -->
+                <div class="w-100">
+                  <div class="input-group custom-upload-file-button">
+                    <span class="font-weight-bold">{{photoProoffile.docFileName}}</span>
+                    <!-- Aman -- End -->
+                  </div>
+                </div>
+                <!-- Aman -- Start -->
+                <a (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docContentType)">
+                  <span class="ms-2 cursor-pointer">
+                    <mat-icon class="text-primary">visibility</mat-icon>
+                  </span>
+                </a>
+                <!-- Aman -- End -->
+                <a (click)="downloadFileDocUUIDPdf(photoProoffile.docContentType, photoProoffile.docUUID, 'pdf')">
+                  <span class="ms-2 download cursor-pointer">
+                    <mat-icon class="text-primary">download</mat-icon>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-12 mt-1"></div>
+          <div class="col-lg-8 col-12 mt-1" *ngIf="employee.photoUploadDetails">
+            <mat-label>Profile Photo</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{employee.photoUploadDetails.docContentType}}</h3> -->
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.photoUploadDetails.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docContentType, employee.photoUploadDetails.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ml-2" *ngIf="ownerTempview?.privateCompany?.length">
+    <hr>
+    <div>
+      <div *ngFor="let employee of ownerTempview?.privateCompany; let i=index">
+        <h4 class="fw-bolder">Private Limited Company-{{i+1}}</h4>
+        <div class="row mb-5">
+          <div class="col-lg-4 col-md-6 col-12" *ngIf="employee.salutation">
+            <mat-form-field appearance="fill">
+              <mat-label>Salutation</mat-label>
+              <select matNativeControl [disabled]="true">
+                <option>{{employee.salutation || 'Mr.'}}</option>
+              </select>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Name of the owner </mat-label>
+              <input matInput placeholder="Name of the owner" [value]="employee.ownerName|uppercase" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Name of the Company </mat-label>
+              <input matInput placeholder="Name of the owner" [value]="employee.companyName|uppercase" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12" *ngIf="employee.salutation">
+            <mat-form-field appearance="fill">
+              <mat-label>Salutation</mat-label>
+              <select matNativeControl [disabled]="true">
+                <option>{{employee.salutation || 'Mr.'}}</option>
+              </select>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+              <mat-label>Name of Director </mat-label>
+              <textarea matInput placeholder="Name of Director" [disabled]="true" [value]="employee.directorName|uppercase" maxlength="1000"></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+              <mat-label>Name of the Signatory Authority </mat-label>
+              <textarea matInput placeholder="Name of Director" [disabled]="true" [value]="employee.signatureAuthorityName|uppercase" maxlength="1000"></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+              <mat-label>Address </mat-label>
+              <textarea matInput placeholder="Name of Director" [disabled]="true" [value]="employee.address|uppercase" maxlength="1000"></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>PIN Code </mat-label>
+              <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$" [value]="employee.pinCode" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Landline Number </mat-label>
+              <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Mobile Number </mat-label>
+              <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum" [disabled]="true" maxlength="10">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Email ID </mat-label>
+              <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Alternate Email Id</mat-label>
+              <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-8 col-12" *ngIf="employee.signatoryFile">
+            <mat-label>Signatory File</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{employee.signatoryFile.docContentType}}</h3> -->
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.signatoryFile.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.signatoryFile.docUUID, employee.signatoryFile.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a (click)="downloadFileDocUUIDPdf(employee.signatoryFile.docContentType, employee.signatoryFile.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-8 col-12" *ngIf="employee.propertyOwnership">
+            <mat-label>Property Ownership Document</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{employee.propertyOwnership.docContentType}}</h3> -->
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.propertyOwnership.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.propertyOwnership.docUUID, employee.propertyOwnership.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a (click)="downloadFileDocUUIDPdf(employee.propertyOwnership.docContentType, employee.propertyOwnership.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-8 col-12" *ngIf="employee.photoUploadDetails">
+            <mat-label>Profile Photo</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{employee.photoUploadDetails.docContentType}}</h3> -->
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.photoUploadDetails.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docContentType, employee.photoUploadDetails.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-8 col-12" *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+            <div class="" *ngIf="photoProoffile">
+              <mat-label>Photo Id Proof {{i+1}}</mat-label>
+              <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{photoProoffile.docContentType}}</h3>
+                <div class="w-100">
+                  <div class="input-group custom-upload-file-button">
+                    <span class="font-weight-bold">{{photoProoffile.docFileName}}</span>
+                    <!-- Aman -- End -->
+                  </div>
+                </div>
+                <!-- Aman -- Start -->
+                <a (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docContentType)">
+                  <span class="ms-2 cursor-pointer">
+                    <mat-icon class="text-primary">visibility</mat-icon>
+                  </span>
+                </a>
+                <!-- Aman -- End -->
+                <a (click)="downloadFileDocUUIDPdf(photoProoffile.docContentType, photoProoffile.docUUID, 'pdf')">
+                  <span class="ms-2 download cursor-pointer">
+                    <mat-icon class="text-primary">download</mat-icon>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ml-2" *ngIf="ownerTempview?.partnership?.length">
+    <hr>
+    <div>
+      <div *ngFor="let employee of ownerTempview?.partnership; let i=index">
+        <h4 class="fw-bolder">Partnership Company-{{i+1}}</h4>
+        <div class="row mb-5">
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Name of the owner </mat-label>
+              <input matInput placeholder="Name of the owner" [value]="employee.ownerName|uppercase" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+              <mat-label>Address </mat-label>
+              <textarea matInput placeholder="Name of Director" [disabled]="true" [value]="employee.address|uppercase" maxlength="1000"></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>PIN Code </mat-label>
+              <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$" [value]="employee.pinCode" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Landline Number </mat-label>
+              <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Mobile Number </mat-label>
+              <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum" [disabled]="true" maxlength="10">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Email ID </mat-label>
+              <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Alternate Email Id</mat-label>
+              <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId" [disabled]="true">
+            </mat-form-field>
+          </div>
+          <div class="col-lg-8 col-12" *ngIf="employee.signatoryFile">
+            <mat-label>Signatory File</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <h3 class="font-weight-bold" class="me-3 text-nowrap pt-2 w-50">{{employee.signatoryFile.docContentType}}</h3>
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.signatoryFile.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.signatoryFile.docUUID, employee.signatoryFile.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a (click)="downloadFileDocUUIDPdf(employee.signatoryFile.docContentType, employee.signatoryFile.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-8 col-12" *ngIf="employee.propertyOwnership">
+            <mat-label>Property Ownership Document</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                {{employee.propertyOwnership.docContentType}}</h3> -->
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.propertyOwnership.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.propertyOwnership.docUUID, employee.propertyOwnership.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a (click)="downloadFileDocUUIDPdf(employee.propertyOwnership.docContentType, employee.propertyOwnership.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-8 col-12" *ngIf="employee.photoUploadDetails">
+            <mat-label>Profile Photo</mat-label>
+            <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+              <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                {{employee.photoUploadDetails.docContentType}}</h3> -->
+              <div class="w-100">
+                <div class="input-group custom-upload-file-button">
+                  <span class="font-weight-bold">{{employee.photoUploadDetails.docFileName}}</span>
+                  <!-- Aman -- End -->
+                </div>
+              </div>
+              <!-- Aman -- Start -->
+              <a (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docContentType)">
+                <span class="ms-2 cursor-pointer">
+                  <mat-icon class="text-primary">visibility</mat-icon>
+                </span>
+              </a>
+              <!-- Aman -- End -->
+              <a
+                (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docContentType, employee.photoUploadDetails.docUUID, 'pdf')">
+                <span class="ms-2 download cursor-pointer">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-8 col-12" *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+            <div class="" *ngIf="photoProoffile">
+              <mat-label>Photo Id Proof {{i+1}}</mat-label>
+              <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-2 w-50">{{photoProoffile.docContentType}}</h3> -->
+                <div class="w-100">
+                  <div class="input-group custom-upload-file-button">
+                    <span class="font-weight-bold">{{photoProoffile.docFileName}}</span>
+                    <!-- Aman -- End -->
+                  </div>
+                </div>
+                <!-- Aman -- Start -->
+                <a (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docContentType)">
+                  <span class="ms-2 cursor-pointer">
+                    <mat-icon class="text-primary">visibility</mat-icon>
+                  </span>
+                </a>
+                <!-- Aman -- End -->
+                <a (click)="downloadFileDocUUIDPdf(photoProoffile.docContentType, photoProoffile.docUUID, 'pdf')">
+                  <span class="ms-2 download cursor-pointer">
+                    <mat-icon class="text-primary">download</mat-icon>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ml-2" *ngIf="ownerTempview?.otherOwner?.length">
+    <hr>
+    <div>
+      <div *ngFor="let employee of ownerTempview?.otherOwner; let i=index">
+            <h4 class="fw-bolder">Other Owner-{{i+1}}</h4>
+            <div class="row mb-5">
+              <div class="col-lg-4 col-md-6 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Name of the owner </mat-label>
+                  <input matInput placeholder="Name of the owner" [value]="employee.ownerName|uppercase" [disabled]="true">
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12">
+                <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                  <mat-label>Address </mat-label>
+                  <textarea matInput placeholder="Name of Director" [disabled]="true" [value]="employee.address|uppercase" maxlength="1000"></textarea>
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>PIN Code </mat-label>
+                  <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$" [value]="employee.pinCode" [disabled]="true">
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Landline Number </mat-label>
+                  <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum" [disabled]="true">
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Mobile Number </mat-label>
+                  <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum" [disabled]="true" maxlength="10">
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Email ID </mat-label>
+                  <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12">
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>Alternate Email Id</mat-label>
+                  <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId" [disabled]="true">
+                </mat-form-field>
+              </div>
+              <div class="col-lg-8 col-12" *ngIf="employee.signatoryFile">
+                <mat-label>Signatory File</mat-label>
+                <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                  <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{employee.signatoryFile.docContentType}}</h3> -->
+                  <div class="w-100">
+                    <div class="input-group custom-upload-file-button">
+                      <span class="font-weight-bold">{{employee.signatoryFile.docFileName}}</span>
+                      <!-- Aman -- End -->
+                    </div>
+                  </div>
+                  <!-- Aman -- Start -->
+                  <a (click)="viewDocument($event, employee.signatoryFile.docUUID, employee.signatoryFile.docContentType)">
+                    <span class="ms-2 cursor-pointer">
+                      <mat-icon class="text-primary">visibility</mat-icon>
+                    </span>
+                  </a>
+                  <!-- Aman -- End -->
+                  <a (click)="downloadFileDocUUIDPdf(employee.signatoryFile.docContentType, employee.signatoryFile.docUUID, 'pdf')">
+                    <span class="ms-2 download cursor-pointer">
+                      <mat-icon class="text-primary">download</mat-icon>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-8 col-12" *ngIf="employee.propertyOwnership">
+                <mat-label>Property Ownership Document</mat-label>
+                <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                  <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                    {{employee.propertyOwnership.docContentType}}</h3> -->
+                  <div class="w-100">
+                    <div class="input-group custom-upload-file-button">
+                      <span class="font-weight-bold">{{employee.propertyOwnership.docFileName}}</span>
+                      <!-- Aman -- End -->
+                    </div>
+                  </div>
+                  <!-- Aman -- Start -->
+                  <a (click)="viewDocument($event, employee.propertyOwnership.docUUID, employee.propertyOwnership.docContentType)">
+                    <span class="ms-2 cursor-pointer">
+                      <mat-icon class="text-primary">visibility</mat-icon>
+                    </span>
+                  </a>
+                  <!-- Aman -- End -->
+                  <a (click)="downloadFileDocUUIDPdf(employee.propertyOwnership.docContentType, employee.propertyOwnership.docUUID, 'pdf')">
+                    <span class="ms-2 download cursor-pointer">
+                      <mat-icon class="text-primary">download</mat-icon>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-8 col-12" *ngIf="employee.photoUploadDetails">
+                <mat-label>Profile Photo</mat-label>
+                <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                  <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                      {{employee.photoUploadDetails.docContentType}}</h3> -->
+                    <div class="w-100">
+                      <div class="input-group custom-upload-file-button">
+                        <span class="font-weight-bold">{{employee.photoUploadDetails.docFileName}}</span>
+                        <!-- Aman -- End -->
+                      </div>
+                    </div>
+                    <!-- Aman -- Start -->
+                    <a (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docContentType)">
+                      <span class="ms-2 cursor-pointer">
+                        <mat-icon class="text-primary">visibility</mat-icon>
+                      </span>
+                    </a>
+                    <!-- Aman -- End -->
+                    <a (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docContentType, employee.photoUploadDetails.docUUID, 'pdf')">
+                      <span class="ms-2 download cursor-pointer">
+                        <mat-icon class="text-primary">download</mat-icon>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+                <div class="col-lg-8 col-12" *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+                  <div class="" *ngIf="photoProoffile">
+                    <mat-label>Photo Id Proof {{i+1}}</mat-label>
+                    <div class="d-flex mb-2">
+                    <!-- Aman -- Start -->
+                      <!-- <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{photoProoffile.docContentType}}</h3> -->
+                      <div class="w-100">
+                        <div class="input-group custom-upload-file-button">
+                          <span class="font-weight-bold">{{photoProoffile.docFileName}}</span>
+                          <!-- Aman -- End -->
+                        </div>
+                      </div>
+                      <!-- Aman -- Start -->
+                      <a (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docContentType)">
+                        <span class="ms-2 cursor-pointer">
+                          <mat-icon class="text-primary">visibility</mat-icon>
+                        </span>
+                      </a>
+                      <!-- Aman -- End -->
+                      <a (click)="downloadFileDocUUIDPdf(photoProoffile.docContentType, photoProoffile.docUUID, 'pdf')">
+                        <span class="ms-2 download cursor-pointer">
+                          <mat-icon class="text-primary">download</mat-icon>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+</div>
+  <h3 class="heading-title">Professional Details</h3>
+  <hr>
+  <div class="ml-2">
+    <div>
+      <div class="row mb-5">
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Council Arch. RegNo.</mat-label>
+            <input matInput placeholder="Name of the owner" [value]="archLicenseNo" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Name</mat-label>
+            <input matInput placeholder="Name of the owner" [value]="archName" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Address</mat-label>
+            <input matInput placeholder="Address" [value]="archdata.address" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Landline Number</mat-label>
+            <input matInput placeholder="Landline Number" [value]="archdata.landLineNo" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Mobile Number</mat-label>
+            <input matInput placeholder="Mobile Number" type="number" [value]="archdata.mobileNo" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Email ID</mat-label>
+            <input matInput placeholder="Email ID" [value]="archdata.email" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Alternate Email Id</mat-label>
+            <input matInput placeholder="Alternate Email Id" [value]="archdata.alternateEmail" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Registration Valid up to Month</mat-label>
+            <input matInput placeholder="Registration Valid up to Month" [value]="archdata.validMonth" disabled>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-12">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Registration Valid up to Year</mat-label>
+            <input matInput placeholder="Registration Valid up to Year" [value]="archdata.validYear" disabled>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>

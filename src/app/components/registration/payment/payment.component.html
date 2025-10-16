@@ -1,0 +1,11 @@
+<div class="margin-bottom-90" *ngIf="showHeaderAndFooter">
+  <app-loginHeader></app-loginHeader>
+</div>
+  <div class="card h-100 border-0 position-relative">
+    <app-registration-payment-form></app-registration-payment-form>
+  </div>
+
+  <div *ngIf="showHeaderAndFooter">
+    <app-footer></app-footer>
+</div>
+

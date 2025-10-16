@@ -1,0 +1,442 @@
+<div class="springLoader" *ngIf="spinerLoader!=true">
+    <mat-spinner></mat-spinner>
+  </div>
+  
+  <app-caf-one-view (getZoneName)="getZoneName($event)"></app-caf-one-view>
+  <app-caf-two-view></app-caf-two-view>
+  <div class="payment-table container">
+  <h3 class="heading-title ">Payment Details</h3>
+  <div class="table  custome-table2 table-responsive-md">
+     <div class="table-header">
+        <div class="header__item">
+          <span class="custom-header">S No.</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Fee Type</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Amount</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Date</span>
+        </div>
+        <div class="header__item">
+          <span class="custom-header">Download</span>
+        </div>
+      </div>
+
+ <div class="table-content">
+     <div class="table-row">
+          <div class="table-data"> 01</div>
+          <div *ngIf="moduleType == '13'" class="table-data"> Addition-Alteration Permit Fee</div>
+          <div class="table-data">
+            <span>{{paymentHistoryDetails?.permitFee || 0}}</span>
+          </div>
+          <div class="table-data">{{paymentHistoryDetails?.permitFeeDate?.split('T')[0] || '-' }}</div>
+          <div class="table-data">
+            <span (click)="getPaymentReceiptDownload($event, 'D')">
+                <mat-icon class="d-block">download</mat-icon>
+            </span>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
+  <div class="d-flex justify-content-center mt-5 mb-5">
+   <button class="btn btn-primary w-25" [routerLink]="['/referBackScd']"
+      [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID}">{{obj?.viewConfirmDocuments==true?'View Confirm    Document':'Submit Confirm Document'}}</button>
+  </div>
+  
+  <ng-container *ngIf="obj?.otherReason || obj?.documentRequired">
+    <div class="container">
+  
+      <h3 class="heading-title ">Departmental NOC</h3>
+      <form [formGroup]="departmentalForm">
+  
+        <div class="row d-flex justify-content-center d-flex justify-content-center">
+          <div class="col-sm-12 col-md-3">
+            <h3>AAI</h3>
+          </div>
+          <div class="col-sm-12 col-md-3">
+            <mat-radio-group formControlName="aai" aria-label="Select an option" class="d-flex">
+              <mat-radio-button *ngIf="departmentalForm.controls['aai']['disabled']" value='Y'>Yes</mat-radio-button>
+              <mat-radio-button *ngIf="!departmentalForm.controls['aai']['disabled']" value='yes'>Yes
+              </mat-radio-button>
+              <mat-radio-button value='N'>No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+  
+          <div class="col-sm-12 col-md-3">
+  
+            <button class="mr-2" mat-raised-button color="primary"
+              *ngIf="departmentalForm.controls['aai']['value'] === 'yes'" type="button"
+              (click)="formPage('airportAuthNOC')">
+              Fill Form
+            </button>
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['aai']['value'] === 'Y'"
+              type="button" (click)="formPage('aai-noc-view')">
+              View Form
+            </button>
+          </div>
+        </div>
+        <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['aai']['value'] === 'N'">
+          I hereby undertake that my property does not fall under the jurisdiction of Airport Authority of India.
+        </p>
+        <mat-divider></mat-divider>
+  
+        <div class="row d-flex justify-content-center">
+          <div class="col-sm-12 col-md-3">
+            <h3>DMRC</h3>
+          </div>
+          <div class="col-sm-12 col-md-3">
+            <mat-radio-group formControlName="dmrc" aria-label="Select an option" class="d-flex">
+              <mat-radio-button *ngIf="departmentalForm.controls['dmrc']['disabled']" value='Y'>Yes
+              </mat-radio-button>
+              <mat-radio-button *ngIf="!departmentalForm.controls['dmrc']['disabled']" value='yes'>Yes
+              </mat-radio-button>
+              <mat-radio-button value='N'>No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+          <div class="col-sm-12 col-md-3">
+  
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['dmrc']['value'] === 'yes'"
+              type="button" (click)="formPage('dmrcNOC')">
+              Fill Form
+            </button>
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['dmrc']['value'] === 'Y'"
+              type="button" (click)="formPage('dmrc-noc-view')">
+              View Form
+            </button>
+          </div>
+        </div>
+        <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['dmrc']['value'] === 'N'">
+          I hereby undertake that my property does not fall on metro corridor of phase 3/phase 4.
+        </p>
+        <mat-divider></mat-divider>
+  
+        <div class="row d-flex justify-content-center">
+          <div class="col-sm-12 col-md-3">
+            <h3>DUAC</h3>
+          </div>
+          <div class="col-sm-12 col-md-3">
+            <mat-radio-group formControlName="duac" aria-label="Select an option" class="d-flex">
+              <mat-radio-button *ngIf="departmentalForm.controls['duac']['disabled']" value='Y'>Yes
+              </mat-radio-button>
+              <mat-radio-button *ngIf="!departmentalForm.controls['duac']['disabled']" value='yes'>Yes
+              </mat-radio-button>
+              <mat-radio-button value='N'>No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+          <div class="col-sm-12 col-md-3">
+  
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['duac']['value'] === 'yes'"
+              type="button" (click)="formPage('duacNOC')">
+              Fill Form
+            </button>
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['duac']['value'] === 'Y'"
+              type="button" (click)="formPage('duac-noc-view')">
+              View Form
+            </button>
+          </div>
+        </div>
+        <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['duac']['value'] === 'N'">
+          I hereby undertake that my property does not fall under the jurisdiction of Delhi urban art commission.
+        </p>
+        <mat-divider></mat-divider>
+  
+        <div class="row d-flex justify-content-center">
+          <div class="col-sm-12 col-md-3">
+            <h3>NMA</h3>
+          </div>
+          <div class="col-sm-12 col-md-3">
+            <mat-radio-group formControlName="asi" aria-label="Select an option" class="d-flex">
+              <mat-radio-button *ngIf="departmentalForm.controls['asi']['disabled']" value='Y'>Yes</mat-radio-button>
+              <mat-radio-button *ngIf="!departmentalForm.controls['asi']['disabled']" value='yes'>Yes
+              </mat-radio-button>
+              <mat-radio-button value='N'>No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+          <div class="col-sm-12 col-md-3">
+  
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['asi']['value'] === 'yes'"
+              type="button" (click)="formPage('natAuthNOC')">
+              Fill Form
+            </button>
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['asi']['value'] === 'Y'"
+              type="button" (click)="formPage('asi-final-view')">
+              View Form
+            </button>
+          </div>
+        </div>
+        <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['asi']['value'] === 'N'">
+          I hereby undertake that my property does not fall under the jurisdiction of prohibited/regulated area of
+          any protected monument.
+        </p>
+        <mat-divider></mat-divider>
+  
+        <div class="row d-flex justify-content-center">
+          <div class="col-sm-12 col-md-3">
+            <h3>Railway</h3>
+          </div>
+          <div class="col-sm-12 col-md-3">
+            <mat-radio-group formControlName="railway" aria-label="Select an option" class="d-flex">
+              <mat-radio-button *ngIf="departmentalForm.controls['railway']['disabled']" value='Y'>Yes
+              </mat-radio-button>
+              <mat-radio-button *ngIf="!departmentalForm.controls['railway']['disabled']" value='yes'>Yes
+              </mat-radio-button>
+              <mat-radio-button value='N'>No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+          <div class="col-sm-12 col-md-3">
+  
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['railway']['value'] === 'yes'"
+              type="button" (click)="formPage('railwayNOC')"> Fill Form</button>
+            <button mat-raised-button color="primary" *ngIf="departmentalForm.controls['railway']['value'] === 'Y'"
+              type="button" (click)="formPage('railway-noc-view')">
+              View Form
+            </button>
+          </div>
+        </div>
+        <p class="text-danger text-center mb-2 mt-0" *ngIf="departmentalForm.controls['railway']['value'] === 'N'">
+          I hereby undertake that my property does not fall on metro corridor of phase3/phase4.
+        </p>
+        <mat-divider></mat-divider>
+  
+        <!-- <div class="d-flex justify-content-center mt-5 mb-5">
+          <button mat-raised-button color="primary" (click)="submitDeptForm() " [disabled]="departmentalForm.invalid"
+            type="button">Submit</button>
+        </div> -->
+      </form>
+    </div>
+  </ng-container>
+  
+  <!-- Calling component to show the Noc Approve reject status By Aniket on 12-07-2023-->
+  <div class="row" *ngIf="obj?.otherReason || obj?.documentRequired">
+    <app-nocview></app-nocview>
+  </div>
+  <!-- add for work flow history 13-07-2023 -->
+  <app-workFlowHistory></app-workFlowHistory>
+  <!-- ****{{obj?.viewConfirmDocuments==true}} -->
+  <!-- {{obj?.viewConfirmDocuments}} -->
+  <div *ngIf="obj?.viewConfirmDocuments">
+    <div class="container" *ngIf="obj?.correctionRequiredInDrawingFile || obj?.otherReason ||obj?.documentRequired">
+      <h3 class="heading-title ">Upload Building File</h3>
+      <form [formGroup]="referBackForm" (ngSubmit)="submitBuildingPlanForm()" class="mb-3">
+        <div class="row justify-content-center">
+          <input type="hidden" formControlName="buildingPlanReqDetailGenId">
+          <div class="w-75" formArrayName="buildingPlanDocumentDetails"
+            *ngFor="let buildingPlanDocument of buildingPlanDocumentDetails.controls; index as i">
+            <div [formGroupName]="i" class="">
+              <div class="row mb-2">
+                <h3 class="me-3 text-nowrap pt-2 col-xl-2 col-lg-2 col-md-2 col-sm-12 col-12">
+                  Building Plan
+                  <span *ngIf="obj?.correctionRequiredInDrawingFile">*</span>
+                </h3>
+                <div class="col-xl-8 col-lg-8 col-md-10 col-sm-10 col-10">
+                  <div class="input-group custom-upload-file-button" *ngIf="!obj?.otherReason">
+                    <label class="input-group-text" for="inputGroupFile01">Upload - .dwg
+                      format</label>
+                    <input type="file" class="form-control" id="inputGroupFile01"
+                      (change)="uploadAttechedFileDwg($event,'buildingPlanDocumentDetails', i)" #BuildingPlan required>
+                    <input type="hidden" name="" formControlName="docContentType" required>
+                    <span class="position-absolute add-row-icon"
+                      *ngIf="referBackForm.value.buildingPlanDocumentDetails[0]?.docFileName"
+                      (click)="removeDownloadFile(i,  referBackForm, 'buildingPlanDocumentDetails', 'inputGroupFile01')">
+                      <mat-icon class="">close</mat-icon>
+                    </span>
+                  </div>
+                  <div class="input-group custom-upload-file-button" *ngIf="obj?.otherReason">
+                    <label class="input-group-text" for="inputGroupFile01">Upload - .dwg
+                      format</label>
+                    <input type="file" class="form-control" id="inputGroupFile01"
+                      (change)="uploadAttechedFileDwg($event,'buildingPlanDocumentDetails', i)" #BuildingPlan>
+                    <input type="hidden" name="" formControlName="docContentType">
+  
+                    <span class="position-absolute add-row-icon"
+                      *ngIf="referBackForm.value.buildingPlanDocumentDetails[0]?.docFileName"
+                      (click)="removeDownloadFile(i,  referBackForm, 'buildingPlanDocumentDetails', 'inputGroupFile01')">
+                      <mat-icon class="">close</mat-icon>
+                    </span>
+                  </div>
+                </div>
+                <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1 f-flex">
+  
+                  <button class="btn btn-primary ms-2 download "
+                    *ngIf="referBackForm.value.buildingPlanDocumentDetails[0]?.docFileName"
+                    (click)="fileDownload(i,'buildingPlanDocumentDetails')" type="button">
+                    <mat-icon class="">download</mat-icon>
+                  </button>
+                  <!-- <button class="btn btn-primary ms-2 download col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1"
+                    *ngIf="referBackForm.value.buildingPlanDocumentDetails[0]?.docFileName"
+                    (click)="fileDownload(i,'buildingPlanDocumentDetails')" type="button">
+                    <mat-icon class="">close</mat-icon>
+                  </button> -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="w-75" formArrayName="otherPlanDocumentDetails"
+            *ngFor="let otherDocument of otherPlanDocumentDetails.controls; index as i">
+            <div [formGroupName]="i" class="">
+              <div class="row  mb-2">
+                <h3 class="me-3 text-nowrap pt-2 col-xl-2 col-lg-2 col-md-2 col-sm-12 col-12">
+                  Other Document
+                  <span *ngIf="obj?.otherReason || obj?.documentRequired">*</span>
+                </h3>
+                <div class="col-xl-8 col-lg-8 col-md-10 col-sm-10 col-10">
+                  <div class="input-group custom-upload-file-button">
+                    <label class="input-group-text" for="{{'inputGroupFile3'+i}}">Upload .pdf format</label>
+                    <input type="file" class="form-control" id="{{'inputGroupFile3'+i}}"
+                      (change)="uploadAttechedFileDwg($event,'otherPlanDocumentDetails',i, ['pdf', 'PDF'])">
+                    <input type="hidden" name="" formControlName="docContentType">
+                    <span class=" add-row-icon position-absolute " (click)="addmoreOtherDocument()" *ngIf="i<=0">
+                      <mat-icon class="darkIcon">add</mat-icon>
+                    </span>
+                    <span class=" add-row-icon position-absolute  " (click)="removemoreOtherDocument(i)" *ngIf="i>0">
+                      <mat-icon class="darkIcon">close</mat-icon>
+                    </span>
+                  </div>
+                </div>
+                <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1 d-flex">
+  
+                  <button class="btn btn-primary ms-2 download"
+                    *ngIf="referBackForm.value.otherPlanDocumentDetails[i]?.docFileName"
+                    (click)="fileDownload(i,'otherPlanDocumentDetails', 'pdf')" type="button">
+                    <mat-icon class="">download</mat-icon>
+                  </button>
+                  <button class="btn  ms-2 download " *ngIf="referBackForm.value.otherPlanDocumentDetails[i]?.docFileName"
+                    (click)="removeDownloadFile(i,  referBackForm, 'otherPlanDocumentDetails', 'inputGroupFile3')"
+                    type="button">
+                    <mat-icon class="">close</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-center">
+          <button mat-raised-button color="primary" class="w-auto m-auto">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- payment receipt genrate function -->
+  <div style="display: none;" >
+    <div >
+      <div class="container">
+        <h2 class="text-center heading">Product detailed list</h2>
+        <!-- <table *ngIf="FEE_TYPE !='U'" style="width:50%;font-size:12px;" class="table custome-table2 table-responsive" id="info-table">
+          <tr class=" border-dark text-left">
+            <td> <strong> Building Plan Request ID: </strong>
+              &nbsp;&nbsp;
+              {{ getJSON() }}
+            </td>
+            <td></td>
+          </tr>
+        </table> -->
+        <table *ngIf="FEE_TYPE!='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+          <tbody>
+            <tr class="text-center">
+              <td> <strong> Building Plan Request ID: </strong>
+                &nbsp;&nbsp;
+                {{ getJSON() }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+  
+        <table *ngIf="FEE_TYPE=='U'" class="table receipt-Table table-responsive mb-0" id="info-table">
+          <tbody>
+            <tr class="text-center">
+              <td> <strong> Building Plan Request ID: </strong>
+                &nbsp;&nbsp;
+                {{ getJSON() }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+    
+        <table class="table receipt-Table table-responsive mb-0" id="product-table">
+          <tbody>
+            <tr class="text-center">
+              <td> <strong>PAYEE DETAILS</strong></td>
+              <td> <strong>PAYMENT DETAILS</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <table style="width:100%;" class="table receipt-Table table-responsive mb-0" id="number-table">
+          <tr *ngIf="FEE_TYPE=='Z' || FEE_TYPE=='2' || FEE_TYPE=='9'">
+            <td style="font-size: 12px;" class="bg-white">
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <span>
+                Municipal Corporation Charges
+              </span>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              
+              
+              <span>
+                Labour Department Charges
+              </span>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              
+              <span>
+                Delhi Jal Board Charges
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='7'">
+            <td style="font-size: 12px;" class="bg-white">
+              
+              
+              <span>
+                Municipal Corporation Charges
+              </span>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              
+              
+              <span>
+                Labour Department Charges
+              </span>
+              
+            </td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='U'" class="text-center">
+            <td> <strong>SARAL REVISE BUILDING PLAN PERMIT FEE DETAIL</strong></td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='U'">
+            <td style="font-size: 12px;" class="bg-white">
+              (A) Municipal Corporation Charges
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;
+              (B) Labour Department Charges
+            </td>
+          </tr>
+  
+          <tr *ngIf="FEE_TYPE=='P'" class="content border border-dark">
+            <td style="font-size: 12px;" class="bg-white">
+              (A) Municipal Corporation Charges
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              &nbsp;&nbsp;&nbsp;
+              (B) Labour Department Charges
+            </td>
+          </tr>
+          <tr *ngIf="FEE_TYPE=='1' || FEE_TYPE=='8' || FEE_TYPE=='6' " class="content border border-dark">
+            <td style="font-size: 12px;" class="bg-white">
+              Municipal Corporation Charges
+            </td>
+          </tr>
+        </table>
+      </div>
+  
+    </div>
+  </div>
+  

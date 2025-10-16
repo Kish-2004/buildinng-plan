@@ -1,0 +1,160 @@
+<app-loginHeader></app-loginHeader>
+
+<div class="loginBackground d-flex justify-content-center align-items-center flex-column">
+  <div class="row loginBox overflow-hidden w-75">
+    <div class="left col-12 col-sm-12 col-md-12 col-lg-7 d-none d-sm-none d-lg-flex justify-content-center">
+      <div class="circule-box d-flex overflow-hidden">
+        <div id="carouselExampleIndicators" class="carousel slide w-100" data-ride="carousel">
+          <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+          </ol>
+          <div class="carousel-inner d-flex align-items-center">
+            <div class="carousel-item active ">
+              <div class="d-flex justify-content-center">
+
+                <img src="assets/img/login/slider/slider-4.jpg" alt="" class=" " alt="login-img-1">
+              </div>
+
+            </div>
+            <div class="carousel-item ">
+              <div class="d-flex justify-content-center">
+
+                <img src="assets/img/login/slider/slider-2.jpg" alt="" class=" " alt="login-img-2">
+              </div>
+            </div>
+            <div class="carousel-item ">
+              <div class="d-flex justify-content-center">
+
+                <img src="assets/img/login/slider/slider-3.jpg" alt="" class="" alt="login-img-3">
+              </div>
+            </div>
+
+          </div>
+          <a class="carousel-control-prev d-none" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+          </a>
+          <a class="carousel-control-next d-none" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="right col-12 col-sm-12 col-md-12 col-lg-5 d-flex justify-content-center align-items-center flex-column">
+      <div class="registration-container registration"   (mouseenter)="onMouseEnter()" 
+      (mouseleave)="onMouseLeave()">
+        <a class="registration-link">Registration</a>
+        <div class="registration-options" *ngIf="showOptions">
+            <a class="small" [routerLink]="['../owner-registration']">Create an Owner Registration Account!</a>
+            <a class="small" [routerLink]="['../user-registration', 'SE']">Create an SE Registration Account!</a>
+            <a class="small" [routerLink]="['../user-registration', 'Engineer']">Create an Engineer Registration Account!</a>
+            <a class="small" [routerLink]="['../user-registration', 'Supervisor']">Create a Supervisor Registration Account!</a>
+            <p><a class="small" [routerLink]="['../user-registration', 'Architect']">Create an Architect Registration Account!</a>
+            <a class="small" [routerLink]="['../status']">Status for AES!</a></p>
+        </div>
+    </div>
+      <div class="text-center ">
+        <img src="assets/img/logo/MCD_Logo1.png" alt="" srcset="" width="100px">
+        <h1 class="h4 text-gray-900 mb-4">Welcome to MCD Panel</h1>
+      </div>
+      <div class="w-75">
+
+        <form class="user1 customeForms" [formGroup]="loginForm" autocomplete="off" (ngSubmit)="submitLogin()">
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>User Name</mat-label>
+              <input matInput type="text" formControlName="userName" placeholder="Enter Username" required>
+            </mat-form-field>
+            <mat-error *ngIf="userIdValid">{{errorStatus}}</mat-error>
+            <!-- --{{errorStatus}} -->
+            <!-- <mat-error
+              *ngIf="userName&&userName.invalid&&userName.touched&&loginForm.hasError('required', 'userName')">User id
+              is mandatory</mat-error> -->
+            <!-- <span class="text-danger" *ngIf="loginForm.controls['userName'].dirty">User id is mendetory</span> -->
+          </div>
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>User Password</mat-label>
+              <input matInput type="password" formControlName="userPassword" placeholder="Password" required>
+            </mat-form-field>
+            <mat-error
+              *ngIf="userPassword&&userPassword.invalid&&userPassword.touched&&loginForm.hasError('required', 'userPassword')">Password
+              is memdetory</mat-error>
+            <mat-error *ngIf="userPassValid">Please Correct user Password</mat-error>
+          </div>
+
+          <button class="btn btn-primary btn-user btn-block" type="submit">
+            Login
+          </button>
+
+        </form>
+        <hr>
+        <!-- <div class="text-center d-flex justify-content-around">
+          <a class="small" routerLink="/login/registration">Registration</a>
+          <a class="small" routerLink="/login/forgotPassword">Forgot Password</a>
+        </div> -->
+      </div>
+      <div class="old-application d-flex align-items-top justify-content-between w-75">
+        <!-- <mat-icon >arrow_forward</mat-icon> -->
+        <!-- <a class="" href="https://deptewb.mcd.gov.in:8443/mcd_commonweb/LoginForm" target="_blank" > -->
+        <!-- <a class="" href="http://dept.mcd.gov.in:18080/mcd_commonweb/LoginForm" target="_blank" > -->
+        <!-- <a class="" href="http://dept.mcd.gov.in:18080/mcd_commonweb/LoginForm" target="_blank" >
+          <span>Old OBPS Application</span>
+          <img src="assets/img/tap.png" alt="click here for old OBPS" srcset="" width="30px" class="m-auto">
+        </a> -->
+        <div>
+          <a class="d-flex flex-column justify-content-center"
+            href="https://deptewb.mcd.gov.in:8443/mcd_commonweb/LoginForm" target="_blank" alt="click here for old OBPS">
+            <span>Old OBPS Application</span>
+            <img src="assets/img/tap.png" alt="click here for old OBPS" srcset="" width="30px" class="m-auto">
+          </a>
+          <!-- <a class="d-flex cursor-pointer" (click)="ExportToExcel()">
+           Debar Professional List 
+          </a> -->
+          <a class="d-flex cursor-pointer" [routerLink]="['../fee-calculator']">Fee Calculator </a>
+        </div>
+        <div class="me-4">
+          
+          <a class="d-flex cursor-pointer" routerLink="/login/forgotPassword">
+            <mat-icon class="me-2">lock</mat-icon>
+            Forgot Password
+          </a>
+          <a class="d-flex cursor-pointer"(click)="download()">
+            <mat-icon class="me-2">download</mat-icon>
+            DS Client
+          </a>
+          <!-- <a class="d-flex cursor-pointer"(click)="ReleasePlan()">
+            <mat-icon class="me-2">download</mat-icon>
+              OBPS Plan Release List
+          </a> -->
+          <a class="d-flex cursor-pointer" routerLink="/planReleaseList" target="_blank">
+            <mat-icon class="me-2">data_usage</mat-icon>
+            NexGen Plan Release List
+          </a>
+          <a class="d-flex cursor-pointer" routerLink="applicationStatus">
+            <mat-icon class="me-2">search</mat-icon>
+            NexGen Application Status
+          </a>
+        </div>
+      </div>
+
+      <!-- <div class="text-center">
+                <a class="small" href="register.html">Create an Account!</a>
+            </div> -->
+    </div>
+  </div>
+</div>
+<div class="container">
+</div>
+<app-footer></app-footer>
+
+<!-- <footer class="sticky-footer ">
+  <div class="container my-auto">
+    <div class="copyright text-center my-auto fs-6">
+      <span>Copyright 2018&copy;Municipal Corporation of Delhi</span>
+    </div>
+  </div>
+</footer> -->

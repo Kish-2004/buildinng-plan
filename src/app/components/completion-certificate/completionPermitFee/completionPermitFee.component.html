@@ -1,0 +1,17 @@
+<app-caf-one-view (getZoneName)="getZoneName($event)"></app-caf-one-view>
+
+<app-caf-two-view></app-caf-two-view>
+<div *ngIf="moduleType=='9' && !fileUpload">
+  <div class="d-flex justify-content-center mt-5" *ngIf="!reviseDashboard">
+    <button class="btn btn-primary w-25" [routerLink]="['../../viewConfirmDocument/completion']"
+      [queryParams]="{reqGenID: REQ_GEN_ID, reqId: REQ_ID, module: moduleType}">View Confirm Document</button>
+  </div>
+</div>
+
+<ng-container >
+  <app-completionNocView></app-completionNocView>
+</ng-container>
+<ng-container >
+  <app-completionPermitFeetable></app-completionPermitFeetable>
+</ng-container>
+

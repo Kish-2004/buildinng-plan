@@ -1,0 +1,2165 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+<div class="card ng-star-inserted ">
+
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <p class="m-0">
+      {{FROM_TITLE}}
+    </p>
+    <p class="m-0">
+      Request-ID
+      {{saralOneView?.buildingPlanReqDetailId}}
+    </p>
+  </div>
+  <div *ngIf="!saral1Loaded">
+    Loading Form....
+  </div>
+  <div *ngIf="saral1Loaded" class="card-body user-custome-tabs customeForms ">
+    <mat-tab-group (selectedTabChange)="tabChanged($event)" class="custome-main-tabs" [selectedIndex]="selectedIndex"
+      dynamicHeight>
+      <div class="caf mt-3">
+        <mat-tab>
+          <ng-template mat-tab-label>
+            1. Plan Details
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+          <div>
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Plan Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Plan Type</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option>Fresh</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Building Type</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option>
+                        {{saralOneView.planDetails.buildingTypeName}}</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Building Sub Type</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option>{{saralOneView.planDetails.buildingSubTypeName}}</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row justify-content-end">
+                <button mat-raised-button type="subhmit" color="primary" class="w-auto"
+                  (click)="nextStep()">Next</button>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            2. Property Details
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+          <div class="professional-details user-details mt-3">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Property Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Zone</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option>
+                        {{saralOneView.propertyDetails.zoneName}}</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Ward</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option>
+                        {{saralOneView.propertyDetails.wardName}}</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Colony</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option>
+                        {{saralOneView.propertyDetails.colonyName}}</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Locality </mat-label>
+                    <input matInput placeholder="Locality" [disabled]="true"
+                      [value]="saralOneView.propertyDetails.locality">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+
+                  <mat-form-field appearance="fill">
+                    <mat-label>District</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option>
+                        {{saralOneView.propertyDetails.districtName}}</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>House Tax Category</mat-label>
+                    <select matNativeControl [disabled]="true">
+                      <option [value]="saralOneView.propertyDetails.houseTaxCategory">
+                        {{saralOneView.propertyDetails.houseTaxCategory}}</option>
+                    </select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>UPIC connectionNumber</mat-label>
+                    <input matInput placeholder="UPIC Number" [disabled]="true"
+                      [value]="saralOneView.propertyDetails.upicNo">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Block </mat-label>
+                    <input matInput placeholder="block" [disabled]="true" [value]="saralOneView.propertyDetails.block">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Property Number </mat-label>
+                    <input matInput placeholder="Property Number" [disabled]="true"
+                      [value]="saralOneView.propertyDetails.propertyNo">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                    <mat-label>Address </mat-label>
+                    <textarea matInput placeholder="address" [disabled]="true"
+                      [value]="saralOneView.propertyDetails.address" maxlength="1000"></textarea>
+
+                  </mat-form-field>
+                  <!-- <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Address </mat-label>
+                    <input matInput placeholder="address" [disabled]="true"
+                      [value]="saralOneView.propertyDetails.address">
+                  </mat-form-field> -->
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Version </mat-label>
+                    <input matInput placeholder="version" value="{{saralOneView.dwgVersion}}" [disabled]="true">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                  <mat-label class="d-block mb-2">Does the property falls/abut on Notified Road</mat-label>
+                  <mat-radio-group [(ngModel)]="saralOneView.propertyDetails.fallsOnNotifiedRoad"
+                    aria-label="Select an option" [disabled]="true">
+                    <mat-radio-button [value]="'YES'">Yes</mat-radio-button>
+                    <mat-radio-button [value]="'NO'">No</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+
+              </div>
+              <div class="row" *ngIf="saralOneView.propertyDetails.fallsOnNotifiedRoad=='YES'">
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field placeholder="Max 1000 characters" appearance="fill" disabled>
+                    <mat-label>Notified Road</mat-label>
+                    <textarea readonly matInput placeholder="Stretch"
+                      value="{{saralOneView.propertyDetails.notifiedRoad}}" disabled></textarea>
+                  </mat-form-field>
+                  <!-- <mat-form-field>
+                    <mat-select placeholder="Notified Road" disabled>
+                      <mat-option>{{saralOneView.propertyDetails.notifiedRoad}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field placeholder="Max 1000 characters" appearance="fill" disabled>
+                    <mat-label>Name of the Road</mat-label>
+                    <textarea readonly matInput placeholder="Stretch"
+                      value="{{saralOneView.propertyDetails.nameOfTheRoad}}" disabled></textarea>
+                  </mat-form-field>
+                  <!-- <mat-form-field>
+                    <mat-select placeholder="Name of the Road "  disabled>
+                      <mat-option>{{saralOneView.propertyDetails.nameOfTheRoad}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field placeholder="Max 1000 characters" appearance="fill" disabled>
+                    <mat-label>Stretch (From-TO)</mat-label>
+                    <textarea readonly matInput placeholder="Stretch" value="{{saralOneView.propertyDetails.stretch}}"
+                      disabled></textarea>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field placeholder="Max 1000 characters" appearance="fill" disabled>
+                    <mat-label>ROW</mat-label>
+                    <textarea readonly matInput placeholder="ROW" value="{{saralOneView.propertyDetails.row}}"
+                      disabled></textarea>
+                  </mat-form-field>
+                </div>
+
+
+              </div>
+              <div class="row justify-content-end">
+
+                <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                  (click)="previousStep()">back</button>
+
+
+                <button mat-raised-button type="subhmit" color="primary" class="w-auto"
+                  (click)="nextStep()">Next</button>
+
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            3. Owner Details
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+          <div class="professional-details user-details mt-3">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Owners Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <!-- Aman -- Start-->
+                <div *ngFor="let employee of saralOneView.architectureDetailsModel?.individualOwner; let i=index">
+                  <h4 class="fw-bolder">Individual Owner-{{i+1}}</h4>
+                  <div class="row mb-5">
+                    <div class="col-lg-4 col-md-6 col-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Name of the owner</mat-label>
+                        <input matInput placeholder="Name of the owner" [value]="employee.ownerName | uppercase"
+                          [disabled]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                      <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                        <mat-label>Address</mat-label>
+                        <textarea matInput placeholder="address" [disabled]="true"
+                          [value]="employee.address | uppercase" maxlength="1000"></textarea>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>PIN Code</mat-label>
+                        <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$" [value]="employee.pinCode"
+                          [disabled]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Landline Number</mat-label>
+                        <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum"
+                          [disabled]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Mobile Number</mat-label>
+                        <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum"
+                          [disabled]="true" maxlength="10">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Email ID</mat-label>
+                        <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Alternate Email Id</mat-label>
+                        <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId"
+                          [disabled]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12" *ngIf="employee.salutation">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Salutation</mat-label>
+                        <select matNativeControl [disabled]="true">
+                          <option>{{employee.salutation || 'Mr.'}}</option>
+                        </select>
+                      </mat-form-field>
+                    </div>
+                    <!-- Change -- Aman -- Start -->
+                    <div class="col-lg-8 col-12" *ngFor="let signatory of employee.signatoryFile; index as i">
+                      <div *ngIf="signatory">
+                        <div class="d-flex align-items-center mb-2">
+                          <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{signatory.docContentType}}</h3>
+                          <div class="w-100 d-flex align-items-center">
+                            <span class="me-3">{{signatory.docFileName}}</span>
+                            <button mat-icon-button color="primary"
+                              (click)="viewDocument($event, signatory.docUUID, signatory.docFileName)" title="Preview">
+                              <mat-icon>visibility</mat-icon>
+                            </button>
+                            <button mat-icon-button color="primary"
+                              (click)="downloadFileDocUUIDPdf(signatory.docFileName, signatory.docUUID, 'pdf')"
+                              title="Download">
+                              <mat-icon>download</mat-icon>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Change -- Aman -- End -->
+                    <!-- Change -- Aman -- Start -->
+                    <div class="col-lg-4 col-12" *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+                      <div *ngIf="photoProoffile">
+                        <mat-label>Photo Id Proof {{i+1}}</mat-label>
+                        <div class="d-flex align-items-center mb-2">
+                          <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{photoProoffile.docContentType}}</h3>
+                          <div class="w-100 d-flex align-items-center">
+                            <span class="me-3">{{photoProoffile.docFileName}}</span>
+                            <button mat-icon-button color="primary"
+                              (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docFileName)"
+                              title="Preview">
+                              <mat-icon>visibility</mat-icon>
+                            </button>
+                            <button mat-icon-button color="primary"
+                              (click)="downloadFileDocUUIDPdf(photoProoffile.docFileName, photoProoffile.docUUID, 'pdf')"
+                              title="Download">
+                              <mat-icon>download</mat-icon>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Change -- Aman -- End -->
+                    <div class="col-lg-4 col-12 mt-1"></div>
+                    <!-- Change -- Aman -- Start -->
+                    <div class="col-lg-8 col-12 mt-1" *ngIf="employee.photoUploadDetails">
+                      <mat-label>Profile Photo</mat-label>
+                      <div class="d-flex align-items-center mb-2">
+                        <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                          {{employee.photoUploadDetails.docContentType}}</h3>
+                        <div class="w-100 d-flex align-items-center">
+                          <span class="me-3">{{employee.photoUploadDetails.docFileName}}</span>
+                          <button mat-icon-button color="primary"
+                            (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docFileName)"
+                            title="Preview">
+                            <mat-icon>visibility</mat-icon>
+                          </button>
+                          <button mat-icon-button color="primary"
+                            (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docFileName, employee.photoUploadDetails.docUUID, 'pdf')"
+                            title="Download">
+                            <mat-icon>download</mat-icon>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Change -- Aman -- End -->
+                  </div>
+                </div>
+                <div class="ml-2" *ngIf="saralOneView.architectureDetailsModel?.privateCompony?.length">
+                  <hr>
+                  <div>
+                    <div *ngFor="let employee of saralOneView.architectureDetailsModel?.privateCompony; let i=index">
+                      <h4 class="fw-bolder">Private Limited Company-{{i+1}}</h4>
+                      <div class="row mb-5">
+                        <div class="col-lg-4 col-md-6 col-12" *ngIf="employee.salutation">
+                          <mat-form-field appearance="fill">
+                            <mat-label>Salutation</mat-label>
+                            <select matNativeControl [disabled]="true">
+                              <option>{{employee.salutation || 'Mr.'}}</option>
+                            </select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Name of the owner</mat-label>
+                            <input matInput placeholder="Name of the owner" [value]="employee.ownerName | uppercase"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Name of the Company</mat-label>
+                            <input matInput placeholder="Name of the owner" [value]="employee.companyName | uppercase"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12" *ngIf="employee.salutation">
+                          <mat-form-field appearance="fill">
+                            <mat-label>Salutation</mat-label>
+                            <select matNativeControl [disabled]="true">
+                              <option>{{employee.salutation || 'Mr.'}}</option>
+                            </select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                            <mat-label>Name of Director</mat-label>
+                            <textarea matInput placeholder="Name of Director" [disabled]="true"
+                              [value]="employee.directorName | uppercase" maxlength="1000"></textarea>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                            <mat-label>Name of the Signatory Authority</mat-label>
+                            <textarea matInput placeholder="Name of Director" [disabled]="true"
+                              [value]="employee.signatureAuthorityName | uppercase" maxlength="1000"></textarea>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                            <mat-label>Address</mat-label>
+                            <textarea matInput placeholder="Name of Director" [disabled]="true"
+                              [value]="employee.address | uppercase" maxlength="1000"></textarea>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>PIN Code</mat-label>
+                            <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$"
+                              [value]="employee.pinCode" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Landline Number</mat-label>
+                            <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Mobile Number</mat-label>
+                            <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum"
+                              [disabled]="true" maxlength="10">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Email ID</mat-label>
+                            <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Alternate Email Id</mat-label>
+                            <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12" *ngIf="employee.signatoryFile">
+                          <mat-label>Signatory File</mat-label>
+                          <div class="d-flex align-items-center mb-2">
+                            <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                              {{employee.signatoryFile.docContentType}}</h3>
+                            <div class="w-100 d-flex align-items-center">
+                              <span class="me-3">{{employee.signatoryFile.docFileName}}</span>
+                              <button mat-icon-button color="primary"
+                                (click)="viewDocument($event, employee.signatoryFile.docUUID, employee.signatoryFile.docFileName)"
+                                title="Preview">
+                                <mat-icon>visibility</mat-icon>
+                              </button>
+                              <button mat-icon-button color="primary"
+                                (click)="downloadFileDocUUIDPdf(employee.signatoryFile.docFileName, employee.signatoryFile.docUUID, 'pdf')"
+                                title="Download">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12" *ngIf="employee.photoUploadDetails">
+                          <mat-label>Profile Photo</mat-label>
+                          <div class="d-flex align-items-center mb-2">
+                            <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                              {{employee.photoUploadDetails.docContentType}}</h3>
+                            <div class="w-100 d-flex align-items-center">
+                              <span class="me-3">{{employee.photoUploadDetails.docFileName}}</span>
+                              <button mat-icon-button color="primary"
+                                (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docFileName)"
+                                title="Preview">
+                                <mat-icon>visibility</mat-icon>
+                              </button>
+                              <button mat-icon-button color="primary"
+                                (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docFileName, employee.photoUploadDetails.docUUID, 'pdf')"
+                                title="Download">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12"
+                          *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+                          <div *ngIf="photoProoffile">
+                            <mat-label>Photo Id Proof {{i+1}}</mat-label>
+                            <div class="d-flex align-items-center mb-2">
+                              <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{photoProoffile.docContentType}}
+                              </h3>
+                              <div class="w-100 d-flex align-items-center">
+                                <span class="me-3">{{photoProoffile.docFileName}}</span>
+                                <button mat-icon-button color="primary"
+                                  (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docFileName)"
+                                  title="Preview">
+                                  <mat-icon>visibility</mat-icon>
+                                </button>
+                                <button mat-icon-button color="primary"
+                                  (click)="downloadFileDocUUIDPdf(photoProoffile.docFileName, photoProoffile.docUUID, 'pdf')"
+                                  title="Download">
+                                  <mat-icon>download</mat-icon>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ml-2" *ngIf="saralOneView.architectureDetailsModel?.partnership?.length">
+                  <hr>
+                  <div>
+                    <div *ngFor="let employee of saralOneView.architectureDetailsModel?.partnership; let i=index">
+                      <h4 class="fw-bolder">Partnership Company-{{i+1}}</h4>
+                      <div class="row mb-5">
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Name of the owner</mat-label>
+                            <input matInput placeholder="Name of the owner" [value]="employee.ownerName | uppercase"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                            <mat-label>Address</mat-label>
+                            <textarea matInput placeholder="Name of Director" [disabled]="true"
+                              [value]="employee.address | uppercase" maxlength="1000"></textarea>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>PIN Code</mat-label>
+                            <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$"
+                              [value]="employee.pinCode" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Landline Number</mat-label>
+                            <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Mobile Number</mat-label>
+                            <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum"
+                              [disabled]="true" maxlength="10">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Email ID</mat-label>
+                            <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Alternate Email Id</mat-label>
+                            <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12" *ngIf="employee.signatoryFile">
+                          <mat-label>Signatory File</mat-label>
+                          <div class="d-flex align-items-center mb-2">
+                            <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                              {{employee.signatoryFile.docContentType}}</h3>
+                            <div class="w-100 d-flex align-items-center">
+                              <span class="me-3">{{employee.signatoryFile.docFileName}}</span>
+                              <button mat-icon-button color="primary"
+                                (click)="viewDocument($event, employee.signatoryFile.docUUID, employee.signatoryFile.docFileName)"
+                                title="Preview">
+                                <mat-icon>visibility</mat-icon>
+                              </button>
+                              <button mat-icon-button color="primary"
+                                (click)="downloadFileDocUUIDPdf(employee.signatoryFile.docFileName, employee.signatoryFile.docUUID, 'pdf')"
+                                title="Download">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12" *ngIf="employee.photoUploadDetails">
+                          <mat-label>Profile Photo</mat-label>
+                          <div class="d-flex align-items-center mb-2">
+                            <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                              {{employee.photoUploadDetails.docContentType}}</h3>
+                            <div class="w-100 d-flex align-items-center">
+                              <span class="me-3">{{employee.photoUploadDetails.docFileName}}</span>
+                              <button mat-icon-button color="primary"
+                                (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docFileName)"
+                                title="Preview">
+                                <mat-icon>visibility</mat-icon>
+                              </button>
+                              <button mat-icon-button color="primary"
+                                (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docFileName, employee.photoUploadDetails.docUUID, 'pdf')"
+                                title="Download">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12"
+                          *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+                          <div *ngIf="photoProoffile">
+                            <mat-label>Photo Id Proof {{i+1}}</mat-label>
+                            <div class="d-flex align-items-center mb-2">
+                              <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{photoProoffile.docContentType}}
+                              </h3>
+                              <div class="w-100 d-flex align-items-center">
+                                <span class="me-3">{{photoProoffile.docFileName}}</span>
+                                <button mat-icon-button color="primary"
+                                  (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docFileName)"
+                                  title="Preview">
+                                  <mat-icon>visibility</mat-icon>
+                                </button>
+                                <button mat-icon-button color="primary"
+                                  (click)="downloadFileDocUUIDPdf(photoProoffile.docFileName, photoProoffile.docUUID, 'pdf')"
+                                  title="Download">
+                                  <mat-icon>download</mat-icon>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ml-2" *ngIf="saralOneView.architectureDetailsModel?.otherOwner?.length">
+                  <hr>
+                  <div>
+                    <div *ngFor="let employee of saralOneView.architectureDetailsModel?.otherOwner; let i=index">
+                      <h4 class="fw-bolder">Other Owner-{{i+1}}</h4>
+                      <div class="row mb-5">
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Name of the owner</mat-label>
+                            <input matInput placeholder="Name of the owner" [value]="employee.ownerName | uppercase"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field placeholder="Max 1000 characters" appearance="fill" class="custome-textArea">
+                            <mat-label>Address</mat-label>
+                            <textarea matInput placeholder="Name of Director" [disabled]="true"
+                              [value]="employee.address | uppercase" maxlength="1000"></textarea>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>PIN Code</mat-label>
+                            <input matInput placeholder="PIN Code" type="text" pattern="^[0-9]*$"
+                              [value]="employee.pinCode" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Landline Number</mat-label>
+                            <input matInput placeholder="Landline Number" type="number" [value]="employee.landLineNum"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Mobile Number</mat-label>
+                            <input matInput placeholder="Mobile Number" type="number" [value]="employee.mobileNum"
+                              [disabled]="true" maxlength="10">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Email ID</mat-label>
+                            <input matInput placeholder="Email ID" [value]="employee.emailId" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Alternate Email Id</mat-label>
+                            <input matInput placeholder="Alternate Email Id" [value]="employee.alternateEmailId"
+                              [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12" *ngIf="employee.signatoryFile">
+                          <mat-label>Signatory File</mat-label>
+                          <div class="d-flex align-items-center mb-2">
+                            <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                              {{employee.signatoryFile.docContentType}}</h3>
+                            <div class="w-100 d-flex align-items-center">
+                              <span class="me-3">{{employee.signatoryFile.docFileName}}</span>
+                              <button mat-icon-button color="primary"
+                                (click)="viewDocument($event, employee.signatoryFile.docUUID, employee.signatoryFile.docFileName)"
+                                title="Preview">
+                                <mat-icon>visibility</mat-icon>
+                              </button>
+                              <button mat-icon-button color="primary"
+                                (click)="downloadFileDocUUIDPdf(employee.signatoryFile.docFileName, employee.signatoryFile.docUUID, 'pdf')"
+                                title="Download">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12" *ngIf="employee.photoUploadDetails">
+                          <mat-label>Profile Photo</mat-label>
+                          <div class="d-flex align-items-center mb-2">
+                            <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">
+                              {{employee.photoUploadDetails.docContentType}}</h3>
+                            <div class="w-100 d-flex align-items-center">
+                              <span class="me-3">{{employee.photoUploadDetails.docFileName}}</span>
+                              <button mat-icon-button color="primary"
+                                (click)="viewDocument($event, employee.photoUploadDetails.docUUID, employee.photoUploadDetails.docFileName)"
+                                title="Preview">
+                                <mat-icon>visibility</mat-icon>
+                              </button>
+                              <button mat-icon-button color="primary"
+                                (click)="downloadFileDocUUIDPdf(employee.photoUploadDetails.docFileName, employee.photoUploadDetails.docUUID, 'pdf')"
+                                title="Download">
+                                <mat-icon>download</mat-icon>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                        <!-- Change -- Aman -- Start -->
+                        <div class="col-lg-8 col-12"
+                          *ngFor="let photoProoffile of employee.photoProoffileDoc; index as i">
+                          <div *ngIf="photoProoffile">
+                            <mat-label>Photo Id Proof {{i+1}}</mat-label>
+                            <div class="d-flex align-items-center mb-2">
+                              <h3 class="font-weight-bold me-3 text-nowrap pt-2 w-50">{{photoProoffile.docContentType}}
+                              </h3>
+                              <div class="w-100 d-flex align-items-center">
+                                <span class="me-3">{{photoProoffile.docFileName}}</span>
+                                <button mat-icon-button color="primary"
+                                  (click)="viewDocument($event, photoProoffile.docUUID, photoProoffile.docFileName)"
+                                  title="Preview">
+                                  <mat-icon>visibility</mat-icon>
+                                </button>
+                                <button mat-icon-button color="primary"
+                                  (click)="downloadFileDocUUIDPdf(photoProoffile.docFileName, photoProoffile.docUUID, 'pdf')"
+                                  title="Download">
+                                  <mat-icon>download</mat-icon>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Change -- Aman -- End -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Aman -- End-->
+
+              </div>
+              <div class="row justify-content-end">
+
+                <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                  (click)="previousStep()">back</button>
+
+
+                <button mat-raised-button type="subhmit" color="primary" class="w-auto"
+                  (click)="nextStep()">Next</button>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            4. Area Details
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+          <div class="professional-details user-details mt-3">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Area Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+
+                <div class="row">
+                  <div *ngIf="FORM_NAME=='SARAL'" class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                    <mat-label class="d-block mb-2">Weather the plot is corner plot</mat-label>
+                    <mat-radio-group [(ngModel)]="saralOneView.areaDetails.isCornerPlot" aria-label="Select an option"
+                      [disabled]="true">
+                      <mat-radio-button [value]="'YES'">Yes</mat-radio-button>
+                      <mat-radio-button [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Plot Area</mat-label>
+                      <input matInput placeholder="Plot Area" [disabled]="true"
+                        [value]="saralOneView.areaDetails.plotArea">
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                    <mat-label class="d-block mb-2">Is Area Under Road Widening? </mat-label>
+                    <mat-radio-group [(ngModel)]="saralOneView.areaDetails.isAreaUnderRoadWidening"
+                      aria-label="Select an option" class="w-100" [disabled]="true">
+                      <mat-radio-button [value]="'YES'">Yes</mat-radio-button>
+                      <mat-radio-button [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Area Affected Under Road Widening </mat-label>
+                      <input matInput type="number" [disabled]="true" placeholder="Area Affected Under Road Widening"
+                        [value]="saralOneView.areaDetails.areaAffectedUnderRoadWidening">
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12 d-flex align-items-center">
+                    <div class="form-group mb-0">
+                      <label for="" class="customeLabelFont">Net Plot Area
+                        {{saralOneView.areaDetails.netPlotArea}}
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                    <mat-label class="d-block mb-2">Mechanical Ventilation</mat-label>
+                    <mat-radio-group [(ngModel)]="saralOneView.areaDetails.mechanicalVentilation"
+                      aria-label="Select an option" class="w-100" [disabled]="true">
+                      <mat-radio-button [value]="'YES'">Yes</mat-radio-button>
+                      <mat-radio-button [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-label class="d-block mb-2 ">Would you like to handover required Area for
+                      road widening free of cost before applying for occupancy cum completion
+                      certificate</mat-label>
+                    <mat-radio-group [(ngModel)]="saralOneView.areaDetails.consentlikeToHandoverAreaForRoadWidening"
+                      aria-label="Select an option" class="w-100" [disabled]="true">
+                      <mat-radio-button [value]="'YES'">Yes</mat-radio-button>
+                      <mat-radio-button [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xl-4 col-lg-6 col-12">
+                    <mat-label class="d-block mb-2">Do you required to get the FAR benefit on gross
+                      plot
+                      area</mat-label>
+                    <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+                      <mat-radio-button class="m-0 me-5" [checked]="true"
+                        [value]="saralOneView.areaDetails.isRequiredToGetTheFARBenefit">Yes </mat-radio-button>
+                      <mat-radio-button class="m-0">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-12">
+                    <mat-label class="d-block mb-2">Do you want to take the benefit of lower category setback
+                    </mat-label>
+                    <mat-radio-group [(ngModel)]="saralOneView.areaDetails.wantToTakeTheBenefitOfLowerCategory"
+                      aria-label="Select an option" class="w-100" [disabled]="true">
+                      <mat-radio-button [value]="'YES'">Yes</mat-radio-button>
+                      <mat-radio-button [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-12">
+                    <mat-label class="d-block mb-2">FAR/Gr. Goverage</mat-label>
+                    <mat-radio-group [(ngModel)]="saralOneView.areaDetails.groundCoverage" aria-label="Select an option"
+                      class="w-100" [disabled]="true">
+                      <mat-radio-button [value]="'YES'">Yes</mat-radio-button>
+                      <mat-radio-button [value]="'NO'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+
+              </div>
+              <div class="row justify-content-end">
+
+                <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                  (click)="previousStep()">back</button>
+
+
+                <button mat-raised-button type="subhmit" color="primary" class="w-auto"
+                  (click)="nextStep()">Next</button>
+              </div>
+            </div>
+          </div>
+
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            5. Floor Wise Area
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+          <div class="choose-password user-details">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Floor Wise Area</h3>
+              <!-- Aman -- End-->
+              <div class="row align-items-center justify-content-center">
+                <div class="col-xl-1 col-lg-12 col-md-12 col-sm-12 col-12">
+                  <h4>S.No</h4>
+                </div>
+                <div class="col-xl-2 col-lg-2 col-lg-2 col-sm-2 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none">
+                  <h4>Floor</h4>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-lg-3 col-sm-3 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none">
+                  <h4>Proposed Built-up Area</h4>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-lg-3 col-sm-3 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none">
+                  <h4>Area free from FAR</h4>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-lg-3 col-sm-3 col-11 d-xl-block d-lg-none d-md-none d-sm-none d-none">
+                  <h4>Net FAR Area</h4>
+                </div>
+              </div>
+              <div *ngFor="let floorWise of saralOneView.floorWiseAreaModel.basement; index as i">
+                <div class="row align-items-center">
+                  <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                    <p class="fs-6">{{floorWise.displayOrder}}</p>
+                  </div>
+                  <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                    <p class="fs-6">Basement-{{floorWise.displayOrder}}</p>
+                    <input type="hidden">
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Proposed Built-up Area</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Proposed Built-up Area</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.builtUpArea}}">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Area free from FAR</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Area free from FAR</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.areaFreeFAR}}">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Net FAR Area</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12 position-relative">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Net FAR Area</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.netFar}}">
+                    </mat-form-field>
+
+                  </div>
+                </div>
+              </div>
+              <div *ngFor="let floorWise of saralOneView.floorWiseAreaModel.stilt; index as i">
+                <div class="row align-items-center ">
+                  <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                    <p class="fs-6">{{floorWise.displayOrder}}</p>
+                  </div>
+                  <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                    <p class="fs-6">Stilt-{{floorWise.displayOrder}}</p>
+                    <input type="hidden">
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Proposed Built-up Area</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Proposed Built-up Area</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.builtUpArea}}">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Area free from FAR</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Area free from FAR</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.areaFreeFAR}}">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Net FAR Area</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12 position-relative">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Net FAR Area</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.netFar}}">
+                    </mat-form-field>
+
+                  </div>
+                </div>
+              </div>
+              <div *ngFor="let floorWise of saralOneView.floorWiseAreaModel.floor; index as i">
+                <div class="row align-items-center ">
+                  <div class="col-xl-1 col-lg-1 col-md-1 col-sm-1 col-1">
+                    <p class="fs-6">{{floorWise.displayOrder}}</p>
+                  </div>
+                  <div class="col-xl-2 col-lg-10 col-md-10 col-sm-10 col-10">
+                    <p class="fs-6">floor-{{floorWise.displayOrder}}</p>
+                    <input type="hidden">
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Proposed Built-up Area</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Proposed Built-up Area</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.builtUpArea}}">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Area free from FAR</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Area free from FAR</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.areaFreeFAR}}">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-xl-none d-lg-block">
+                    <p>Net FAR Area</p>
+                  </div>
+                  <div class="col-xl-3 col-lg-6 col-md-12 col-sm-12 col-12 position-relative">
+                    <mat-form-field appearance="fill" class="example-full-width">
+                      <mat-label>Net FAR Area</mat-label>
+                      <input type="number" matInput placeholder="basement" [disabled]="true"
+                        value="{{floorWise.netFar}}">
+                    </mat-form-field>
+
+                  </div>
+                </div>
+              </div>
+              <br><br>
+              <br><br>
+              <div class="row align-items-center justify-content-center">
+                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                  <h4>Total Proposed Built-up Area (Including basement & stilt):-
+                    <span>{{saralOneView.floorWiseAreaModel.totalProposedBuiltUpArea}}</span>
+                  </h4>
+                </div>
+                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                  <h4>Total Covered Area (Countable In FAR):-
+                    <span>{{saralOneView.floorWiseAreaModel.totalCoveredArea}}</span>
+
+                  </h4>
+                </div>
+
+                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                  <h4>Total Area free from FAR:-
+                    <span>{{saralOneView.floorWiseAreaModel.totalAreaFreeFromFar}}</span>
+
+                  </h4>
+                </div>
+                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+                  <h3>Total Net FAR Area:-
+                    <span>{{saralOneView.floorWiseAreaModel.totoalNetFarArea}}</span>
+
+                  </h3>
+                </div>
+              </div>
+              <div class="row justify-content-end">
+
+                <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                  (click)="previousStep()">back</button>
+
+
+                <button mat-raised-button type="subhmit" color="primary" class="w-auto"
+                  (click)="nextStep()">Next</button>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            6. Proposed vital Component Details
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+          <div class="professional-details user-details mt-3">
+
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Proposed vital Component Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Ground Coverage (In %) </mat-label>
+                    <input matInput type="number" placeholder="Ground Coverage (In %)" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.groundCoverageInPerc}}">
+
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Ground Coverage (In Sqm) </mat-label>
+                    <input matInput type="number" placeholder="Ground Coverage (In Sqm)" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.groundCoverageInSqmt}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Proposed Height of Building </mat-label>
+                    <input matInput placeholder="Proposed Height of Building" type="number" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.proposedHeightBuilding}}">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>FAR (In %) </mat-label>
+                    <input matInput type="number" placeholder="FAR (In %)" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.farInPerc}}">
+
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>FAR (in Sqm) </mat-label>
+                    <input matInput type="number" placeholder="FAR (in Sqm)" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.farInSqmt}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>ROW (in Mtr)</mat-label>
+                    <input matInput type="number" placeholder="ROW (in Mtr)" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.rowInSqmt}}">
+
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Parking Standard (ECS) </mat-label>
+                    <input matInput type="number" placeholder="Parking Standard (ECS)" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.parkingStandardECS}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Dwelling Unit </mat-label>
+                    <input matInput type="number" placeholder="Dwelling Unit" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.dwellingUnit}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Front Setback </mat-label>
+                    <input matInput type="number" placeholder="Front Setback" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.frontSetback}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Rear Setback </mat-label>
+                    <input matInput type="number" placeholder="Rear Setback" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.rearSetback}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Side 1 Setback </mat-label>
+                    <input matInput type="number" placeholder="Side 1 Setback" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.sideOneSetback}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Side 2 Setback</mat-label>
+                    <input matInput type="number" placeholder="Side 2 Setback" [disabled]="true"
+                      value="{{saralOneView.vitalComponentDetails.sideTwoSetback}}">
+
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row justify-content-end">
+                <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                  (click)="previousStep()">back</button>
+
+
+                <button mat-raised-button type="subhmit" color="primary" class="w-auto"
+                  (click)="nextStep()">Next</button>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab *ngIf="saralOneView&&saralOneView?.workerDetails">
+          <ng-template mat-tab-label>
+            7. Worker details
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+          <div class="professional-details user-details mt-3">
+
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Worker details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Use Of Factory</mat-label>
+                    <input matInput type="text" placeholder="Use Of Factory" [disabled]="true"
+                      [value]="saralOneView.workerDetails.useOfFactory">
+
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Male Workers </mat-label>
+                    <input matInput type="number" placeholder="Male Workers" [disabled]="true"
+                      value="{{saralOneView.workerDetails.maleWorkers}}">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Female Workers </mat-label>
+                    <input matInput type="number" placeholder="female Workers" [disabled]="true"
+                      value="{{saralOneView.workerDetails.femaleWorkers}}">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Total Workers</mat-label>
+                    <input matInput type="number" placeholder="total Workers" [disabled]="true"
+                      value="{{saralOneView.workerDetails.totalWorkers}}">
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row justify-content-end">
+                <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                  (click)="previousStep()">back</button>
+
+
+                <button mat-raised-button type="subhmit" color="primary" class="w-auto"
+                  (click)="nextStep()">Next</button>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            {{saralOneView.workerDetails!=null?'8':'7'}}. Attach Drawing/PDF
+            &nbsp;
+            <span>
+              <mat-icon class="success-green-icon ">check_circle</mat-icon>
+            </span>
+          </ng-template>
+
+          <div class="">
+            <!-- Aman -- Start-->
+            <h3 class="heading-title ">Attach Drawing/PDF</h3>
+            <!-- Aman -- End-->
+            <div class="table custome-table2 table-responsive-md">
+              <div class="table-header">
+                <div class="header__item">
+                  <span id="name" class="custom-header">Document Type</span>
+                </div>
+                <div class="header__item">
+                  <span id="wins" class="custom-header" href="">Document Name</span>
+                </div>
+                <div class="header__item">
+                  <span id="draws" class="custom-header" href="">Download</span>
+                </div>
+              </div>
+              <div class="table-content">
+                <div class="table-row"
+                  *ngFor="let buildingPlanFor of saralOneView.drawingDetails.buildingPlan; index as i">
+                  <div class="table-data">{{buildingPlanFor.docContentType}}</div>
+                  <div class="table-data">{{ buildingPlanFor.docFileName}}</div>
+                  <div class="table-data">
+                    <span (click)="downloadFileDocUUID(buildingPlanFor.docFileName, buildingPlanFor.docUUID)"
+                      class="ms-2 download cursor-pointer">
+                      <mat-icon class="text-primary">download</mat-icon>
+                    </span>
+                  </div>
+                  <!-- <div class="table-data">
+                    
+                    ---{{buildingPlanFor|json}}
+                  </div> -->
+                </div>
+
+                <div class="table-row"
+                  *ngFor="let buildingPlanFor of saralOneView.drawingDetails.layoutPlan; index as i">
+                  <div class="table-data">{{buildingPlanFor.docContentType}}</div>
+                  <div class="table-data">{{ buildingPlanFor.docFileName}}</div>
+                  <div class="table-data">
+                    <span (click)="downloadFileDocUUID(buildingPlanFor.docFileName, buildingPlanFor.docUUID)"
+                      class=" ms-2 download cursor-pointer">
+                      <mat-icon class="text-primary">download</mat-icon>
+                    </span>
+                  </div>
+                </div>
+                <div class="table-row"
+                  *ngFor="let buildingPlanFor of saralOneView.drawingDetails.otherPlan; index as i">
+                  <div class="table-data">{{buildingPlanFor.docContentType}}</div>
+                  <div class="table-data">{{ buildingPlanFor.docFileName}}</div>
+                  <div class="table-data">
+                    <span (click)="downloadFileDocUUID(buildingPlanFor.docFileName, buildingPlanFor.docUUID)"
+                      class=" ms-2 download cursor-pointer">
+                      <mat-icon class="text-primary">download</mat-icon>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="container">
+
+            <div class="row justify-content-end">
+              <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                (click)="previousStep()">back</button>
+
+
+              <button mat-raised-button type="subhmit" color="primary" class="w-auto" (click)="nextStep()">Next</button>
+            </div>
+          </div>
+        </mat-tab>
+      </div>
+
+      <!-- Tanya Start  -->
+
+      <mat-tab label="{{
+          saralOneView.workerDetails != null ? '9' : '8'
+        }}.  Ownership Document Details">
+        <div class="professional-details user-details mt-3">
+          <form [formGroup]="listOwnerShipForm" (ngSubmit)="submitListOwnerShipForm()">
+            <!-- Aman -- Start-->
+            <h3 class="heading-title ">Ownership Document Details</h3>
+            <!-- Aman -- End-->
+            <div class="container" formArrayName="listOwnerShipDocFileDoc"
+              *ngFor="let document of ownershipDocuments.controls; index as i">
+              <div class="row" [formGroupName]="i">
+                <div class="col-xl-3 col-lg-4 col-md-12 col-sm-12 col-12">
+                  <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Ownership Document type </mat-label>
+                    <mat-select formControlName="documentType">
+                      <mat-option *ngFor="let document of ownershipDocumenttyp" [value]="document">
+                        {{ document }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-12 col-sm-12 col-12" *ngIf="selectDocumentOwnership(i)">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Name of Document</mat-label>
+                    <input matInput placeholder="Document Name" formControlName="nameOfDocument" />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-lg-6 col-md-12 col-12">
+                  <div class="input-group custom-upload-file-button position-relative">
+                    <label class="input-group-text" for="inputGroupFileLOS{{ i }}">Upload - .PDF</label>
+                    <input type="file" class="form-control" id="inputGroupFileLOS{{ i }}" (change)="
+                        ownershipDocumentDetailsFile(
+                          $event,
+                          i,
+                          listOwnerShipForm,
+                          'listOwnerShipDocFileDoc'
+                        )
+                      " #BuildingPlan />
+                    <!-- Buttons Row: Add, View, Delete -->
+                    <div class="d-flex align-items-center mt-2 gap-2">
+                      <button mat-icon-button color="black" type="button" (click)="addOwnershipDocument()"
+                        *ngIf="i <= 0" matTooltip="Add Row">
+                        <mat-icon>add</mat-icon>
+                      </button>
+
+                      <button mat-icon-button color="black" type="button" (click)="removeOwnershipDocument(i)"
+                        *ngIf="i > 0">
+                        <mat-icon class="">close</mat-icon>
+                      </button>
+
+                      <!-- View Uploaded File -->
+                      <button mat-icon-button color="primary" type="button" (click)="viewOwnershipDocument(i)"
+                        *ngIf="uploadedFiles[i]" matTooltip="View File">
+                        <mat-icon>visibility</mat-icon>
+                      </button>
+
+                      <!-- Delete Uploaded File -->
+                      <button mat-icon-button color="warn" type="button" (click)="deleteOwnershipDocumentFile(i)"
+                        *ngIf="uploadedFiles[i]" matTooltip="Delete File">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end me-2 mt-3">
+              <button mat-raised-button type="button" color="none`" class="me-2" (click)="previousStep()">
+                back
+              </button>
+              <button mat-raised-button type="subhmit" color="primary" [disabled]="!listOwnerShipForm.valid">
+                Next
+              </button>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Tanya End here -->
+
+      <mat-tab label="{{saralOneView.workerDetails!=null?'10':'9'}}. Supervision II " [disabled]="supervision">
+        <div class="professional-details user-details mt-3">
+          <form [formGroup]="superVisorDetails" (ngSubmit)="supervisionIIFormSubmit()">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Supervision II Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Licence Number</mat-label>
+                    <mat-select formControlName="licenseNum" (ngModelChange)="superVisorLicenceNumber($event)">
+                      <mat-option [value]="">
+                        --select Licence Number
+                      </mat-option>
+                      <mat-option *ngFor="let data of superVisorLicenceNumbers" [value]="data">
+                        {{data}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <!-- {{superVisorLicenceNumberData.engineerName}} -->
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100" [ariaDisabled]="true">
+                    <mat-label>Name</mat-label>
+                    <input matInput placeholder="Name of the owner" formControlName="supervisorName">
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Address</mat-label>
+                    <input matInput placeholder="Address" formControlName="address">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Landline Number</mat-label>
+                    <input matInput placeholder="Landline Number" formControlName="suplandLineNum">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Mobile Number</mat-label>
+                    <input matInput placeholder="Mobile Number" type="number" formControlName="supmobileNum">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Email ID</mat-label>
+                    <input matInput placeholder="Email ID" formControlName="supemailId">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Alternate Email Id</mat-label>
+                    <input matInput placeholder="Alternate Email Id" formControlName="supalternateEmailId">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Registration Valid up to Month</mat-label>
+                    <input matInput placeholder="Registration Valid up to Month" formControlName="regValidMonth">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Registration Valid up to Year</mat-label>
+                    <input matInput placeholder="Registration Valid up to Year" formControlName="regValidYear">
+
+                  </mat-form-field>
+                </div>
+
+
+
+              </div>
+            </div>
+            <div class="d-flex justify-content-end me-2">
+              <button mat-raised-button type="button" color="none`" class="me-2" (click)="previousStep()">back</button>
+              <!-- <button mat-raised-button type="subhmit" color="primary" (click)="nextStep()">Next</button> -->
+              <button mat-raised-button type="subhmit" [disabled]="!superVisorDetails.valid"
+                color="primary">Next</button>
+            </div>
+          </form>
+        </div>
+
+      </mat-tab>
+      <mat-tab label="{{saralOneView.workerDetails!=null?'11':'10'}}. Architect/Engineer/Supervisor Details "
+        [disabled]="architectEng">
+        <div class="choose-password user-details" fxLayout="row" fxLayoutAlign="space-between center">
+          <form [formGroup]="AESDetailsForm" (ngSubmit)="architectEngSubmit()">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Architect/Engineer/Supervisor Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100" [ariaDisabled]="true">
+                    <mat-label>council Arch. RegNo.</mat-label>
+                    <input matInput placeholder="Name of the owner" formControlName="name"
+                      value="{{architectLicenceNumberData.councilArchRegNo}}">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100" [ariaDisabled]="true">
+                    <mat-label>Name</mat-label>
+                    <input matInput placeholder="Name of the owner" formControlName="name"
+                      value="{{architectLicenceNumberData.firstName}} {{architectLicenceNumberData.lastName}}">
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Address</mat-label>
+                    <input matInput placeholder="Address" formControlName="address"
+                      value="{{architectLicenceNumberData.address}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Landline Number
+                    </mat-label>
+                    <input matInput placeholder="Landline Number" formControlName="landlineNumber"
+                      value="{{architectLicenceNumberData.landlineNo}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Mobile Number</mat-label>
+                    <input matInput placeholder="Mobile Number" type="number"
+                      value="{{architectLicenceNumberData.mobileNo}}" formControlName="mobile">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Email ID</mat-label>
+                    <input matInput placeholder="Email ID" formControlName="email"
+                      value="{{architectLicenceNumberData.email}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Alternate Email Id</mat-label>
+                    <input matInput placeholder="Alternate Email Id" value="{{architectLicenceNumberData.altEmailId}}"
+                      formControlName="alternetEmail">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Registration Valid up to Month</mat-label>
+                    <input matInput placeholder="Registration Valid up to Month" formControlName="registrationMonth"
+                      value="{{architectLicenceNumberData.validMonth}}">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Registration Valid up to Year</mat-label>
+                    <input matInput placeholder="Registration Valid up to Year" formControlName="registrationYear"
+                      value="{{architectLicenceNumberData.validYear}}">
+
+                  </mat-form-field>
+                </div>
+
+
+
+              </div>
+            </div>
+            <div class="d-flex justify-content-end me-2">
+              <button mat-raised-button type="button" color="none`" class="me-2" (click)="previousStep()">back</button>
+
+              <button mat-raised-button type="subhmit" color="primary">Next</button>
+            </div>
+          </form>
+        </div>
+
+      </mat-tab>
+      <mat-tab label="{{saralOneView.workerDetails!=null?'12':'11'}}. Structural Engineer Details "
+        [disabled]="structuralEng">
+        <div class="professional-details user-details mt-3">
+          <form [formGroup]="structuraldetails" (ngSubmit)="structuralEngineerDetailsSubmit()">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Structural Engineer Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Licence Number SE</mat-label>
+                    <mat-select formControlName="licenseNum" (ngModelChange)="SELicenceNumber($event)">
+                      <mat-option [value]="">
+                        --select Licence Number
+                      </mat-option>
+                      <mat-option *ngFor="let data of SENumbers" [value]="data">
+                        {{data}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100" [ariaDisabled]="true">
+                    <mat-label>Name</mat-label>
+                    <input matInput placeholder="Name of the owner" formControlName="sesupervisorName">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Address</mat-label>
+                    <input matInput placeholder="Address" formControlName="address">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Landline Number</mat-label>
+                    <input matInput placeholder="Landline Number" formControlName="sesuplandLineNum">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Mobile Number</mat-label>
+                    <input matInput placeholder="Mobile Number" formControlName="sesupmobileNum">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Email ID</mat-label>
+                    <input matInput placeholder="Email ID" formControlName="sesupemailId">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Alternate Email Id</mat-label>
+                    <input matInput placeholder="Alternate Email Id" formControlName="alternetEmail">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Registration Valid up to Month</mat-label>
+                    <input matInput placeholder="Registration Valid up to Month" formControlName="regValidMonth">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Registration Valid up to Year</mat-label>
+                    <input matInput placeholder="Registration Valid up to Year" formControlName="regValidYear">
+
+                  </mat-form-field>
+                </div>
+
+
+
+              </div>
+            </div>
+            <div class="d-flex justify-content-end me-2">
+              <button mat-raised-button type="button" color="none`" class="me-2" (click)="previousStep()">back</button>
+              <!-- <button mat-raised-button type="subhmit" color="primary" (click)="nextStep()">Next</button> -->
+              <button mat-raised-button type="subhmit" color="primary"
+                [disabled]="!structuraldetails.valid">Next</button>
+            </div>
+          </form>
+        </div>
+
+      </mat-tab>
+
+      <mat-tab label="{{saralOneView.workerDetails!=null?'13':'12'}}. NOC Details" [disabled]="delhiJal">
+        <div class="professional-details user-details" fxLayout="row" fxLayoutAlign="space-between center">
+          <form [formGroup]="djbDetails" (ngSubmit)="delhiJalBoardSubmit()">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">NOC Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <h3 class="font-weight-bold">Delhi Jal Board Details</h3>
+                <div class="col-xl-12 col-lg-12 col-12">
+                  <mat-label class="d-block">Do you have water connection?</mat-label>
+                  <mat-radio-group aria-label="Select an option" [ngModel]="'No'" class="w-100"
+                    formControlName="isWaterConnection">
+                    <mat-radio-button value='Yes' class="m-0" (click)="haveConnection(true)">Yes
+                    </mat-radio-button>
+                    <mat-radio-button value='No' class="m-0" (click)="haveConnection(false)">No
+                    </mat-radio-button>
+                  </mat-radio-group>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-12"></div>
+                <div class="col-xl-12 col-lg-12 col-12"></div>
+
+                <div class="col-xl-4 col-lg-6 col-12" *ngIf="connectionNumber">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label for="connectionNumber">Connection Number</mat-label>
+                    <input matInput placeholder="Number Of Connections" id="connectionNumber" type="number"
+                      formControlName="connectionNumber" value="0" (keyup)="getNumberInputMin($event)">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-12" *ngIf="!connectionNumber">
+                  <mat-form-field appearance="fill" class="input-control">
+                    <mat-label>Number Of DJB Connection Required</mat-label>
+                    <mat-select formControlName="noOfConn">
+                      <mat-option *ngFor="let salutation of numberOfConnectionArray" [value]="salutation">
+                        {{salutation}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div *ngIf="!connectionNumber" class="row mt-5">
+                  <p class="text-danger">
+                    NOTE : You will have to apply for DJB NOC at the time of
+                    completion certificate.
+                  </p>
+                </div>
+
+              </div>
+              <div class="row">
+                <h3 class="font-weight-bold">Tree(s) Details</h3>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <mat-label class="mb-2">Do You have Tree inside or outside the plot</mat-label>
+                  <mat-radio-group aria-label="Select an option" formControlName="isTree">
+                    <mat-radio-button [value]="'Y'">Yes</mat-radio-button>
+                    <mat-radio-button [value]="'N'">No</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+                <div
+                  class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 d-flex justify-content-center flex-column align-items-center"
+                  *ngIf="djbDetails.value.isTree=='N'">
+                  <h3 class="text-danger">I here by undertake that there is no Tree(s) exist inside or outside the plot
+                    area </h3>
+                  <mat-checkbox class="example-margin" formControlName="isNoTree">I Agree</mat-checkbox>
+
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12" *ngIf="djbDetails.value.isTree=='Y'">
+                  <div formArrayName="isTreePhotographInside"
+                    *ngFor="let document of isTreephotoGraphInside.controls; let i = index" class="">
+                    <div class="row" [formGroupName]="i">
+                      <div class="col-lg-6 col-md-12 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Tree inside the plot Boundary</mat-label>
+                          <input matInput placeholder="document name" formControlName="docName">
+                        </mat-form-field>
+                      </div>
+                      <div class="col-lg-6 col-md-12 col-12">
+                        <div class="input-group custom-upload-file-button">
+                          <label class="input-group-text" for="isTreePhotographInside{{i}}">Upload - .PDF</label>
+                          <input type="file" class="form-control" id="isTreePhotographInside{{i}}"
+                            (change)="ownershipDocumentDetailsFile($event,i,djbDetails,'isTreePhotographInside')"
+                            #photograph>
+                          <input type="hidden" name="" formControlName="docFileName">
+
+                          <!-- <span class="d-flex align-items-center position-absolute add-row-icon"
+                            (click)="addTreePhotographInside(i)" *ngIf="i<=0 &&i<5 ">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span> -->
+                          <!-- <span class="d-flex align-items-center position-absolute add-row-icon"
+                            (click)="removeTreePhotographInside(i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span> -->
+
+                          <!-- Aman -- Start -->
+                          <!-- Buttons Row: Add, View, Delete -->
+                          <div class="d-flex align-items-center mt-2 gap-2">
+                            <button mat-icon-button color="black" type="button" (click)="addTreePhotographInside(i)"
+                              *ngIf="i<=0 &&i<5" matTooltip="Add Row">
+                              <mat-icon>add</mat-icon>
+                            </button>
+
+                            <button mat-icon-button color="black" type="button" (click)="removeTreePhotographInside(i)"
+                              *ngIf="i>0">
+                              <mat-icon class="">close</mat-icon>
+                            </button>
+
+                            <!-- View Uploaded File -->
+                            <button mat-icon-button color="primary" type="button"
+                              (click)="viewTreePhotographDocument(i)" *ngIf="uploadedTreePhotographFiles[i]"
+                              matTooltip="View File">
+                              <mat-icon>visibility</mat-icon>
+                            </button>
+
+                            <!-- Delete Uploaded File -->
+                            <button mat-icon-button color="warn" type="button"
+                              (click)="deleteTreePhotographDocumentFile(i)" *ngIf="uploadedTreePhotographFiles[i]"
+                              matTooltip="Delete File">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </div>
+                          <!-- Aman -- End -->
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <div formArrayName="isTreephotoGraphOutside"
+                    *ngFor="let document of isTreephotoGraphOutside.controls; let i = index" class="">
+                    <div class="row" [formGroupName]="i">
+                      <div class="col-lg-6 col-md-12 col-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Tree outside the plot Boundary</mat-label>
+                          <input matInput placeholder="document name" formControlName="docName">
+                        </mat-form-field>
+                      </div>
+                      <div class="col-lg-6 col-md-12 col-12">
+                        <div class="input-group custom-upload-file-button">
+                          <label class="input-group-text" for="isTreephotoGraphOutside{{i}}">Upload - .PDF</label>
+                          <input type="file" class="form-control" id="isTreephotoGraphOutside{{i}}"
+                            (change)="ownershipDocumentDetailsFile($event,i,djbDetails,'isTreephotoGraphOutside')"
+                            #photograph>
+                          <input type="hidden" name="" formControlName="docFileName">
+
+                          <!-- Aman -- Start -->
+                          <!-- Buttons Row: Add, View, Delete -->
+                          <div class="d-flex align-items-center mt-2 gap-2">
+                            <button mat-icon-button color="black" type="button" (click)="addTreePhotographOutside()"
+                              *ngIf="i<=0">
+                              <mat-icon>add</mat-icon>
+                            </button>
+
+                            <button mat-icon-button color="black" type="button" (click)="removeTreePhotographOutside(i)"
+                              *ngIf="i>0">
+                              <mat-icon class="">close</mat-icon>
+                            </button>
+
+                            <!-- View Uploaded File -->
+                            <button mat-icon-button color="primary" type="button"
+                              (click)="viewTreePhotographDocumentOutside(i)" *ngIf="uploadedTreePhotographOutside[i]"
+                              matTooltip="View File">
+                              <mat-icon>visibility</mat-icon>
+                            </button>
+
+                            <!-- Delete Uploaded File -->
+                            <button mat-icon-button color="warn" type="button"
+                              (click)="deleteTreePhotographDocumentOutside(i)" *ngIf="uploadedTreePhotographOutside[i]"
+                              matTooltip="Delete File">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </div>
+                          <!-- Aman -- End -->
+
+                          <!-- <span class="d-flex align-items-center position-absolute add-row-icon"
+                            (click)="addTreePhotographOutside()" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon"
+                            (click)="removeTreePhotographOutside(i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+            <div class="d-flex justify-content-end me-2">
+              <button mat-raised-button type="button" color="none`" class="me-2" (click)="previousStep()">back</button>
+              <button mat-raised-button type="subhmit" color="primary" [disabled]="!djbDetails.valid">Next</button>
+              <!-- <button mat-raised-button type="subhmit" color="primary" [disabled]="!djbDetails.valid">Next</button> -->
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+      <mat-tab label="{{saralOneView.workerDetails!=null?'14':'13'}}. Labour Department Details" [disabled]="labourDep">
+        <div class="professional-details user-details" fxLayout="row" fxLayoutAlign="space-between center">
+          <form [formGroup]="labourDetails" (ngSubmit)="labourDepartmentDetailsSubmit()">
+            <div class="container">
+              <!-- Aman -- Start-->
+              <h3 class="heading-title ">Labour Department Details</h3>
+              <!-- Aman -- End-->
+              <div class="row">
+                <div class="col-xl-6 col-lg-12 col-sm-12 col-12">
+                  <mat-form-field class="example-full-width" appearance="fill">
+                    <mat-label>Tentative Date Of Start Of Construction</mat-label>
+                    <input readonly placeholder="Choose from calendar" matInput [min]="startAfterDate45"
+                      [matDatepicker]="frompicker" formControlName="startOfConstructionDate">
+                    <mat-datepicker-toggle matSuffix [for]="frompicker"></mat-datepicker-toggle>
+                    <mat-datepicker #frompicker></mat-datepicker>
+                  </mat-form-field>
+
+                </div>
+                <div class="col-xl-6  col-lg-12 col-sm-12 col-12">
+                  <mat-form-field class="example-full-width" appearance="fill">
+                    <mat-label>Tentative Date Of End Of Construction</mat-label>
+                    <input placeholder="Choose from calendar" matInput
+                      [min]="labourDetails.controls.startOfConstructionDate.value" [max]="newYearDate"
+                      [matDatepicker]="topicker" formControlName="endOfConstructionDate">
+                    <mat-datepicker-toggle matSuffix [for]="topicker"></mat-datepicker-toggle>
+                    <mat-datepicker #topicker></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end me-2">
+              <button mat-raised-button type="button" color="none`" class="me-2" (click)="previousStep()">back</button>
+              <button mat-raised-button type="subhmit" [disabled]="!labourDetails.valid" color="primary">Next</button>
+            </div>
+          </form>
+        </div>
+
+      </mat-tab>
+      <mat-tab label="{{saralOneView.workerDetails!=null?'15':'14'}}. Enter Geo-Cordinate Details"
+        [disabled]="enterGeo">
+        <div class="professional-details user-details">
+          <!-- Aman -- Start-->
+          <h3 class="heading-title ">Enter Geo-Cordinate Details</h3>
+          <!-- Aman -- End-->
+          <form [formGroup]="geoCordinate" (ngSubmit)="geoCordinateDetailsSubmit()">
+            <div class="container">
+              <div formArrayName="cordinates" *ngFor="let document of atitudeArray.controls; index as i">
+                <div class="row " [formGroupName]="i">
+                  <div class="col-lg-6 col-md-12 col-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Latitude(N)</mat-label>
+                      <input matInput placeholder="Ex. 123.12345678" type="number" formControlName="latitude">
+
+                    </mat-form-field>
+                  </div>
+                  <div
+                    class="col-lg-6 col-md-12 col-12 position-relative d-flex justify-content-center align-items-center">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Longitude (E)</mat-label>
+                      <input matInput caf type="number" formControlName="longitude">
+                    </mat-form-field>
+                    <span class="d-flex align-items-center mr-2 position-absolute add-row-icon"
+                      (click)="addAtitudeRow()" *ngIf="i<=0">
+                      <mat-icon class="darkIcon">add</mat-icon>
+                    </span>
+                    <span class="d-flex align-items-center mr-2 position-absolute add-row-icon darkIcon"
+                      (click)="removeaddAtitudeRow(i)" *ngIf="i>0">
+                      <mat-icon class="darkIcon">close</mat-icon>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="row ">
+                <div class="col-lg-6 col-md-12 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Site Elevation (AGL)</mat-label>
+                    <input matInput placeholder="in meters" type="number" formControlName="siteElevation">
+
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-md-12 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Building Height (AGL)</mat-label>
+                    <input matInput placeholder="in meters" type="number" formControlName="buildingHeight">
+
+                  </mat-form-field>
+                </div>
+                <div *ngIf="geoCordinate.controls['cordinates'].errors?.SameValueFound">
+                  <small class="text-danger">
+                    Coordinates cannot be duplicate.
+                  </small>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end me-2">
+              <button mat-raised-button type="button" color="none" class="me-2" (click)="previousStep()">back</button>
+              <button mat-raised-button type="submit" color="primary" [disabled]="!geoCordinate.valid">Next</button>
+            </div>
+          </form>
+        </div>
+
+      </mat-tab>
+
+
+
+      <!-- fixed above need to on below Aman -- Start-->
+      <mat-tab label="{{saralOneView.workerDetails!=null?'16':'15'}}. Building Photograph Details"
+        [disabled]="buildingPhotos">
+        <div class="professional-details user-details" fxLayout="row" fxLayoutAlign="space-between center">
+          <div class="conatiner">
+            <!-- Aman -- Start-->
+            <h3 class="heading-title ">Building Photograph Details</h3>
+            <!-- Aman -- End-->
+            <div class="row justify-content-center">
+              <form [formGroup]="buildingPhotographForm" (ngSubmit)="photographSubmit();FINAL_SUBMIT()">
+
+                <h3>Upload Building Photographs with set Back Details (Maximum 10)</h3>
+
+
+                <div formArrayName="photoGraphDetails"
+                  *ngFor="let document of buildingPhotographDocument.controls; index as i" class="">
+                  <div class="row" [formGroupName]="i">
+                    <div class="col-lg-6 col-md-12 col-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Document Name</mat-label>
+                        <input matInput placeholder="document name" formControlName="docName">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-12">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFilePGD{{i}}">Upload - .PDF</label>
+                        <input type="file" class="form-control" id="inputGroupFilePGD{{i}}"
+                          (change)="ownershipDocumentDetailsFile($event,i,buildingPhotographForm,'photoGraphDetails')"
+                          #photograph>
+                        <input type="hidden" name="" formControlName="docFileName">
+
+                        <!-- <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="addbuildingPhotograph('buildingPhotographDocument')" *ngIf="i<=0">
+                          <mat-icon class="darkIcon">add</mat-icon>
+                        </span>
+                        <span class="d-flex align-items-center position-absolute add-row-icon"
+                          (click)="removebuildingPhotograph('buildingPhotographDocument',i)" *ngIf="i>0">
+                          <mat-icon class="darkIcon">close</mat-icon>
+                        </span> -->
+
+                        <!-- Aman -- Start -->
+                        <!-- Buttons Row: Add, View, Delete -->
+                        <div class="d-flex align-items-center gap-2 mt-2">
+                          <!-- Add Button -->
+                          <button mat-icon-button color="primary" type="button"
+                            (click)="addbuildingPhotograph(buildingPhotographDocument)"
+                            *ngIf="i === 0 && buildingPhotographDocument.length < 10"
+                            matTooltip="Add another row (Max 10)">
+                            <mat-icon>add</mat-icon>
+                          </button>
+
+                          <!-- Remove Button -->
+                          <button mat-icon-button color="warn" type="button"
+                            (click)="removebuildingPhotograph(buildingPhotographDocument, i)" *ngIf="i > 0"
+                            matTooltip="Remove this row">
+                            <mat-icon>close</mat-icon>
+                          </button>
+
+                          <!-- View Uploaded File -->
+                          <button mat-icon-button color="primary" type="button" (click)="viewbuildingPhotograph(i)"
+                            *ngIf="uploadedbuildingPhotographFiles[i]" matTooltip="View File">
+                            <mat-icon>visibility</mat-icon>
+                          </button>
+
+                          <!-- Delete Uploaded File -->
+                          <button mat-icon-button color="warn" type="button" (click)="deletebuildingPhotograph(i)"
+                            *ngIf="uploadedbuildingPhotographFiles[i]" matTooltip="Delete File">
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                        </div>
+                        <!-- Aman -- End -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end me-2 mt-2">
+                  <button mat-raised-button type="button" color="none`" class="w-auto me-2"
+                    (click)="previousStep()">back</button>
+
+                  <button mat-raised-button type="subhmit" color="primary"
+                    [disabled]="!buildingPhotographForm.valid">Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

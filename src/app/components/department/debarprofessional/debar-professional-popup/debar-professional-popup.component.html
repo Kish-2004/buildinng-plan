@@ -1,0 +1,95 @@
+<mat-card *ngIf="modalData.id=='view-status'" style="padding: 0px; background-color: rgb(228, 245, 252) !important;">
+    <form>
+        <mat-card-header style="background-color: #001530; padding-bottom: 13px;">
+            <mat-card-title style="color: white;">Revoke</mat-card-title>
+        </mat-card-header>
+        <mat-card-content style="padding-top: 3%;">
+            <div class="row">
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Professional Name</mat-label>
+                    <input matInput name="nameArchitect" id="nameArchitect" [value]="reports?.loginId||'NA'" [disabled]="true"
+                      placeholder="Should be less then 50 characters" appUppercaseInput 
+                      readonly>
+                  </mat-form-field>
+                </div>
+                <div class="col-12 col-md-4 col-lg-4">
+                    <mat-form-field class="w-100">
+                      <mat-label>Debarred from </mat-label>
+                      <input matInput [matDatepicker]="dateofstart" placeholder="MM/DD/YYYY" 
+                         [disabled]="true" [value]="reports?.debarStartDate||'NA'">
+                      <mat-datepicker-toggle matIconSuffix [for]="dateofstart"></mat-datepicker-toggle>
+                      <mat-datepicker #dateofstart></mat-datepicker>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-12 col-md-4 col-lg-4">
+                    <mat-form-field class="w-100">
+                      <mat-label>Debarred to </mat-label>
+                      <input matInput [matDatepicker]="dateofEnd" placeholder="MM/DD/YYYY" 
+                         [disabled]="true" [value]="reports?.debarEndDate||'NA'">
+                      <mat-datepicker-toggle matIconSuffix [for]="dateofEnd"></mat-datepicker-toggle>
+                      <mat-datepicker #dateofEnd></mat-datepicker>
+                    </mat-form-field>
+                  </div>
+            </div>
+           
+        </mat-card-content>
+        <form [formGroup]="revokeForm" (ngSubmit)="debarSubmit()" >
+            <mat-card-content style="padding-top: 3%;">
+                <!-- [formGroup]="revokeForm" (ngSubmit)="debarSubmit()" -->
+                <div class="row">
+                      <div class="col-12 col-md-4 col-lg-4">
+                        <!-- <mat-form-field class="w-100">
+                          <mat-label>Debarred End Date </mat-label>
+                          <input matInput [matDatepicker]="dateofEnd" placeholder="MM/DD/YYYY" 
+                            formControlName="debarEndDate" >
+                          <mat-datepicker-toggle matIconSuffix [for]="dateofEnd"></mat-datepicker-toggle>
+                          <mat-datepicker #dateofEnd></mat-datepicker>
+                        </mat-form-field> -->
+                        <mat-form-field class="w-100">
+                            <mat-label>Debarred End Date</mat-label>
+                            <input matInput [matDatepicker]="picker" placeholder="MM/DD/YYYY"  formControlName="debarEndDate">
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                          </mat-form-field>
+                      </div>
+                      <div class="col-12 col-md-4 col-lg-4 pt-3">
+                        <div class="input-group custom-upload-file-button">
+                          <label class="input-group-text" for="debarLetter">Document 2</label>
+                          <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" (change)="uploadFile($event, revokeForm, 'debaredOrderLetterUUID','debaredOrderLetterUUID')" formGroupName="debaredOrderLetterUUID"
+                            class="form-control" id="inputGroupFile03"
+                            >
+                        </div>
+    
+                        <!-- <span 
+                          class="text-danger ml-2"><small>File size should less than 5MB </small> 
+                        </span>
+                        <span *ngIf="(debarForm.value.debarOtherDoc2UUID['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                        <span 
+                          class="text-danger ml-2"><small>Incorrect File Type</small> </span> -->
+                      </div>
+                </div>
+                <div class="row">
+                   
+  
+                    <div class="col-12 col-md-4 col-lg-4 pt-3">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Other Remark</mat-label>
+                        <input matInput name="debarOtherRemarks" id="debarOtherRemarks"
+                          placeholder="Should be more then 100 characters" formControlName="debarOtherRemarks"
+                          appUppercaseInput>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="col-md-12 text-center my-4">
+                    <!-- <button mat-raised-button color="" type="reset" class="me-3" (click)="previousStep()">Back</button> -->
+                    <button mat-raised-button color="primary" type="submit">Submit</button>
+                  </div>
+            </mat-card-content>
+</form>
+        <mat-card-actions align="end" style="margin-right: 28px; margin-bottom: 20px;">
+            <button id="action" mat-button (click)="getClose()" style="margin-right: 30px;">CLOSE</button>
+          </mat-card-actions>
+    </form>
+</mat-card>

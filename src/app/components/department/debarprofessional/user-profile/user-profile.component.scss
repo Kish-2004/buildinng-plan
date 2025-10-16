@@ -1,0 +1,17 @@
+.margin-top-5 {
+    margin-top: 90px;
+    padding-bottom: 90px
+}
+.margin-bottom-90{
+    margin-bottom: 90px;
+}
+.mat-dialog-actions {
+    // ...
+    &[align='end'] {
+      justify-content: flex-end;
+    }
+  
+    &[align='center'] {
+      justify-content: center;
+    }
+  }

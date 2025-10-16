@@ -1,0 +1,78 @@
+$largeLaptopScreen: 1694px;
+$laptopScreen: 1366px;
+$miniLaptopScreen: 1280px;
+$miniLaptopScreen2: 1150px;
+$iPadPro: 1020px;
+$iPad: 767px;
+$mobile: 566px;
+
+#accordionSidebar.left-bar{
+    background-color: #17263a;
+}.logo{
+    width: 80%;
+}
+.user-profile-img{
+    width: 60px;
+}
+.sidebar .nav-item .collapse .collapse-inner .collapse-item:hover, .sidebar .nav-item .collapsing .collapse-inner .collapse-item:hover{
+    background-color: transparent;
+}
+.sidebar .nav-item .collapse .collapse-inner .collapse-item, .sidebar .nav-item .collapsing .collapse-inner .collapse-item{
+    color: #fff;
+}
+.navbar.navbar-expand{
+    height: 84px;
+}
+
+.hamburgerToggleNone {
+    transition: .1s ease-in-out;
+    width: 65px !important;
+    overflow: hidden;
+
+    .nav-item,
+    .sidebar-brand {
+
+        span,
+        h4 {
+            opacity: 0;
+        }
+    }
+
+    .user-profile-img {
+        width: 35px;
+    }
+
+    #sidebarToggle {
+        transform: rotate(180deg);
+    }
+}
+@media (max-width: $iPad) {
+    .sidebar.hamburgerToggleNone {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 85px;
+        min-width: 200px !important;
+        z-index: 10000;
+        background-color: #030b24 !important;
+        .nav-item,
+        .sidebar-brand {
+            a{
+                display: flex;                
+            }
+            span,
+            h4 {
+                opacity: 1 !important;
+            }
+            i{
+                margin-right: 10px;
+            }
+        }
+    }
+
+    .sidebar.hamburgerToggleShow {
+        display: none;
+    }
+
+
+}

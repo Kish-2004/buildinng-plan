@@ -1,0 +1,1418 @@
+<!-- <div class="margin-bottom-90" *ngIf="showHeaderAndFooter">
+    <app-loginHeader></app-loginHeader>
+</div> -->
+
+<div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+</div>
+
+<div class="card position-relative">
+    <div class="dropdown" *ngIf="SHOW_DIGITAL_LETTER" >
+        <button class="btn bg-success text-light dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" style="margin-left: 48%;"
+          aria-haspopup="true" aria-expanded="false">
+          Download Letter
+        </button>
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a 
+              class="dropdown-item" 
+              *ngIf="SHOW_DIGITAL_LETTER"
+              (click)="downloadFileDocUUIDPdf(storeLetter.docFileName, storeLetter.docUUID, 'pdf')"
+              >{{downloadButtonTitle}}</a>
+        </div>
+    </div>
+    <form [formGroup]="seRegConfirmDocumentForm">
+    <div class="professional-details user-details pb-5">
+        <div class="container pb-5">
+            <div class="row border rounded">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col-sm-6 col-12">
+                            <p class="m-0">Registration Details</p>
+                        </div>
+                        <div class="col-sm-6 col-12 text-sm-end">
+                            <p class="m-0">Login ID:- {{loginId}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body my-4 registrationForm">
+                    <h2><strong>Personal Details</strong></h2>
+                    <hr>
+                    <div class="row">
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Salutation <span class="text-danger">*</span></mat-label>
+                                <select matNativeControl [disabled]="true">
+                                    <option>
+                                        {{((registrationType=="SE")?allStoredData?.['seDeatils']['salutation']:allStoredData?.['AES
+                                        Deatils ']['firstName'].substring(0,4)) || 'NA'}}</option>
+                                </select>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>First name <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['firstName']:allStoredData?.['AES Deatils ']['firstName'].substring(4)) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Middle name </mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['middleName']:allStoredData?.['AES Deatils ']['middleName']) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Last name <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['lastName']:allStoredData?.['AES Deatils ']['lastName']) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Relation Type <span class="text-danger">*</span></mat-label>
+                                <select matNativeControl [disabled]="true">
+                                    <option>
+                                        {{((registrationType=='SE')?allStoredData?.['seDeatils']['relation']:allStoredData?.['AES
+                                        Deatils ']['relation']) || 'NA'}}</option>
+                                </select>
+                            </mat-form-field>
+                        </div>
+
+
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Son of/Wife of/Daughter of <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['relationName']:allStoredData?.['AES Deatils ']['relationOf']) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Date of Birth <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="Date of Birth"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['birthDate']:allStoredData?.['AES Deatils ']['birthDate']) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Landline Number</mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['landlineNo']:allStoredData?.['AES Deatils ']['landlineNo'])  || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Mobile Number <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['mobileNo']:allStoredData?.['AES Deatils ']['mobileNo']) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Email <span class="text-danger">*</span></mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['emailId']:allStoredData?.['AES Deatils ']['emailId']) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Alternate Email</mat-label>
+                                <input matInput placeholder="First name"
+                                    [value]="((registrationType=='SE')?allStoredData?.['seDeatils']['altEmailId']:allStoredData?.['AES Deatils ']['altEmailId']) || 'NA'"
+                                    [disabled]="true">
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-12" *ngIf="registrationType=='SE'">
+                            <div class="row">
+                                <div class="col-xxl-4 col-xl-6 col-lg-6  my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Document Name</mat-label>
+                                        <input matInput placeholder="Document Name"
+                                            [value]="allStoredData?.['Documents']['Aadhar']?.docName" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-4 col-xl-6 col-lg-6 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Aadhar Number</mat-label>
+                                        <input matInput placeholder="Aadhar Number"
+                                            [value]="allStoredData?.['seDeatils']['aadharNumber']" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12">
+                                    <div class="d-flex" *ngIf="allStoredData?.['Documents']?.['Aadhar']?.remarks=='V' || isDisable || allStoredData?.['Documents']['Aadhar']?.remarks=='U' || allStoredData?.['Documents']['Aadhar']?.remarks==null">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>File Name</mat-label>
+                                            <input matInput placeholder="File Name"
+                                                [value]="allStoredData?.['Documents']['Aadhar']?.fileName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['Aadhar']?.fileName, allStoredData?.['Documents']['Aadhar']['docUuid'], allStoredData?.['Documents']['Aadhar']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                    <div *ngIf="(allStoredData?.['Documents']?.['Aadhar']?.remarks=='M') && !isDisable">
+                                        <div class="input-group custom-upload-file-button mb-xl-0">
+                                            <label class="input-group-text" for="personaleAdhar">E-Aadhar Card</label>
+                                            <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="eadharCard" class="form-control"
+                                                id="inputGroupFile01"
+                                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'eadharCard', 'Aadhar' )">
+                                        </div>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === null) && fileSizeValidate"
+                                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === '') && aadharFileNotFound"
+                                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === null) && fileTypeValidate"
+                                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12" *ngIf="(registrationType=='SE') && (allStoredData?.['Documents']['Aadhar']?.remarks=='M') && allStoredData">
+                            <div class="row">
+                                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Aadhar Number </mat-label>
+                                        <input matInput placeholder="Adhar-Card 12 number" (keyup)="checkAadharExist()"
+                                            formControlName="aadharNumber">
+                                    </mat-form-field>
+                                    <div *ngIf="seRegConfirmDocumentForm.get('aadharNumber')?.hasError('AadharExist')"
+                                        class="position-absolute bottom-0 mb-1">
+                                        <small class="text-danger mt-1">Aadhar is Already Registered.</small>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                    <div class="input-group custom-upload-file-button mb-xl-0">
+                                        <label class="input-group-text" for="personaleAdhar">E-Aadhar Card</label>
+                                        <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file"
+                                            formGroupName="eadharCard" class="form-control" id="inputGroupFile01"
+                                            (change)="uploadFile($event, seRegConfirmDocumentForm, 'eadharCard', registrationType!='SE'?'eadhaar':'Aadhar' )">
+                                    </div>
+
+                                    <span
+                                        *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === null) && fileSizeValidate"
+                                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                                    <span
+                                        *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] == '') && fileNotFound"
+                                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                                    <span
+                                        *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === null) && fileTypeValidate"
+                                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                                </div>
+                            </div>
+                        </div> -->
+                        
+                        <div class="col-md-12" *ngIf="(registrationType!='SE')">
+                            
+                            <div class="row">
+                                <div class="col-xxl-4 col-xl-6 col-lg-6  my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Document Name</mat-label>
+                                        <input matInput placeholder="Document Name"
+                                            [value]="allStoredData?.['Documents']['eadhaar']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-4 col-xl-6 col-lg-6 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Aadhar Number</mat-label>
+                                        <input matInput placeholder="Aadhar Number"
+                                            [value]="allStoredData?.['AES Deatils ']['aadharNumber']" [disabled]="true">
+
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12" >
+                                    <div class="d-flex" *ngIf="allStoredData?.['Documents']['eadhaar']?.remarks=='V' || isDisable || allStoredData?.['Documents']['eadhaar']?.remarks=='U' || allStoredData?.['Documents']['eadhaar']?.remarks==null">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>File Name</mat-label>
+                                            <input matInput placeholder="File Name"
+                                                [value]="allStoredData?.['Documents']['eadhaar']?.fileName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['eadhaar']?.fileName, allStoredData?.['Documents']['eadhaar']?.docUuid, allStoredData?.['Documents']['eadhaar']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                    <div *ngIf="(allStoredData?.['Documents']['eadhaar']?.remarks=='M') && !isDisable">
+                                        <div class="input-group custom-upload-file-button mb-xl-0">
+                                            <label class="input-group-text" for="personaleAdhar">E-Aadhar Card</label>
+                                            <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="eadharCard" class="form-control"
+                                                id="inputGroupFile01"
+                                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'eadharCard', 'eadhaar' )">
+                                        </div>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === null) && fileSizeValidate"
+                                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === '') && aadharFileNotFound"
+                                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.eadharCard['docUUID'] === null) && fileTypeValidate"
+                                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12" *ngIf="registrationType=='SE'" >
+                            <div class="row">
+                                <div class="col-xxl-4 col-xl-6 col-lg-6  my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Document Name</mat-label>
+                                        <input matInput placeholder="Document Name"
+                                            [value]="allStoredData?.['Documents']['PanCard']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-4 col-xl-6 col-lg-6 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>PAN Number</mat-label>
+                                        <input matInput placeholder="PAN Number"
+                                            [value]="allStoredData?.['seDeatils']['panNumber']" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12">
+                                    <div class="d-flex" *ngIf="allStoredData?.['Documents']['PanCard']?.remarks=='V' || isDisable || allStoredData?.['Documents']['PanCard']?.remarks=='U' || allStoredData?.['Documents']['PanCard']?.remarks==null">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>File Name</mat-label>
+                                            <input matInput placeholder="File Name"
+                                                [value]="allStoredData?.['Documents']['PanCard']?.fileName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['PanCard']?.fileName, allStoredData?.['Documents']['PanCard']['docUuid'], allStoredData?.['Documents']['PanCard']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                    <div *ngIf="allStoredData?.['Documents']['PanCard']?.remarks=='M' && !isDisable">
+                                        <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                                          <label class="input-group-text" for="ePan">E-Pan Card</label>
+                                          <input accept=".pdf, .jpg, .jpeg,'.png', .gif" formGroupName="panCardFile" type="file" class="form-control"
+                                            id="inputGroupFile02" #panCardFile
+                                            (change)="uploadFile($event, seRegConfirmDocumentForm, 'panCardFile','PanCard')">
+                                        </div>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === null) && fileSizeValidate"
+                                          class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === '') && panCardFileNotFound"
+                                          class="text-danger ml-2"><small>Please Upload file</small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === null) && fileTypeValidate"
+                                          class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                                      </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="col-md-12 mt-4 mt-md-0" *ngIf="registrationType=='SE' &&  (allStoredData?.['Documents']['PanCard']?.remarks=='M')">
+                            <div class="row">
+                              <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                                <mat-form-field appearance="fill" class="w-100">
+                                  <mat-label>PAN Number </mat-label>
+                                  <input  matInput placeholder="Enter valid Pan-number" (keyup)="checkpanExist()"
+                                    (input)="onInputChange($event)" formControlName="pancard">
+                                </mat-form-field>
+                                <div *ngIf="seRegConfirmDocumentForm.get('pancard')?.hasError('panExists')" class="position-absolute bottom-0 mb-1">
+                                  <small class="text-danger mt-1">PAN is Already Registered.</small>
+                                </div>
+                               
+                              </div>
+                              <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                                  <label class="input-group-text" for="ePan">E-Pan Card</label>
+                                  <input accept=".pdf, .jpg, .jpeg,'.png', .gif" formGroupName="panCardFile" type="file" class="form-control"
+                                    id="inputGroupFile02" #panCardFile
+                                    (change)="uploadFile($event, seRegConfirmDocumentForm, 'panCardFile','PanCard')">
+                                </div>
+                                <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === null) && fileSizeValidate"
+                                  class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                                <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === '') && fileNotFound"
+                                  class="text-danger ml-2"><small>Please Upload file</small> </span>
+                                <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === null) && fileTypeValidate"
+                                  class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                              </div>
+                            </div>
+                          </div> -->
+
+                        <div class="col-md-12" *ngIf="registrationType!='SE'">
+                            <div class="row">
+                                <div class="col-xxl-4 col-xl-6 col-lg-6  my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Document Name</mat-label>
+                                        <input matInput placeholder="Document Name"
+                                            [value]="allStoredData?.['Documents']['PanCard']['docName']"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-4 col-xl-6 col-lg-6 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>PAN Number</mat-label>
+                                        <input matInput placeholder="PAN Number"
+                                            [value]="allStoredData?.['AES Deatils ']['panNumber']" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12">
+                                    <div class="d-flex"  *ngIf="allStoredData?.['Documents']['PanCard']?.remarks=='V' || isDisable || allStoredData?.['Documents']['PanCard']?.remarks=='U' || allStoredData?.['Documents']['PanCard']?.remarks==null">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>File Name</mat-label>
+                                            <input matInput placeholder="File Name"
+                                                [value]="allStoredData?.['Documents']['PanCard']['fileName']"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['PanCard']['fileName'], allStoredData?.['Documents']['PanCard']['docUuid'], allStoredData?.['Documents']['PanCard']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                    <div *ngIf="allStoredData?.['Documents']['PanCard']?.remarks=='M' && !isDisable">
+                                        <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                                          <label class="input-group-text" for="ePan">E-Pan Card</label>
+                                          <input accept=".pdf, .jpg, .jpeg,'.png', .gif" formGroupName="panCardFile" type="file" class="form-control"
+                                            id="inputGroupFile02" #panCardFile
+                                            (change)="uploadFile($event, seRegConfirmDocumentForm, 'panCardFile','PanCard')">
+                                        </div>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === null) && fileSizeValidate"
+                                          class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === '') && panCardFileNotFound"
+                                          class="text-danger ml-2"><small>Please Upload file</small> </span>
+                                        <span *ngIf="(seRegConfirmDocumentForm.value.panCardFile['docUUID'] === null) && fileTypeValidate"
+                                          class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="py-2 px-3 border rounded text-justify shadow rounded">
+                        <h2><strong>Residential Address:</strong></h2>
+                        <hr>
+                        <div class="row mt-3">
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line1"
+                                        [value]="(allStoredData?.['residentialAddress']['address1']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line2"
+                                        [value]="(allStoredData?.['residentialAddress']['address2']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>City <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="City"
+                                        [value]="(allStoredData?.['residentialAddress']['city']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Pin Code"
+                                        [value]="(allStoredData?.['residentialAddress']['pin']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>State <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="State"
+                                        [value]="(allStoredData?.['residentialAddress']['state'])|| 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <h2><strong>Official Address:</strong></h2>
+                        <hr>
+                        <div class="row mt-3">
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line1 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line1"
+                                        [value]="(allStoredData?.['officialAddress']['address1']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Address Line2 <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Address Line2"
+                                        [value]="(allStoredData?.['officialAddress']['address2']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>City <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="City"
+                                        [value]="(allStoredData?.['officialAddress']['city']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Pin Code <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="Pin Code"
+                                        [value]="(allStoredData?.['officialAddress']['pin']) || 'NA'" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-6 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>State <span class="text-danger">*</span></mat-label>
+                                    <input matInput placeholder="State"
+                                        [value]="(allStoredData?.['officialAddress']['state']) || 'NA'"
+                                        [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <h2 class="mt-4"><strong>Professional Details:</strong></h2>
+                    <hr>
+                    <div class="row mt-3">
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="allStoredData?.['Documents']['BTech'] && (registrationType=='SE') && (allStoredData?.['Documents']['BTech']?.remarks=='V' || isDisable || allStoredData?.['Documents']['BTech']?.remarks=='U' || allStoredData?.['Documents']['BTech']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Degree (Bachelor of Engineer) <span
+                                        class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Bachelor Degree</mat-label>
+                                        <input matInput placeholder="Bachelor Degree"
+                                            [value]="allStoredData?.['Documents']['BTech']?.docName" [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['BTech']?.fileName, allStoredData?.['Documents']['BTech']['docUuid'], allStoredData?.['Documents']['BTech']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['BTech']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['BTech']?.fileName, allStoredData?.['Documents']['BTech']['docUuid'], allStoredData?.['Documents']['BTech']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['BTech']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">Degree (Bachelor of Engineer) <span class="text-danger">*</span>
+                            </h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="bachlorDegree">Bachelor Degree</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="degreeCertificate" class="form-control"
+                                id="inputGroupFile03"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'degreeCertificate', 'BTech' )">
+                            </div>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.degreeCertificate['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.degreeCertificate['docUUID'] === '') && graduationFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.degreeCertificate['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="allStoredData?.['Documents']['BTech'] && (registrationType!='SE') && (allStoredData?.['Documents']['BTech']?.remarks=='V' || isDisable || allStoredData?.['Documents']['BTech']?.remarks=='U' || allStoredData?.['Documents']['BTech']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Degree (Bachelor of Engineer) <span
+                                        class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Bachelor Degree</mat-label>
+                                        <input matInput placeholder="Bachelor Degree"
+                                            [value]="allStoredData?.['Documents']['BTech']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['BTech']?.fileName, allStoredData?.['Documents']['BTech']?.docUuid, allStoredData?.['Documents']['BTech']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['BTech']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['BTech']?.fileName, allStoredData?.['Documents']['BTech']?.docUuid, allStoredData?.['Documents']['BTech']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                
+                            <div *ngIf="(allStoredData?.['Documents']['MTech']) && (allStoredData?.['Documents']['MTech']?.remarks=='V' || isDisable || allStoredData?.['Documents']['MTech']?.remarks=='U' || allStoredData?.['Documents']['MTech']?.remarks==null)"
+                                class="col-xxl-6 col-lg-12 mt-2 col-12">
+                                <div class="row">
+                                    <h3 class="mb-0 font-weight-bold">M. Tech Degree</h3>
+                                    <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>M. Tech Degree</mat-label>
+                                            <input matInput placeholder="M. Tech Degree"
+                                                [value]="allStoredData?.['Documents']['MTech']?.docName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="w-100 long-text-break">
+                                                <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['MTech']?.fileName, allStoredData?.['Documents']['MTech']['docUuid'], allStoredData?.['Documents']['MTech']?.['docType'])"
+                                                    class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['MTech']?.fileName}}</a>
+                                            </div>
+                                            <a
+                                                (click)="downloadPdfFile($event,allStoredData?.['Documents']['MTech']?.fileName, allStoredData?.['Documents']['MTech']['docUuid'], allStoredData?.['Documents']['MTech']?.['docType'])">
+                                                <button class="btn btn-primary mt-1 ms-2 download">
+                                                    <mat-icon class="">download</mat-icon>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['MTech']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">M. Tech Degree</h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="masterDegree">M.tech Degree</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="masterDegree" class="form-control"
+                                id="inputGroupFile04"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'masterDegree', 'MTech' )">
+                            </div>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.masterDegree['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.masterDegree['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+
+                            <div *ngIf="allStoredData?.['Documents']['PhdDegree'] && (allStoredData?.['Documents']['PhdDegree']?.remarks=='V' || isDisable || allStoredData?.['Documents']['PhdDegree']?.remarks=='U' || allStoredData?.['Documents']['PhdDegree']?.remarks==null)" class="col-xxl-6 col-lg-12 col-12">
+                                <div class="row">
+                                    <h3 class="mb-0 font-weight-bold">Phd Degree</h3>
+                                    <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>Phd Degree</mat-label>
+                                            <input matInput placeholder="Phd Degree"
+                                                [value]="allStoredData?.['Documents']['PhdDegree']?.docName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                        <div class="d-flex align-items-center">
+                                            <div class="w-100 long-text-break">
+                                                <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['PhdDegree']?.fileName, allStoredData?.['Documents']['PhdDegree']['docUuid'], allStoredData?.['Documents']['PhdDegree']['docType'])"
+                                                    class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['PhdDegree']?.fileName}}</a>
+                                            </div>
+                                            <a
+                                                (click)="downloadPdfFile($event,allStoredData?.['Documents']['PhdDegree']?.fileName, allStoredData?.['Documents']['PhdDegree']['docUuid'], allStoredData?.['Documents']['PhdDegree']['docType'])">
+                                                <button class="btn btn-primary mt-1 ms-2 download">
+                                                    <mat-icon class="">download</mat-icon>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['PhdDegree']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">Phd Degree</h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="phdDegree">Phd Degree</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="PhdDegree" class="form-control" id="5"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'PhdDegree', 'PhdDegree' )">
+                            </div>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.PhdDegree['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.PhdDegree['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="(allStoredData?.['Documents']['HighSchoolDegree']?.remarks=='V' || isDisable || allStoredData?.['Documents']['HighSchoolDegree']?.remarks=='U' || allStoredData?.['Documents']['HighSchoolDegree']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">High School Certificate <span
+                                        class="text-danger">*</span> </h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>High School Degree</mat-label>
+                                        <input matInput placeholder="HSC Degree"
+                                            [value]="allStoredData?.['Documents']['HighSchoolDegree']?.fileName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['HighSchoolDegree']?.fileName, allStoredData?.['Documents']['HighSchoolDegree']['docUuid'], allStoredData?.['Documents']['HighSchoolDegree']['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['HighSchoolDegree']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['HighSchoolDegree']?.fileName, allStoredData?.['Documents']['HighSchoolDegree']['docUuid'], allStoredData?.['Documents']['HighSchoolDegree']['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['HighSchoolDegree']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">High School Certificate <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="hscDegree">HSC Degree</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="highSchoolCertificate" class="form-control"
+                                id="inputGroupFile06"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'highSchoolCertificate', 'HighSchoolDegree' )">
+                            </div>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.highSchoolCertificate['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.highSchoolCertificate['docUUID'] === '') && highschoolFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.highSchoolCertificate['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+                        <!-- <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="registrationType!='SE'">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">High School Certificate <span
+                                        class="text-danger">*</span> </h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>High School Degree</mat-label>
+                                        <input matInput placeholder="HSC Degree"
+                                            [value]="allStoredData?.['Documents']['HighSchoolDegree']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['HighSchoolDegree']?.fileName, allStoredData?.['Documents']['HighSchoolDegree']?.docUuid, allStoredData?.['Documents']['HighSchoolDegree']['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['HighSchoolDegree']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['HighSchoolDegree']?.fileName, allStoredData?.['Documents']['HighSchoolDegree']?.docUuid, allStoredData?.['Documents']['HighSchoolDegree']['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="registrationType!='SE' && allStoredData?.['Documents']?.['diploma'] && (allStoredData?.['Documents']['diploma']?.remarks=='V' || isDisable || allStoredData?.['Documents']['diploma']?.remarks=='U' || allStoredData?.['Documents']['diploma']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Diploma Certificate <span
+                                        class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Diploma Degree</mat-label>
+                                        <input matInput placeholder="Diploma Degree"
+                                            [value]="allStoredData?.['Documents']['diploma']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['diploma']?.fileName, allStoredData?.['Documents']['diploma']?.docUuid, allStoredData?.['Documents']['diploma']['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['diploma']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['diploma']?.fileName, allStoredData?.['Documents']['diploma']?.docUuid, allStoredData?.['Documents']['diploma']['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['diploma']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">Diploma Certificate <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="diploma">Diploma Certificate</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="diploma" class="form-control"
+                                id="inputGroupFile06"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'diploma', 'diploma' )">
+                            </div>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.diploma['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.diploma['docUUID'] === '') && diplomaFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.diploma['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+                          <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="registrationType!='SE' && allStoredData?.['Documents']?.['councilOfArchitectCertificate'] && (allStoredData?.['Documents']['councilOfArchitectCertificate']?.remarks=='V' || isDisable || allStoredData?.['Documents']['councilOfArchitectCertificate']?.remarks=='U' || allStoredData?.['Documents']['councilOfArchitectCertificate']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Council Of Architect Certificate <span
+                                        class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Council Of Architect Certificate</mat-label>
+                                        <input matInput placeholder="Council Of Architect Certificate"
+                                            [value]="allStoredData?.['Documents']['councilOfArchitectCertificate']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['councilOfArchitectCertificate']?.fileName, allStoredData?.['Documents']['councilOfArchitectCertificate']?.docUuid, allStoredData?.['Documents']['councilOfArchitectCertificate']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['councilOfArchitectCertificate']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['councilOfArchitectCertificate']?.fileName, allStoredData?.['Documents']['councilOfArchitectCertificate']?.docUuid, allStoredData?.['Documents']['councilOfArchitectCertificate']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['councilOfArchitectCertificate']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">Council Of Architect Certificate <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="councilOfArchitectCertificate">Council Of Architect Certificate</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="councilOfArchitectCertificate" class="form-control"
+                                id="inputGroupFile06"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'councilOfArchitectCertificate', 'CouncilOfArchitectCertificate' )">
+                            </div>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.councilOfArchitectCertificate['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.councilOfArchitectCertificate['docUUID'] === '') && councilOfArchitectFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.councilOfArchitectCertificate['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="(allStoredData?.['Documents']['Photograph']?.remarks=='V' || isDisable || allStoredData?.['Documents']['Photograph']?.remarks=='U' || allStoredData?.['Documents']['Photograph']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Photograph <span class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Photograph</mat-label>
+                                        <input matInput placeholder="Photograph"
+                                            [value]="allStoredData?.['Documents']['Photograph']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['Photograph']?.fileName, allStoredData?.['Documents']['Photograph']['docUuid'], allStoredData?.['Documents']['Photograph']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['Photograph']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['Photograph']?.fileName, allStoredData?.['Documents']['Photograph']['docUuid'], allStoredData?.['Documents']['Photograph']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['Photograph']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">Photograph <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="Photograph">Photograph Degree</label>
+                              <input accept=".jpg, .jpeg,'.png', .gif" type="file" formGroupName="photograph" class="form-control"
+                                id="inputGroupFile07"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'photograph', 'Photograph' )">
+                            </div>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.photograph['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.photograph['docUUID'] === '') && photographFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.photograph['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                        </div>
+
+                        <!-- <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="registrationType!='SE'">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Photograph <span class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Photograph</mat-label>
+                                        <input matInput placeholder="Photograph"
+                                            [value]="allStoredData?.['Documents']['Photograph']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['Photograph']?.fileName, allStoredData?.['Documents']['Photograph']?.docUuid, allStoredData?.['Documents']['Photograph']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['Photograph']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['Photograph']?.fileName, allStoredData?.['Documents']['Photograph']?.docUuid, allStoredData?.['Documents']['Photograph']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="(allStoredData?.['Documents']['Experience']?.remarks=='V' || isDisable || allStoredData?.['Documents']['Experience']?.remarks=='U' || allStoredData?.['Documents']['Experience']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Experience Certificate <span
+                                        class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Experience Certificate</mat-label>
+                                        <input matInput placeholder="Experience Certificate"
+                                            [value]="allStoredData?.['Documents']['Experience']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['Experience']?.fileName, allStoredData?.['Documents']['Experience']['docUuid'], allStoredData?.['Documents']['Experience']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['Experience']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['Experience']?.fileName, allStoredData?.['Documents']['Experience']['docUuid'], allStoredData?.['Documents']['Experience']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['Experience']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">Experience Certificate <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="Experience">Experience Letter</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="experienceCertificate" class="form-control"
+                                id="inputGroupFile08"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'experienceCertificate', 'Experience' )">
+                            </div>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.experienceCertificate['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.experienceCertificate['docUUID'] === '') && experienceFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.experienceCertificate['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+                        <!-- <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="registrationType!='SE'">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Experience Certificate <span
+                                        class="text-danger">*</span></h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>Experience Certificate</mat-label>
+                                        <input matInput placeholder="Experience Certificate"
+                                            [value]="allStoredData?.['Documents']['Experience']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['Experience']?.fileName, allStoredData?.['Documents']['Experience']?.docUuid, allStoredData?.['Documents']['Experience']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['Experience']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['Experience']?.fileName, allStoredData?.['Documents']['Experience']?.docUuid, allStoredData?.['Documents']['Experience']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <!-- <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="(allStoredData?.['Documents']['photoIdProof']?.remarks=='V'  || isDisable || allStoredData?.['Documents']['photoIdProof']?.remarks=='U' || allStoredData?.['Documents']['photoIdProof']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Photo ID. Proof <span class="text-danger">*</span>
+                                </h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>ID Proof </mat-label>
+                                        <input matInput placeholder="ID Proof "
+                                            [value]="allStoredData?.['Documents']['photoIdProof']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoIdProof']?.fileName, allStoredData?.['Documents']['photoIdProof']['docUuid'], allStoredData?.['Documents']['photoIdProof']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['photoIdProof']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoIdProof']?.fileName, allStoredData?.['Documents']['photoIdProof']['docUuid'], allStoredData?.['Documents']['photoIdProof']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <!-- <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['photoIdProof']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">Photo I.D. Proof <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="idProof">ID Proof Degree</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="idProof" class="form-control" id="inputGroupFile09"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'idProof', 'photoIdProof' )">
+                            </div>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.idProof['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.idProof['docUUID'] === '') && photoFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.idProof['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div> -->
+
+                        <!-- <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="registrationType!='SE'">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Photo ID. Proof <span class="text-danger">*</span>
+                                </h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>ID Proof </mat-label>
+                                        <input matInput placeholder="ID Proof "
+                                            [value]="allStoredData?.['Documents']['photoIdProof']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoIdProof']?.fileName, allStoredData?.['Documents']['photoIdProof']?.docUuid, allStoredData?.['Documents']['photoIdProof']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['photoIdProof']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['photoIdProof']?.fileName, allStoredData?.['Documents']['photoIdProof']?.docUuid, allStoredData?.['Documents']['photoIdProof']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="(allStoredData?.['Documents']['Undertaking']?.remarks=='V' || isDisable || allStoredData?.['Documents']['Undertaking']?.remarks=='U' || allStoredData?.['Documents']['Undertaking']?.remarks==null)">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">E-Undertaking <span class="text-danger">*</span> </h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>E-Undertaking</mat-label>
+                                        <input matInput placeholder="E-Undertaking"
+                                            [value]="allStoredData?.['Documents']['Undertaking']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['Undertaking']?.fileName, allStoredData?.['Documents']['Undertaking']['docUuid'], allStoredData?.['Documents']['Undertaking']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['Undertaking']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['Undertaking']?.fileName, allStoredData?.['Documents']['Undertaking']['docUuid'], allStoredData?.['Documents']['Undertaking']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 mb-3" *ngIf="(allStoredData?.['Documents']['Undertaking']?.remarks=='M') && !isDisable">
+                            <h3 class="font-weight-bold mb-1">E-Undertaking <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="undertaking">E-Undertaking Degree</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="undertaking" class="form-control"
+                                id="inputGroupFile10"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'undertaking', 'Undertaking' )">
+                            </div>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.undertaking['docUUID'] === null) && fileSizeValidate"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.undertaking['docUUID'] === '') && undertakingFileNotFound"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span *ngIf="(seRegConfirmDocumentForm.value.undertaking['docUUID'] === null) && fileTypeValidate"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+                        <!-- <div class="col-xxl-6 col-lg-12 mt-2 col-12" *ngIf="registrationType!='SE'">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">E-Undertaking <span class="text-danger">*</span> </h3>
+                                <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                    <mat-form-field appearance="fill" class="w-100">
+                                        <mat-label>E-Undertaking</mat-label>
+                                        <input matInput placeholder="E-Undertaking"
+                                            [value]="allStoredData?.['Documents']['Undertaking']?.docName"
+                                            [disabled]="true">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="w-100 long-text-break">
+                                            <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['Undertaking']?.fileName, allStoredData?.['Documents']['Undertaking']?.docUuid, allStoredData?.['Documents']['Undertaking']?.['docType'])"
+                                                class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['Undertaking']?.fileName}}</a>
+                                        </div>
+                                        <a
+                                            (click)="downloadPdfFile($event,allStoredData?.['Documents']['Undertaking']?.fileName, allStoredData?.['Documents']['Undertaking']?.docUuid, allStoredData?.['Documents']['Undertaking']?.['docType'])">
+                                            <button class="btn btn-primary mt-1 ms-2 download">
+                                                <mat-icon class="">download</mat-icon>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <div class="col-12 row" *ngIf="allStoredData?.['Documents']['councilOfArchitectCertificate']">
+                            <div class="col-xl-4 col-md-6 col-sm-8 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Council Of Architect Registration No.</mat-label>
+                                    <input matInput placeholder="Council Of Architect Registration No."
+                                        [value]="(allStoredData?.['AES Deatils ']['councilArchRegNo'])" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-md-6 col-sm-8 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Valid up to Month</mat-label>
+                                    <input matInput placeholder="Council Of Architect Registration No."
+                                        [value]="validMonth" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-md-6 col-sm-8 my-2 col-12">
+                                <mat-form-field appearance="fill" class="w-100">
+                                    <mat-label>Valid up to Year</mat-label>
+                                    <input matInput placeholder="Council Of Architect Registration No."
+                                        [value]="(allStoredData?.['AES Deatils ']['validYear'])" [disabled]="true">
+                                </mat-form-field>
+                            </div>
+        
+                        </div>
+
+                        <div class="col-12" *ngIf="registrationType=='SE'">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Short Profile of Experience <span
+                                        class="text-danger">*</span> </h3>
+                                <div class="col-xxl-6 col-lg-12  col-12">
+                                    <mat-form-field appearance="fill" class="custome-textArea">
+                                        <mat-label>Short Profile of Experience</mat-label>
+                                        <textarea matInput [disabled]="true"
+                                            [value]="allStoredData?.['seDeatils']['shortProfileRemark'] || 'NA'"></textarea>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-6 col-lg-12  col-12">
+                                    <div class="row">
+                                        <div class="col-xxl-6 col-lg-6 col-12">
+                                            <mat-label class="d-block mb-2">Earlier Registered with MCD? </mat-label>
+                                            <mat-radio-group aria-label="Select an option" class="w-100">
+                                                <mat-radio-button class="m-0 me-4" [value]="'Yes'" [disabled]="true"
+                                                    [checked]="allStoredData?.['seDeatils']['earlierRegister'] == 'yes'">Yes
+                                                </mat-radio-button>
+                                                <mat-radio-button class="m-0" [value]="'No'" [disabled]="true"
+                                                    [checked]="allStoredData?.['seDeatils']['earlierRegister'] == 'no'">No</mat-radio-button>
+                                            </mat-radio-group>
+                                        </div>
+
+                                        <div class="col-xxl-6 col-lg-6 col-12">
+                                            <mat-label class="d-block mb-2">Have you ever been debarred from any
+                                                organisation?
+                                            </mat-label>
+                                            <mat-radio-group aria-label="Select an option" class="w-100">
+                                                <mat-radio-button class="m-0 me-4" [value]="'Yes'" [disabled]="true"
+                                                    [checked]="allStoredData?.['seDeatils']['dedebarredOrgnisation'] == 'yes'">Yes
+                                                </mat-radio-button>
+                                                <mat-radio-button class="m-0" [value]="'No'" [disabled]="true"
+                                                    [checked]="allStoredData?.['seDeatils']['dedebarredOrgnisation'] == 'no'">No</mat-radio-button>
+                                            </mat-radio-group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12" *ngIf="registrationType!='SE'">
+                            <div class="row">
+                                <h3 class="mb-0 font-weight-bold">Short Profile of Experience <span
+                                        class="text-danger">*</span> </h3>
+                                <div class="col-xxl-6 col-lg-12  col-12">
+                                    <mat-form-field appearance="fill" class="custome-textArea">
+                                        <mat-label>Short Profile of Experience</mat-label>
+                                        <textarea matInput [disabled]="true"
+                                            [value]="allStoredData?.['AES Deatils ']['shortProfileRemark'] || 'NA'"></textarea>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-xxl-6 col-lg-12  col-12">
+                                    <div class="row">
+                                        <div class="col-xxl-6 col-lg-6 col-12">
+                                            <mat-label class="d-block mb-2">Earlier Registered with MCD? </mat-label>
+                                            <mat-radio-group aria-label="Select an option" class="w-100">
+                                                <mat-radio-button class="m-0 me-4" [value]="'Yes'" [disabled]="true"
+                                                    [checked]="allStoredData?.['AES Deatils ']['isRegisteredWithMcd'] == 'yes'">Yes
+                                                </mat-radio-button>
+                                                <mat-radio-button class="m-0" [value]="'No'" [disabled]="true"
+                                                    [checked]="allStoredData?.['AES Deatils ']['isRegisteredWithMcd'] == 'no'">No</mat-radio-button>
+                                            </mat-radio-group>
+                                        </div>
+
+                                        <div class="col-xxl-6 col-lg-6 col-12">
+                                            <mat-label class="d-block mb-2">Have you ever been debarred from any
+                                                organisation?
+                                            </mat-label>
+                                            <mat-radio-group aria-label="Select an option" class="w-100">
+                                                <mat-radio-button class="m-0 me-4" [value]="'Yes'" [disabled]="true"
+                                                    [checked]="allStoredData?.['AES Deatils ']['debarredOrganisation'] == 'yes'">Yes
+                                                </mat-radio-button>
+                                                <mat-radio-button class="m-0" [value]="'No'" [disabled]="true"
+                                                    [checked]="allStoredData?.['AES Deatils ']['debarredOrganisation'] == 'no'">No</mat-radio-button>
+                                            </mat-radio-group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="registrationType=='SE' && (allStoredData?.['Documents']['RegistrationCertificate']?.remarks=='V' || isDisable || allStoredData?.['Documents']['RegistrationCertificate']?.remarks=='U' || allStoredData?.['Documents']['RegistrationCertificate']?.remarks==null)">
+                            <div *ngIf="allStoredData?.['seDeatils']['earlierRegister'] == 'yes'"
+                                class="col-xxl-6 col-xl-12">
+                                <div class="row">
+                                    <h3 class="mb-0 font-weight-bold">Registration Certificate <span
+                                            class="text-danger">*</span></h3>
+                                    <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>Registration Certificate</mat-label>
+                                            <input matInput placeholder="Registration Certificate"
+                                                [value]="allStoredData?.['Documents']['RegistrationCertificate']?.docName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="w-100 long-text-break">
+                                                <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['RegistrationCertificate']?.fileName, allStoredData?.['Documents']['RegistrationCertificate']['docUuid'], allStoredData?.['Documents']['RegistrationCertificate']?.['docType'])"
+                                                    class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['RegistrationCertificate']?.fileName}}</a>
+                                            </div>
+                                            <a
+                                                (click)="downloadPdfFile($event,allStoredData?.['Documents']['RegistrationCertificate']?.fileName, allStoredData?.['Documents']['RegistrationCertificate']['docUuid'], allStoredData?.['Documents']['RegistrationCertificate']?.['docType'])">
+                                                <button class="btn btn-primary mt-1 ms-2 download">
+                                                    <mat-icon class="">download</mat-icon>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="allStoredData?.['seDeatils']['dedebarredOrgnisation'] == 'yes'"
+                                class="col-xxl-6 col-xl-12">
+                                <div class="row">
+                                    <h3 class="mb-0 font-weight-bold">Debar Certificate <span
+                                            class="text-danger">*</span>
+                                    </h3>
+
+                                    <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>Debar Certificate</mat-label>
+                                            <input matInput placeholder="Debar Certificate"
+                                                [value]="allStoredData?.['Documents']['DebarLetter']?.docName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="w-100 long-text-break">
+                                                <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])"
+                                                    class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['DebarLetter']?.fileName}}</a>
+                                            </div>
+                                            <a
+                                                (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])">
+                                                <button class="btn btn-primary mt-1 ms-2 download">
+                                                    <mat-icon class="">download</mat-icon>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div  *ngIf="registrationType=='SE' && (allStoredData?.['Documents']['RegistrationCertificate']?.remarks=='M') && !isDisable" class="col-12 col-lg-6 mb-3">
+                            <h3 class="font-weight-bold mb-1">Registration Certificate <span class="text-danger">*</span></h3>
+                            <div class="input-group custom-upload-file-button mb-xl-0">
+                              <label class="input-group-text" for="certificate">Certificate</label>
+                              <input accept=".pdf, .jpg, .jpeg,'.png', .gif" type="file" formGroupName="registrationCertificate" class="form-control"
+                                id="inputGroupFile11"
+                                (change)="uploadFile($event, seRegConfirmDocumentForm, 'registrationCertificate', 'RegistrationCertificate' )">
+                            </div>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.registrationCertificate['docUUID'] === null) && fileSizeValidate && registrationType=='SE'"
+                              class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.registrationCertificate['docUUID'] === '') && fileNotFound && registrationType=='SE'"
+                              class="text-danger ml-2"><small>Please Upload file</small> </span>
+                            <span
+                              *ngIf="(seRegConfirmDocumentForm.value.registrationCertificate['docUUID'] === null) && fileTypeValidate && registrationType=='SE'"
+                              class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+
+                        <div *ngIf="registrationType!='SE'">
+                            <div *ngIf="allStoredData?.['AES Deatils ']['isRegisteredWithMcd'] == 'yes'"
+                                class="col-xxl-6 col-xl-12">
+                                <div class="row">
+                                    <h3 class="mb-0 font-weight-bold">Registration Certificate <span
+                                            class="text-danger">*</span></h3>
+                                    <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>Registration Certificate</mat-label>
+                                            <input matInput placeholder="Registration Certificate"
+                                                [value]="allStoredData?.['Documents']['RegistrationCertificate']?.docName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="w-100 long-text-break">
+                                                <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['RegistrationCertificate']?.fileName, allStoredData?.['Documents']['RegistrationCertificate']['docUuid'], allStoredData?.['Documents']['RegistrationCertificate']?.['docType'])"
+                                                    class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['RegistrationCertificate']?.fileName}}</a>
+                                            </div>
+                                            <a
+                                                (click)="downloadPdfFile($event,allStoredData?.['Documents']['RegistrationCertificate']?.fileName, allStoredData?.['Documents']['RegistrationCertificate']['docUuid'], allStoredData?.['Documents']['RegistrationCertificate']?.['docType'])">
+                                                <button class="btn btn-primary mt-1 ms-2 download">
+                                                    <mat-icon class="">download</mat-icon>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="allStoredData?.['AES Deatils ']['debarredOrganisation'] == 'yes'"
+                                class="col-xxl-6 col-xl-12">
+                                <div class="row">
+                                    <h3 class="mb-0 font-weight-bold">Debar Certificate <span
+                                            class="text-danger">*</span>
+                                    </h3>
+
+                                    <div class="col-xl-5 col-lg-12 my-2 col-12">
+                                        <mat-form-field appearance="fill" class="w-100">
+                                            <mat-label>Debar Certificate</mat-label>
+                                            <input matInput placeholder="Debar Certificate"
+                                                [value]="allStoredData?.['Documents']['DebarLetter']?.docName"
+                                                [disabled]="true">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-xl-7 col-lg-12 my-2 col-12">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="w-100 long-text-break">
+                                                <a (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])"
+                                                    class="w-100 long-text-break cursor-pointer">{{allStoredData?.['Documents']['DebarLetter']?.fileName}}</a>
+                                            </div>
+                                            <a
+                                                (click)="downloadPdfFile($event,allStoredData?.['Documents']['DebarLetter']?.fileName, allStoredData?.['Documents']['DebarLetter']['docUuid'], allStoredData?.['Documents']['DebarLetter']?.['docType'])">
+                                                <button class="btn btn-primary mt-1 ms-2 download">
+                                                    <mat-icon class="">download</mat-icon>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div mat-dialog-actions align="end">
+    <button class="mat-raised-button mat-primary" style="background: blue;color:white;" mat-button (click)="close()"  cdkFocusInitial>Close</button>
+    </div>
+    </form>
+    
+</div>
+
+<div *ngIf="showHeaderAndFooter">
+    <app-footer></app-footer>
+</div>

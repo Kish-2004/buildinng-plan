@@ -1,0 +1,47 @@
+.margin-top-5 {
+    margin-top: 90px;
+    padding-bottom: 90px;
+}
+
+.margin-bottom-90 {
+    margin-bottom: 90px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box; /* add this for padding/margin handling */
+}
+
+.table,
+.custome-table2 {
+    width: 100% !important;
+    border-collapse: collapse;
+    table-layout: fixed; /* important for respecting column widths */
+}
+
+.table th,
+.table td,
+.custome-table2 th,
+.custome-table2 td {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap; /* prevent wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-black {
+    color: #000 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .table th,
+    .table td,
+    .custome-table2 th,
+    .custome-table2 td {
+        white-space: normal; /* allow wrapping on small screens */
+    }
+}

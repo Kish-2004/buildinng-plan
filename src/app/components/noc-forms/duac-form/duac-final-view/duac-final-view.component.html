@@ -1,0 +1,436 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+  <p class="ml-4 mt-2"> Loading...</p>
+</div>
+
+<div *ngIf="allStoredData == null && !spinerLoader">
+  <h1 class="noData">No data found!</h1>
+</div>
+
+<div *ngIf="allStoredData !== null && !spinerLoader" class="container DUAC-finalSubmit-view">
+  <div class="row align-items-center">
+    <div class="col-lg-6 col-12">
+      <h1 class="">Status: <span [ngSwitch]="getNocStatus && getNocStatus?.statusOfNoc"> 
+        <span *ngSwitchCase="'R'">Rejected</span>
+        <span *ngSwitchCase="'P'">Pending</span>
+        <span *ngSwitchCase="'A'">Approved</span>
+        <span *ngSwitchCase="null">Submitted</span>
+        <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+        <span *ngSwitchDefault>Not Submitted</span>
+    </span>
+    </h1>
+    </div>
+    <div class="col-lg-6 col-12 text-lg-end">
+      <h1>Request ID:- {{requestId}}</h1>
+    </div>
+  </div>
+  <h3 class="font-weight-bold mt-3">DUAC NOC</h3>
+  <hr>
+
+  <div class="container my-5">
+    <div class="row mt-2">
+      <h3 class="font-weight-bold">Performa for forwardal of proposal to Delhi Urban Art Commission</h3>
+      <hr>
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Name of the proposal with Location
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Name of the Proposal</mat-label>
+          <input matInput placeholder="Proposal name"
+            [value]="(allStoredData.nameOfProposal) ? allStoredData.nameOfProposal : 'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <h3 class="font-weight-bold">Landscape Consultate details</h3>
+      <hr>
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Name of the Architect
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Name of the Architect</mat-label>
+          <input matInput placeholder="Architect name"
+            [value]="(allStoredData.nameOfArchitect) ? allStoredData.nameOfArchitect : 'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Address
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address</mat-label>
+          <input matInput placeholder="Address"
+            [value]="(allStoredData.addressOfrchitect) ? allStoredData.addressOfrchitect : 'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Contact No -
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Contact</mat-label>
+          <input matInput placeholder="Contact" [value]="(allStoredData.contactNo) ? allStoredData.contactNo : 'NA'"
+            [disabled]="true">
+        </mat-form-field>
+      </div>
+
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Email ID -
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Email</mat-label>
+          <input matInput placeholder="email" [value]="(allStoredData.emailId) ? allStoredData.emailId : 'NA'"
+            [disabled]="true">
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <h3 class="font-weight-bold">Plot Area Details</h3>
+      <hr>
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Net plot area of overall complex
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Plot Area</mat-label>
+          <input matInput placeholder="plot area"
+            [value]="(allStoredData.netPlotArea) ? allStoredData.netPlotArea : 'NA'" [disabled]="true">
+        </mat-form-field>
+      </div>
+    </div>
+
+
+    <div class="row mt-2">
+      <h3 class="font-weight-bold">Landuse</h3>
+      <hr>
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Master Plan
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <select matNativeControl [disabled]="true">
+            <option>{{(allStoredData.masterPlanDetail) ? allStoredData.masterPlanDetail : 'NA'}}</option>
+          </select>
+        </mat-form-field>
+      </div>
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Zonal/Approved Master Plan
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="w-100">
+          <select matNativeControl [disabled]="true">
+            <option>{{(allStoredData.zonalLayoutPlan) ? allStoredData.zonalLayoutPlan : 'NA'}}</option>
+          </select>
+        </mat-form-field>
+      </div>
+
+      <mat-label class="col-lg-5 col-12 mt-2">
+        Checked Zonal Plan
+
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+          <mat-radio-button [checked]="allStoredData.checkedZonalPlan === 'Y'" [value]="'YES'">Yes</mat-radio-button>
+          <mat-radio-button [checked]="allStoredData.checkedZonalPlan == 'N'" [value]="'NO'">No</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <h3 class="font-weight-bold">Existing Development if any</h3>
+      <hr>
+      <mat-label class="col-lg-5 col-12 mt-2">
+        No. of building blocks and nomenclature
+      </mat-label>
+      <div class="col-lg-7 col-12 mt-2">
+        <mat-form-field appearance="fill" class="custome-textArea w-100">
+          <mat-label>No. of building blocks and nomenclature</mat-label>
+          <textarea matInput
+            [value]="(allStoredData.developmentBuildingBlocks) ? allStoredData.developmentBuildingBlocks : 'NA'"
+            [disabled]="true"></textarea>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <h3 class="font-weight-bold">Developments controls</h3>
+      <hr>
+      <div class="row mt-3">
+        <div class="table-responsive duacNoc">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="header" scope="col"></th>
+                <th class="header" scope="col">Regulations</th>
+                <th class="header" scope="col">Existing(If any)</th>
+                <th class="header" scope="col">Proposed</th>
+                <th class="header" scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody class="">
+              <ng-container *ngFor="let data of allStoredData.obpdevlopmentControl; index as i">
+                <tr>
+                  <td>{{data.developmentControlName}} <span class="text-danger">*</span></td>
+                  <td>
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Regulations</mat-label>
+                      <input matInput placeholder="Regulations" [value]="data.regulation" [disabled]="true">
+                    </mat-form-field>
+                  </td>
+                  <td>
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Existing</mat-label>
+                      <input matInput placeholder="Existing" [value]="data.existingIfAny" [disabled]="true">
+                    </mat-form-field>
+                  </td>
+                  <td>
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Proposed</mat-label>
+                      <input matInput placeholder="Proposed" [value]="data.proposed" [disabled]="true">
+                    </mat-form-field>
+                  </td>
+                  <td>
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Total</mat-label>
+                      <input matInput placeholder="Total" [value]="data.total" [disabled]="true">
+                    </mat-form-field>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+
+        </div>
+        <mat-label class="col-lg-5 col-12 mt-2">
+          Specifications/Facade treatment etc
+        </mat-label>
+        <div class="col-lg-7 col-12 mt-2">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Specifications</mat-label>
+            <input matInput placeholder="Specifications" [value]="allStoredData.facadeTreatment" [disabled]="true">
+          </mat-form-field>
+        </div>
+
+        <mat-label class="col-lg-5 col-12 mt-2">
+          References of previous approvals,if any, from DUAC and reasons for revisions (In case the proposal
+          is a revised one)
+        </mat-label>
+        <div class="col-lg-7 col-12 mt-2">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>References of previous approvals</mat-label>
+            <input matInput placeholder="References" [value]="allStoredData.previousApprRef" [disabled]="true">
+          </mat-form-field>
+        </div>
+
+        <mat-label class="col-lg-5 col-12 mt-3">
+          Whether the necessary provisions for barrier free movement of physically challenged
+          have been incorporated in the proposal
+        </mat-label>
+        <div class="col-lg-7 col-12 mt-3">
+          <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+            <mat-radio-button [checked]="allStoredData.isNecessaryProvisionsFreeMove === 'Y'"
+              [value]="'YES'">Yes</mat-radio-button>
+            <mat-radio-button [checked]="allStoredData.isNecessaryProvisionsFreeMove == 'N'"
+              [value]="'NO'">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+
+        <mat-label class="col-lg-5 col-12 mt-4">
+          Whether the site of the proposal fails in the category of notified heritage
+          buildings/complex
+
+        </mat-label>
+        <div class="col-lg-7 col-12 mt-4">
+          <mat-radio-group aria-label="Select an option" class="w-100" [disabled]="true">
+            <mat-radio-button [checked]="allStoredData.isHeritageCategory === 'Y'"
+              [value]="'YES'">Yes</mat-radio-button>
+            <mat-radio-button [checked]="allStoredData.isHeritageCategory == 'N'" [value]="'NO'">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <mat-label class="col-lg-5 col-12 mt-4">
+          The work has not been started on site and construction will be started only after
+          final approval of the competent Authority
+        </mat-label>
+        <div class="col-lg-7 col-12 mt-4">
+          <mat-form-field appearance="fill" class="w-100">
+            <select matNativeControl [disabled]="true">
+              <option>{{(allStoredData.isConstructionStarted == 'Y') ? 'Started' : 'To be started after approval'}}
+              </option>
+            </select>
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <div class="col-md-2 text-center">
+            <span class="font-weight-bold my-2">OR,</span>
+          </div>
+        </div>
+
+        <mat-label class="col-lg-5 col-12 mt-2"> The latest position of construction at site is given below
+        </mat-label>
+        <div class="col-lg-7 col-12 mt-2">
+          <mat-form-field appearance="fill" class="custome-textArea w-100">
+            <mat-label>Position of Constructions</mat-label>
+            <textarea matInput
+              [value]="(allStoredData.positionOfConstructionSite) ? allStoredData.positionOfConstructionSite : 'NA'"
+              [disabled]="true"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <h3 class="font-weight-bold">Documents to be uploaded </h3>
+        <hr>
+        <div class="col-12 mt-3">
+          <div class="row">
+            <ng-container *ngFor="let data of allStoredData.documentsList; index as i">
+              <div class="col-lg-4 col-md-6 my-2 col-12">
+                <mat-label>Document Type</mat-label>
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>{{(data.docContentType) ? data.docContentType : 'NA'}}
+                    documents</mat-label>
+                  <select matNativeControl [disabled]="true">
+                    <option>{{(data.docContentType) ? data.docContentType : 'NA'}}
+                    </option>
+                  </select>
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6  my-2 col-12">
+                <mat-label>Document Name</mat-label>
+                <mat-form-field appearance="fill" class="w-100">
+                  <mat-label>File Name</mat-label>
+                  <input matInput placeholder="Elevation Document" [value]="data.docName" [disabled]="true">
+                </mat-form-field>
+              </div>
+              <div class="col-lg-4 col-md-6  my-2 col-12">
+                <mat-label>Document Name</mat-label>
+                <div class="d-flex align-items-center mb-2">
+                  <div class="w-100 long-text-break">
+                    <strong>{{ data.fileName}}</strong>
+                  </div>
+                  <a (click)="downloadFile(data.fileName, data.docByteStream, 'pdf')">
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-12 my-2">
+          <mat-card>
+            <mat-card-content class="bg-dark text-white">
+              <h2> <span class="font-weight-bold">Note : - </span> 3D views from all sides, 3D walk through (for
+                site area of 5 acres or more)and detailed model along
+                with photographs(Min. 4) to be submitted directly to the Commission </h2>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 my-3">
+          <mat-card class="example-card">
+            <mat-card-header>
+              <mat-card-title>It is declared and undertaken that -</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="mt-3">
+              <ol>
+                <li class="mb-2">The permanent finishing material like stone, bricks, glass, ceramic tiles,
+                  concrete with silicon finish, metal panel, aggregate finish shall be provided in the external
+                  facade elevation of the building and cleaning arrangement will be planned and provided (this
+                  is required in case of a building of 4 storey or higher). </li>
+                <li class="mb-2">All coolers, air conditioners, pipes and ducts shall be hidden / concealed and
+                  not surface mounted / hung on the facade.</li>
+                <li class="mb-2">Overhead water tanks, mumties and services on the roof shall be integrated as
+                  part of architectural elements.</li>
+                <li class="mb-2">Proper signage shall be provided which shall be prominently displayed near
+                  entrance gate for easy access as an important feature of the complex.</li>
+                <li class="mb-2">Glass of quality to ensure that unwanted summer heat and glare does not disturb
+                  interiors only will be used and the building will be energy efficient and glass on west and
+                  south side will be high performance / have shading device.</li>
+                <li class="mb-2"> Solid boundary wall shall not be more than 4 feet high from ground level and
+                  beyond 4 feet and it shall be transparent with steel grills or any other transparent material
+                  (not applicable for building where there are high security requirements as per approval of the
+                  competent authority).</li>
+                <li class="mb-2">Wherever applicable green spaces for community use shall be well maintained.
+                </li>
+                <li class="mb-2">Plague will be put up in the building premises at a prominent location
+                  indicating name of architect, engineer and builder.</li>
+                <li class="mb-2">In case of any changes proposed to the external facade consent of the riginal
+                  architect who designed the building will be obtained and incase the architect is not alive,
+                  the changes will be done in sensitive manner with respect to the original design.</li>
+                <li class="mb-2">Minimum 1% of project cost will be spent on works of art in the building
+                  complex. (this is required only for public buildings).</li>
+              </ol>
+            </mat-card-content>
+          </mat-card>
+
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 my-3">
+          <mat-card class="example-card">
+            <mat-card-header>
+              <mat-card-title>The address of the competent authority </mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="mt-3">
+
+              <address>
+                <span class="d-block">Delhi Urban Art Commission (DUAC)</span>
+                <span class="d-block">Core-6A, UG floor</span>
+                <span class="d-block">India Habitate Centre</span>
+                <span class="d-block">Lodhi Road, New Delhi- 110 003</span>
+                <span class="d-block">Ph. - 011-24636191, 24690821, 24619593, 24618607</span>
+                <span class="d-block">Fax- 011-24648970</span>
+                <span class="d-block">Email :<a href="mailto:duac74@gmail.com">duac74@gmail.com</a></span>
+                <span class="d-block"> Website : <a href="https://www.duac.org/" target="_blank">www.duac.org</a></span>
+              </address>
+            </mat-card-content>
+          </mat-card>
+
+        </div>
+      </div>
+
+      <div class="row mt-2">
+        <mat-label class="col-lg-5 col-12 mt-2">
+          Remarks-
+        </mat-label>
+        <div class="col-lg-7 col-12 mt-2">
+          <!-- <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Remarks</mat-label>
+            <input matInput placeholder="Remarks" [value]="(allStoredData.remarks) ? allStoredData.remarks : 'NA'"
+              [disabled]="true">
+          </mat-form-field> -->
+
+          <mat-form-field appearance="fill" class="custome-textArea w-100 ">
+            <textarea class="scroll" matInput [value]="(allStoredData.remarks) ? allStoredData.remarks : 'NA'" [disabled]="true"></textarea>  
+          </mat-form-field>
+
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-12 text-center mt-1 mb-2">
+          <button *ngIf="hideBackBtn" (click)="backToPrevious()" mat-raised-button color="primary"
+            type="submit">Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

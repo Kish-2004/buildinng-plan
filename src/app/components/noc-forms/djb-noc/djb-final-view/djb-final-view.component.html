@@ -1,0 +1,356 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+  <p class="ml-4 mt-2">Loading...</p>
+</div>
+
+<div *ngIf="djbNocDetails == null && !spinerLoader">
+  <h1 class="noData">No data found!</h1>
+</div>
+
+<div
+  *ngIf="djbNocDetails !== null && !spinerLoader"
+  class="container aai-finalSubmit-view"
+>
+  <div class="row align-items-center">
+    <div class="col-md-6 col-12">
+      <h1 class="">
+        Status:
+        <span [ngSwitch]="getNocStatus && getNocStatus?.statusOfNoc">
+          <span *ngSwitchCase="'R'">Rejected</span>
+          <span *ngSwitchCase="'P'">Pending</span>
+          <span *ngSwitchCase="'A'">Approved</span>
+          <span *ngSwitchCase="null">Submitted</span>
+          <!-- <span *ngSwitchCase="'N'">Not Submitted</span> -->
+          <span *ngSwitchDefault>Not Submitted</span>
+        </span>
+      </h1>
+    </div>
+    <div class="col-md-6 col-12 text-md-end">
+      <h1 class="requestAndStatus">Request ID:- {{ requestId }}</h1>
+    </div>
+  </div>
+
+  <div class="row mb-5">
+    <div class="col-md-12 mt-2">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-6">
+              <mat-label
+                >Hydraulic calculation with population chart (Water &
+                Sewage)</mat-label
+              >
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                
+                 <input
+                  matInput
+                  placeholder="layout Plan"
+                  [value]="layout?.docType"
+                  [disabled]="true"
+                />
+              </mat-form-field>-->
+            </h3>
+            <mat-form-field appearance="fill" class="col-md-6">
+              <mat-label
+                >Hydraulic calculation with population chart (Water &
+                Sewage)</mat-label
+              >
+              <input
+                matInput
+                placeholder="Hydraulic calculation"
+                [value]="
+                  djbNocDetails?.waterCapacity
+                    ? djbNocDetails?.waterCapacity
+                    : 'NA'
+                "
+                [disabled]="true"
+              />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label>Site layout certificate</mat-label>
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                  
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>-->
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of djbNocDetails?.layoutPlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label
+                >Building Floor Plan (all floors with area details & floor wise
+                usage )</mat-label
+              >
+              <!--<mat-form-field appearance="fill" class="w-100">
+                  
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>-->
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of djbNocDetails?.floorPlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label
+                >Site Plan(with location of UGT and Capacity of UGT in
+                Litres)</mat-label
+              >
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                 
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>-->
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of djbNocDetails?.sitePlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label>Key Plan</mat-label>
+              <!--  <mat-form-field appearance="fill" class="w-100">
+                  
+                  <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>-->
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of djbNocDetails?.keyPlanDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label
+                >Hydraulic calculation with population chart (Water & Sewage)
+              </mat-label>
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                  
+                  <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>-->
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of djbNocDetails?.hydraulicCalculationDocumentsList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row mt-4 mb-2">
+            <h3 class="col-md-12 col-12">
+              <mat-label>Other Documents </mat-label>
+              <!--<mat-form-field appearance="fill" class="w-100">
+                  
+                   <input
+                    matInput
+                    placeholder="layout Plan"
+                    [value]="layout?.docType"
+                    [disabled]="true"
+                  />
+                </mat-form-field>-->
+            </h3>
+            <ng-container
+              *ngFor="
+                let layout of djbNocDetails?.otherDocumentList;
+                index as i
+              "
+            >
+              <div class="col-md-6" *ngIf="layout">
+                <div class="d-flex align-items-center mb-2">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <input
+                      matInput
+                      placeholder="file name"
+                      [value]="layout?.fileName"
+                      [disabled]="true"
+                    />
+                  </mat-form-field>
+                  <a
+                    (click)="
+                      downloadFile(layout?.fileName, layout?.docUuid, 'pdf')
+                    "
+                  >
+                    <button class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 mt-3 text-center">
+          <button
+            *ngIf="hideBackBtn"
+            (click)="backToPrevious()"
+            mat-raised-button
+            color="primary"
+            type="button"
+            class="me-3"
+          >
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

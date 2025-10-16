@@ -1,0 +1,2842 @@
+<div class="springLoader" *ngIf="spinerLoader">
+  <mat-spinner></mat-spinner>
+</div>
+<marquee class="mar" onmouseover="this.stop();" onmouseout="this.start();" direction="left" scrollamount="4"
+      scrolldelay="20">
+      <a class="footerheading" href="https://mcdonline.nic.in/mcdit/application-fee-list/index.html" target="_blank"
+        title="https://mcdonline.nic.in/mcdit/application-fee-list/index.html">The owner and property contact details provided are accurate. In the event of any discrepancies, the A/E/S for the project will take full responsibility.  </a>
+  
+    </marquee>
+<div class="card" *ngIf="!isSuccess">
+  <div class="card-header">
+    Fire NOC for Coaching
+  </div>
+  <div class="card-body user-custome-tabs customeForms">
+    <mat-tab-group class="custome-main-tabs " dynamicHeight [selectedIndex]="selectedIndex">
+      <mat-tab label="1. Owner's Details">
+          <div class="professional-details user-details mt-3">
+              <form [formGroup]="ownerDetailsForm" (ngSubmit)="ownerDetailsSubmit()">
+                <div class="container">
+                  <div class="row">
+                    <h2><strong>Owner Personal Details </strong></h2>
+                    <hr> 
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Salutation </mat-label>
+                        <mat-select formControlName="salutation">
+                          <mat-option *ngFor="let salutation of salutation" [value]="salutation" [disabled]="true">
+                            {{salutation}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>First Name </mat-label>
+                        <input matInput name="firstName" id="firstName" placeholder=""
+                          appUppercaseInput formControlName="firstName" maxlength="20" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Middle Name </mat-label>
+                        <input name="middleName" id="middleName" matInput placeholder=""
+                          appUppercaseInput formControlName="middleName" maxlength="20"  [readonly]="true">
+                      </mat-form-field>
+                    </div> 
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Last Name</mat-label>
+                        <input name="lastName" id="lastName" matInput placeholder=""
+                          appUppercaseInput formControlName="lastName" maxlength="20"  [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <!-- <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Relation List</mat-label>
+                        <mat-select formControlName="relationOf">
+                          <mat-option *ngFor="let i of relationList" [value]="i.value">{{ i.value
+                            }}</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Son of/Wife of/Daughter of</mat-label>
+                        <input name="relationName" id="relationName" matInput
+                          placeholder="Should be less then 50 characters" appUppercaseInput
+                          formControlName="relationName">
+                      </mat-form-field>
+                    </div> -->
+    
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field class="w-100">
+                        <mat-label>Date Of Birth </mat-label>
+                        <input matInput [matDatepicker]="picker" placeholder="MM/DD/YYYY"  formControlName="dateOfBirth" [readonly]="true">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                      </mat-form-field>
+                    </div>
+    
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Land Line Number </mat-label>
+                        <input matInput placeholder="022-XXXXXXXX" type="number" formControlName="landLineNumber" maxlength="10" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                        <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Mobile Number</mat-label>
+                          <input matInput placeholder="Should be a valid number"  onKeyPress="if(this.value.length==10) return false;" type="number"  formControlName="mobileNumber" [readonly]="true">
+                        </mat-form-field>
+                        <div *ngIf="ownerDetailsForm.get('mobileNumber')?.hasError('mobileExists')" class="position-absolute bottom-0 mb-1">
+                          <small class="text-danger mt-1">Mobile Number is Already Registered.</small>
+                        </div>
+                      </div>
+    
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Nationality</mat-label>
+                        <input matInput placeholder="Nationality" appUppercaseInput [readonly]="true"
+                          formControlName="nationality" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+    
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Email ID </mat-label>
+                        <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50" formControlName="email" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Alternative Email ID </mat-label>
+                        <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50" formControlName="altEmail" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+    
+                    <!-- <div class="col-md-12">
+                      <div class="row"> -->
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Aadhar Number </mat-label>
+                            <input matInput type="number" placeholder="Adhar-Card 12 number" onKeyPress="if(this.value.length==12) return false;"  formControlName="aadharNo" [readonly]="true">
+                          </mat-form-field>
+                          <div *ngIf="ownerDetailsForm.get('aadharNumber')?.hasError('AadharExist')" class="position-absolute bottom-0 mb-1">
+                            <small class="text-danger mt-1">Aadhar is Already Registered.</small>
+                          </div>
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                          <!-- <mat-form-field appearance="fill" class="w-100 ">
+                              <mat-label>File Name</mat-label>
+                              <input
+                                matInput
+                                placeholder="File Name"
+                                [value]=""
+                                [disabled]="true"
+                              />
+                            </mat-form-field> -->
+                          <a class="col-2">
+                            <button
+                              (click)="downloadFileDocUUIDPdf(ownersDetails.aadharCard.docName,ownersDetails.aadharCard.docUUID, 'pdf')"
+                              class="btn btn-primary ms-2 download">
+                              <mat-icon class="">download</mat-icon>
+                            </button>
+                          </a>
+                        </div>
+                        <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-xl-0">
+                            <label class="input-group-text" for="personaleAdhar">E-Aadhar Card</label>
+                            <input accept=".pdf" type="file"  class="form-control"
+                              id="inputGroupFile01"
+                              (change)="uploadFile($event, ownerDetailsForm, 'aadharCard', 'Aadhar' )">
+                          </div>
+    
+                          <span *ngIf="(ownerDetailsForm.value.aadharCard['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(ownerDetailsForm.value.aadharCard['docUUID'] === '') && fileNotFound"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(ownerDetailsForm.value.aadharCard['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                        </div> -->
+    
+                    <div class="col-md-12 mt-4 mt-md-0">
+                      <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>PAN Number </mat-label>
+                            <input  matInput placeholder="Enter valid Pan-number" maxlength="10" 
+                              (input)="onInputChange($event)" formControlName="panNumber" [readonly]="true">
+                          </mat-form-field>
+                          <div *ngIf="ownerDetailsForm.get('panNumber')?.hasError('panExists')" class="position-absolute bottom-0 mb-1">
+                            <small class="text-danger mt-1">PAN is Already Registered.</small>
+                          </div>
+                         
+                        </div>
+                        <div class="col-xxl-4 col-xl-6 col-12">
+                          <!-- <mat-form-field appearance="fill" class="w-100 ">
+                              <mat-label>File Name</mat-label>
+                              <input
+                                matInput
+                                placeholder="File Name"
+                                [value]=""
+                                [disabled]="true"
+                              />
+                            </mat-form-field> -->
+                          <a class="col-2">
+                            <button
+                              (click)="downloadFileDocUUIDPdf(ownersDetails.panCardFile.docName,ownersDetails.panCardFile.docUUID, 'pdf')"
+                              class="btn btn-primary ms-2 download">
+                              <mat-icon class="">download</mat-icon>
+                            </button>
+                          </a>
+                        </div>
+                        <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="ePan">E-Pan Card</label>
+                            <input accept=".pdf" formGroupName="panCardFile" type="file" class="form-control"
+                              id="inputGroupFile02" #panCardFile
+                              (change)="uploadFile($event, ownerDetailsForm, 'panCardFile','PanCard')">
+                          </div>
+                          <span *ngIf="(ownerDetailsForm.value.panCardFile['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(ownerDetailsForm.value.panCardFile['docUUID'] === '') && fileNotFound"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(ownerDetailsForm.value.panCardFile['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                        </div> -->
+                      </div>
+                    </div>
+                    <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="ownerPhoto">Owner Photo</label>
+                        <input accept=".jpg, .jpeg," formGroupName="ownerPhoto" type="file" class="form-control"
+                          id="inputGroupFile02" #ownerPhoto
+                          (change)="uploadFile($event, ownerDetailsForm, 'ownerPhoto','OwnerPhoto')">
+                      </div>
+                      <span *ngIf="(ownerDetailsForm.value.ownerPhoto['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(ownerDetailsForm.value.ownerPhoto['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(ownerDetailsForm.value.ownerPhoto['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div> -->
+                    <div class="col-xxl-4 col-xl-6 col-12">
+                      <!-- <mat-form-field appearance="fill" class="w-100 ">
+                          <mat-label>File Name</mat-label>
+                          <input
+                            matInput
+                            placeholder="File Name"
+                            [value]=""
+                            [disabled]="true"
+                          />
+                        </mat-form-field> -->
+                      <a class="col-2">
+                        <button
+                          (click)="downloadFileDocUUIDPdf(ownersDetails.ownerPhoto.docName,ownersDetails.ownerPhoto.docUUID, 'pdf')"
+                          class="btn btn-primary ms-2 download">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </a>
+                    </div>
+                    <div class="col-xxl-4 col-xl-6 col-12">
+                      <!-- <mat-form-field appearance="fill" class="w-100 ">
+                          <mat-label>File Name</mat-label>
+                          <input
+                            matInput
+                            placeholder="File Name"
+                            [value]=""
+                            [disabled]="true"
+                          />
+                        </mat-form-field> -->
+                      <a class="col-2">
+                        <button
+                          (click)="downloadFileDocUUIDPdf(ownersDetails.rentAgreement.docName,ownersDetails.rentAgreement.docUUID, 'pdf')"
+                          class="btn btn-primary ms-2 download">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </a>
+                    </div>
+    
+                    <!-- <div class="col-md-12 text-center mt-1">
+                      <button mat-raised-button color="primary" type="submit">Next</button>
+                    </div>  -->
+                  </div>
+                </div>
+              <!-- </form>-->
+            <!-- </div>  -->
+
+            <div class="professional-details user-details mt-3">
+              <!-- <form [formGroup]="ownerAddressDetailsForm"> -->
+                <div class="container">
+                  <div class="row">
+                    <h2><strong>Owner's Residential Address:</strong></h2>
+                    <hr>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Address Line1 </mat-label>
+                        <input matInput placeholder="Address Line1" maxlength="100" appUppercaseInput formControlName="resAddress1" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Address Line2 </mat-label>
+                        <input matInput placeholder="Address Line2" maxlength="100" appUppercaseInput formControlName="resAddress2" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+    
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>City </mat-label>
+                        <input matInput placeholder="City" appUppercaseInput formControlName="city" maxlength="50" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+    
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Pin Code</mat-label>
+                        <input matInput placeholder="Pin code" formControlName="pinCode" type="number" maxlength="6" onKeyPress="if(this.value.length==6) return false;" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+    
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field class="w-100">
+                        <mat-label>State</mat-label>
+                        <mat-select #auto="" formControlName="state">
+                          <mat-option *ngFor="let option of statesList" [value]="option" [disabled]="true">
+                            {{ option }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+    
+    
+                  </div>
+    
+                  <div class="row" >
+                    <h2><strong>Owner's Official Address:</strong></h2>
+                    <hr>
+                    <section class="example-section">
+                      <mat-checkbox class="example-margin"
+                        (change)="copyOwnerAddress($event)">Same As Residential!</mat-checkbox>
+    
+                    </section>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Address Line1 </mat-label>
+                        <input matInput placeholder="Address Line1" maxlength="100" appUppercaseInput formControlName="officeAddress1" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Address Line2 </mat-label>
+                        <input matInput placeholder="Address Line2" maxlength="100" appUppercaseInput formControlName="officeAddress2" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>City</mat-label>
+                        <input matInput placeholder="City" appUppercaseInput formControlName="officeCity" maxlength="50" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Pin Code</mat-label>
+                        <input matInput placeholder="Pin code" type="number" formControlName="officePinCode" maxlength="6" onKeyPress="if(this.value.length==6) return false;" [readonly]="true">
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field class="w-100">
+                        <mat-label>State</mat-label>
+                        <mat-select #auto="" formControlName="officeState">
+                          <mat-option *ngFor="let option of statesList" [value]="option" [disabled]="true">
+                            {{ option }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  
+                </div>
+            </div>
+            <div class="col-md-12 text-center mt-1">
+              <button mat-raised-button color="primary" type="submit" >Next</button>
+            </div>
+            </form>
+            </div>
+
+      </mat-tab> 
+      <mat-tab label="2. Applicant Details">
+        <div class="professional-details user-details mt-3">
+          <form [formGroup]="applicantDetailsForm" (ngSubmit)="applicantDetailSubmit()">
+            <div class="container">
+              <section class="example-section">
+                <mat-checkbox class="example-margin" (change)="copyOwnerDetailsForm($event)">Same As Owner
+                  Details!</mat-checkbox>
+              </section>
+              <div class="row">
+                <h2><strong>Applicant's / User Personal Details </strong></h2>
+                <hr>
+                <!-- <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>Salutation </mat-label>
+                              <mat-select >formControlName="salutation"
+                                <mat-option *ngFor="let salutation of salutation" [value]="salutationName">
+                                  {{salutation}}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div> -->
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>First Name </mat-label>
+                    <input matInput name="firstName" id="firstName" placeholder=""
+                      appUppercaseInput formControlName="firstName" maxlength="20" [readonly]="true">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Middle Name </mat-label>
+                    <input name="middleName" id="middleName" matInput placeholder=""
+                      appUppercaseInput formControlName="middleName" maxlength="20" [readonly]="true">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Last Name</mat-label>
+                    <input name="lastName" id="lastName" matInput placeholder=""
+                      appUppercaseInput formControlName="lastName" maxlength="20" [readonly]="true">
+                  </mat-form-field>
+                </div>
+                <!-- <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>Relation List</mat-label>
+                              <mat-select formControlName="relationOf">
+                                <mat-option *ngFor="let i of relationList" [value]="i.value">{{ i.value
+                                  }}</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div>
+                          <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                            <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>Son of/Wife of/Daughter of</mat-label>
+                              <input name="relationName" id="relationName" matInput
+                                placeholder="Should be less then 50 characters" appUppercaseInput
+                                formControlName="relationName">
+                            </mat-form-field>
+                          </div> -->
+      
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field class="w-100">
+                    <mat-label>Date Of Birth </mat-label>
+                    <input matInput [matDatepicker]="pickerApplicant" placeholder="MM/DD/YYYY" [max]="maxDob" [min]="minDob"
+                      [value]="applicantDOB" [readonly]="isOwner" [readonly]="true"><!--formControlName="dateOfBirth"-->
+                    <mat-datepicker-toggle matIconSuffix [for]="pickerApplicant"></mat-datepicker-toggle>
+                    <mat-datepicker #pickerApplicant></mat-datepicker>
+                  </mat-form-field>
+                </div>
+      
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Land Line Number </mat-label>
+                    <input matInput placeholder="022-XXXXXXXX" type="number" maxlength="10" formControlName="landLineNo" [readonly]="true">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Mobile Number</mat-label>
+                    <input matInput placeholder="Should be a valid number" 
+                      formControlName="mobileNumber" [readonly]="true">
+                  </mat-form-field>
+                  <div *ngIf="ownerDetailsForm.get('mobileNumber')?.hasError('mobileExists')"
+                    class="position-absolute bottom-0 mb-1">
+                    <small class="text-danger mt-1">Mobile Number is Already Registered.</small>
+                  </div>
+                </div>
+      
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Nationality</mat-label>
+                    <input matInput placeholder="Nationality" appUppercaseInput [readonly]="true"
+                      formControlName="nationality" [readonly]="true">
+                  </mat-form-field>
+                </div>
+      
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Email ID </mat-label>
+                    <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50" formControlName="email" [readonly]="true">
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Alternative Email ID </mat-label>
+                    <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50" formControlName="altEmail" [readonly]="true">
+                  </mat-form-field>
+                </div>
+
+                
+      
+                <div class="col-md-12">
+                <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Aadhar Number </mat-label>
+                    <input matInput type="number" placeholder="Adhar-Card 12 number" formControlName="aadharNo"
+                      onKeyPress="if(this.value.length==12) return false;" [readonly]="true">
+                  </mat-form-field>
+                  <div *ngIf="applicantDetailsForm.get('aadharNumber')?.hasError('AadharExist')"
+                    class="position-absolute bottom-0 mb-1">
+                    <small class="text-danger mt-1">Aadhar is Already Registered.</small>
+                  </div>
+                </div>
+                <div class="col-xxl-4 col-xl-6 col-12">
+                  <!-- <mat-form-field appearance="fill" class="w-100 ">
+                      <mat-label>File Name</mat-label>
+                      <input
+                        matInput
+                        placeholder="File Name"
+                        [value]=""
+                        [disabled]="true"
+                      />
+                    </mat-form-field> -->
+                  <a class="col-2">
+                    <button
+                      (click)="downloadFileDocUUIDPdf(applicantDetails.aadharCard.docName,applicantDetails.aadharCard.docUUID, 'pdf')"
+                      class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+                <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" *ngIf="!isOwner">
+                  <div class="input-group custom-upload-file-button mb-xl-0">
+                    <label class="input-group-text" for="personaleAdhar">E-Aadhar Card</label>
+                    <input accept=".pdf" type="file" formGroupName="aadharCard" class="form-control"
+                      id="inputGroupFile01" (change)="uploadFile($event, applicantDetailsForm, 'aadharCard', 'Aadhar' )">
+                  </div>
+      
+                  <span *ngIf="(applicantDetailsForm.value.aadharCard['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(applicantDetailsForm.value.aadharCard['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(applicantDetailsForm.value.aadharCard['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div> -->
+                
+                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12" *ngIf="isOwner">
+                  <div class="d-flex">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Aadhar Card File Name</mat-label>
+                      <input matInput placeholder="File Name" [value]="aadharName" [disabled]="true">
+                    </mat-form-field>
+                  </div>
+                </div>
+                </div>
+                </div>
+      
+                <div class="col-md-12 mt-4 mt-md-0">
+                  <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>PAN Number </mat-label>
+                        <input matInput placeholder="Enter valid Pan-number" maxlength="10" 
+                          (input)="onInputChange($event)" formControlName="panNumber" [readonly]="true">
+                      </mat-form-field>
+                      <div *ngIf="applicantDetailsForm.get('pancard')?.hasError('panExists')"
+                        class="position-absolute bottom-0 mb-1">
+                        <small class="text-danger mt-1">PAN is Already Registered.</small>
+                      </div>
+      
+                    </div>
+                    <div class="col-xxl-4 col-xl-6 col-12">
+                      <!-- <mat-form-field appearance="fill" class="w-100 ">
+                          <mat-label>File Name</mat-label>
+                          <input
+                            matInput
+                            placeholder="File Name"
+                            [value]=""
+                            [disabled]="true"
+                          />
+                        </mat-form-field> -->
+                      <a class="col-2">
+                        <button
+                          (click)="downloadFileDocUUIDPdf(applicantDetails.panCardFile.docName,applicantDetails.panCardFile.docUUID, 'pdf')"
+                          class="btn btn-primary ms-2 download">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </a>
+                    </div>
+                    <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" *ngIf="!isOwner">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="ePan">E-Pan Card</label>
+                        <input accept=".pdf" formGroupName="panCardFile" type="file"
+                          class="form-control" id="inputGroupFile02" #panCardFile
+                          (change)="uploadFile($event, applicantDetailsForm, 'panCardFile','PanCard')">
+                      </div>
+                      <span *ngIf="(applicantDetailsForm.value.panCardFile['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(applicantDetailsForm.value.panCardFile['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(applicantDetailsForm.value.panCardFile['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div> -->
+                    <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12" *ngIf="isOwner">
+                      <div class="d-flex">
+                        <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Pan Card File Name</mat-label>
+                          <input matInput placeholder="File Name" [value]="panName" [disabled]="true">
+                        </mat-form-field>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" *ngIf="!isOwner">
+                  <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                    <label class="input-group-text" for="ownerPhoto">Applicant's Photo</label>
+                    <input accept=".jpg, .jpeg," formGroupName="ownerPhoto" type="file" class="form-control"
+                      id="inputGroupFile02" #ownerPhoto
+                      (change)="uploadFile($event, applicantDetailsForm, 'ownerPhoto','OwnerPhoto')">
+                  </div>
+                  <span *ngIf="(applicantDetailsForm.value.ownerPhoto['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(applicantDetailsForm.value.ownerPhoto['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(applicantDetailsForm.value.ownerPhoto['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div> -->
+                <div class="col-xxl-4 col-xl-6 col-12">
+                  <!-- <mat-form-field appearance="fill" class="w-100 ">
+                      <mat-label>File Name</mat-label>
+                      <input
+                        matInput
+                        placeholder="File Name"
+                        [value]=""
+                        [disabled]="true"
+                      />
+                    </mat-form-field> -->
+                  <a class="col-2">
+                    <button
+                      (click)="downloadFileDocUUIDPdf(applicantDetails.ownerPhoto.docName,applicantDetails.ownerPhoto.docUUID, 'pdf')"
+                      class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12" *ngIf="isOwner">
+                  <div class="d-flex">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Photo File Name</mat-label>
+                      <input matInput placeholder="File Name" [value]="photoName" [disabled]="true">
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-xxl-4 col-xl-6 col-12">
+                  <!-- <mat-form-field appearance="fill" class="w-100 ">
+                      <mat-label>File Name</mat-label>
+                      <input
+                        matInput
+                        placeholder="File Name"
+                        [value]=""
+                        [disabled]="true"
+                      />
+                    </mat-form-field> -->
+                  <a class="col-2">
+                    <button
+                      (click)="downloadFileDocUUIDPdf(applicantDetails.propertyOwnership.docName,applicantDetails.propertyOwnership.docUUID, 'pdf')"
+                      class="btn btn-primary ms-2 download">
+                      <mat-icon class="">download</mat-icon>
+                    </button>
+                  </a>
+                </div>
+                <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" *ngIf="!isOwner">
+                  <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                    <label class="input-group-text" for="rentAgreement">Rent/Lease Agreement</label>
+                    <input accept=".pdf" formGroupName="rentAgreement" type="file"
+                      class="form-control" id="inputGroupFile02" #rentAgreement
+                      (change)="uploadFile($event, applicantDetailsForm, 'rentAgreement','PropertyOwnership')">
+                  </div>
+                  <span *ngIf="(applicantDetailsForm.value.rentAgreement['docUUID'] === null) && fileSizeValidate"
+                    class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                  <span *ngIf="(applicantDetailsForm.value.rentAgreement['docUUID'] === '') && fileNotFound"
+                    class="text-danger ml-2"><small>Please Upload file</small> </span>
+                  <span *ngIf="(applicantDetailsForm.value.rentAgreement['docUUID'] === null) && fileTypeValidate"
+                    class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                </div> -->
+                <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-12  my-2 col-12" *ngIf="isOwner">
+                  <div class="d-flex">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Rent Agreement File Name</mat-label>
+                      <input matInput placeholder="File Name" [value]="rentAgreementName" [disabled]="true">
+                    </mat-form-field>
+                  </div>
+                </div>
+      
+      
+                <!-- <div class="col-md-12 text-center mt-1">
+                            <button mat-raised-button color="primary" type="submit">Next</button>
+                          </div>  -->
+              </div>
+            </div>
+            <!-- </form> -->
+      
+      
+            <div class="professional-details user-details mt-3">
+              <!-- <form [formGroup]="ownerAddressDetailsForm"> -->
+              <div class="container">
+                <div class="row">
+                  <h2><strong>Applicant's Residential Address:</strong></h2>
+                  <hr>
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Address Line1 </mat-label>
+                      <input matInput placeholder="Address Line1" maxlength="100" appUppercaseInput
+                        formControlName="resAddress1" [readonly]="true">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Address Line2 </mat-label>
+                      <input matInput placeholder="Address Line2" maxlength="100" appUppercaseInput
+                        formControlName="resAddress2" [readonly]="true">
+                    </mat-form-field>
+                  </div>
+      
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>City </mat-label>
+                      <input matInput placeholder="City" appUppercaseInput maxlength="50" formControlName="city" [readonly]="true">
+                    </mat-form-field>
+                  </div>
+      
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Pin Code</mat-label>
+                      <input matInput placeholder="Pin code" formControlName="pinCode" maxlength="6" type="number"
+                        onKeyPress="if(this.value.length==6) return false;" [readonly]="true">
+                    </mat-form-field>
+                  </div>
+      
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>State</mat-label>
+                      <mat-select #auto="" formControlName="state">
+                        <mat-option *ngFor="let option of statesList" [value]="option" [disabled]="true">
+                          {{ option }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+      
+      
+                </div>
+      
+                <div class="row">
+                  <h2><strong>Applicant's Official Address:</strong></h2>
+                  <hr>
+                  <section class="example-section">
+                    <mat-checkbox class="example-margin" (change)="copyApplicantAddress($event)">Same As
+                      Residential!</mat-checkbox>
+      
+                  </section>
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Address Line1 </mat-label>
+                      <input matInput placeholder="Address Line1" maxlength="100" appUppercaseInput [readonly]="true"
+                        formControlName="officeAddress1">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Address Line2 </mat-label>
+                      <input matInput placeholder="Address Line2" maxlength="100" appUppercaseInput [readonly]="true"
+                        formControlName="officeAddress2">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>City</mat-label>
+                      <input matInput placeholder="City" appUppercaseInput maxlength="50" formControlName="officeCity" [readonly]="true">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Pin Code</mat-label>
+                      <input matInput placeholder="Pin code" formControlName="officePinCode" maxlength="6" type="number"
+                        onKeyPress="if(this.value.length==6) return false;" [readonly]="true">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>State</mat-label>
+                      <mat-select #auto="" formControlName="officeState">
+                        <mat-option *ngFor="let option of statesList" [value]="option" [disabled]="true">
+                          {{ option }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+      
+              </div>
+      
+            </div>
+            <div class="col-md-12 text-center mt-1">
+              <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+              <button mat-raised-button color="primary" type="submit">Next</button>
+            </div>
+          </form>
+        </div>
+      
+      </mat-tab>
+      <mat-tab label="3. Architect Details">
+          <form [formGroup]="archiectDetailsForm">
+              <div class="container">
+                  <h2><strong>Architect's Personal Details</strong></h2>
+                  <hr>
+                  <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Name of the Architect</mat-label>
+                          <input matInput name="nameArchitect" id="nameArchitect" placeholder="Should be less then 50 characters"
+                              appUppercaseInput formControlName="nameArchitect" readonly>
+                      </mat-form-field>
+                  </div>
+              
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>COA Registration Number</mat-label>
+                          <input matInput name="COARegistrationNo" id="COARegistrationNo"
+                              placeholder="Should be less then 50 characters" appUppercaseInput
+                              formControlName="COARegistrationNo" readonly>
+                      </mat-form-field>
+                  </div>
+              
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Validation</mat-label>
+                        <input matInput name="Validation" 
+                            placeholder="Should be less then 50 characters" appUppercaseInput
+                            formControlName="validation" readonly>
+                    </mat-form-field>
+                  </div>
+              
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Mobile Number</mat-label>
+                          <input matInput placeholder="Should be a valid number" formControlName="mobileNumberArchitect" readonly>
+                      </mat-form-field>
+                  </div>
+              
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>LandLine Number</mat-label>
+                        <input matInput placeholder="Should be a valid number" formControlName="landLineNo" readonly>
+                    </mat-form-field>
+                </div>
+              
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Email ID </mat-label>
+                          <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                              formControlName="emailIdArchitect" readonly>
+                      </mat-form-field>
+                  </div>
+              
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Alternate Email ID </mat-label>
+                        <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                            formControlName="alternateEmail" readonly>
+                    </mat-form-field>
+                </div>
+                <div class="col-xxl-6 col-lg-12  col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                      <mat-label>Address</mat-label>
+                      <textarea matInput [disabled]="true" formControlName="address" readonly></textarea>
+                  </mat-form-field>
+              </div>
+              </div>
+              </div>
+          </form>
+          <form [formGroup]="SEDetailsForm" (ngSubmit)="SEDetailSubmit()">
+              <div class="container">
+                  <h2><strong>Structural Engineer Details</strong></h2>
+                  <hr>
+                  <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Licence Number</mat-label>
+                          <mat-select formControlName="licenceNo" (selectionChange)="getSEUserDetail($event)">
+                          <mat-select-filter [array]="clubbedProfiles" (filteredReturn)="filteredLicence =$event"></mat-select-filter>
+                          <mat-option *ngFor="let i of filteredLicence" [value]="i">{{i}}</mat-option>
+                          </mat-select>
+                      </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Name of the Structural Engineer</mat-label>
+                          <input matInput name="nameSE" id="nameSE" placeholder="Should be less then 50 characters" maxlength="50"
+                              appUppercaseInput formControlName="nameSE" [value]="seUserDetail?.firstName+' '+seUserDetail?.middleName+' '+seUserDetail?.lastName" readonly>
+                      </mat-form-field>
+                  </div>
+          
+                  <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>License Number</mat-label>
+                          <input matInput name="licenseNumber" id="licenseNumber"
+                              placeholder="Should be less then 50 characters" appUppercaseInput
+                              formControlName="licenseNumber">
+                      </mat-form-field>
+                  </div> -->
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>License Issued</mat-label>
+                          <input matInput name="licenseIssusedDate" id="licenseIssusedDate"
+                              placeholder="Should be less then 50 characters" appUppercaseInput
+                              formControlName="licenseIssusedDate" readonly>
+                      </mat-form-field>
+                  </div>
+          
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 position-relative">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Mobile Number</mat-label>
+                          <input matInput placeholder="Should be a valid number" maxlength="10" formControlName="mobileNumberArchitect" [value]="seUserDetail?.mobileNo" readonly>
+                      </mat-form-field>
+                  </div>
+          
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Email ID </mat-label>
+                          <input matInput type="email" placeholder="Email- abc@gmail.com" maxlength="50"
+                              formControlName="emailIdArchitect" [value]="seUserDetail?.email" readonly>
+                      </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="uploadCertificate">Upload Certificate</label>
+                        <input accept=".pdf" formGroupName="uploadCertificate" type="file" class="form-control"
+                          id="inputGroupFile02" #uploadCertificate
+                          (change)="uploadFile($event, SEDetailsForm, 'uploadCertificate','UploadCertificate')">
+                      </div>
+                      <span *ngIf="(SEDetailsForm.value.uploadCertificate['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(SEDetailsForm.value.uploadCertificate['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(SEDetailsForm.value.uploadCertificate['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+              </div>
+              <div class="col-md-12 text-center mt-1">
+                <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+            </div>
+          </form>
+          
+          
+      </mat-tab>
+      <mat-tab label="4. Sanction Details">
+          <form [formGroup]="sanctionDetailsForm" (ngSubmit)="sanctionDetailsSubmit()">
+              <div class="container">
+                  <h2><strong>Sanction Details</strong></h2>
+                  <hr>
+                  <div class="row">
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Sanction Plan ID </mat-label>
+                            <input matInput type="text" placeholder="Sanction Plan ID " maxlength="10" formControlName="sanctionPlanId">
+                          </mat-form-field>
+                        </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Sanction Date </mat-label>
+                            <input matInput [matDatepicker]="sanctionDatepicker"   (dateChange)="onSanctionDateChange($event.value)" placeholder="MM/DD/YYYY" formControlName="sanctionDate">
+                            <mat-datepicker-toggle matIconSuffix [for]="sanctionDatepicker"></mat-datepicker-toggle>
+                            <mat-datepicker #sanctionDatepicker></mat-datepicker>
+                          </mat-form-field>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Sanction File Number </mat-label>
+                            <input matInput type="text" placeholder="Sanction File Number " maxlength="10" formControlName="sanctionNo">
+                          </mat-form-field>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Sanction Letter Issuance Date </mat-label>
+                            <input matInput [matDatepicker]="sanctionLetterDatepicker"   [min]="minIssueDate" placeholder="MM/DD/YYYY" formControlName="sanctionIssuanceDate">
+                            <mat-datepicker-toggle matIconSuffix [for]="sanctionLetterDatepicker"></mat-datepicker-toggle>
+                            <mat-datepicker #sanctionLetterDatepicker></mat-datepicker>
+                          </mat-form-field>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="sanctionPlan">Sanction Plan</label>
+                            <input accept=".pdf" formGroupName="sanctionPlan" type="file" class="form-control"
+                              id="inputGroupFile02" #sanctionPlan
+                              (change)="uploadFile($event, sanctionDetailsForm, 'sanctionPlan','SanctionPlan')">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.sanctionPlan['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.sanctionPlan['docUUID'] === '') && fileNotFound"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.sanctionPlan['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="sanctionLetter">Sanction Letter</label>
+                            <input accept=".pdf" formGroupName="sanctionLetter" type="file" class="form-control"
+                              id="inputGroupFile02" #sanctionLetter
+                              (change)="uploadFile($event, sanctionDetailsForm, 'sanctionLetter','SanctionLetter')">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.sanctionLetter['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.sanctionLetter['docUUID'] === '') && fileNotFound"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.sanctionLetter['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 pt-3">
+                          <mat-label class="d-block mb-2">If Completion Certificate Issued 
+                          </mat-label>
+                          <mat-radio-group aria-label="Select an option" class="w-100"
+                            formControlName="completionCertificateIssued" (change)="checkcompletionCertificate($event)">
+                            <mat-radio-button class="m-0 me-4" [value]="'Y'">Yes</mat-radio-button>
+                            <mat-radio-button class="m-0" [value]="'N'">No</mat-radio-button>
+                          </mat-radio-group>
+                      </div>
+                      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 pt-3">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>If Yes, Completion Plan Issued ID </mat-label>
+                            <input matInput type="text" placeholder="Completion Plan Issued ID " maxlength="10" formControlName="completionPlanIssuedID" [readonly]="isCPIID">
+                          </mat-form-field>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Completion Certificate Issuance Date </mat-label>
+                            <input matInput [matDatepicker]="completionCertificateDatepicker" [min]="minIssueDate" placeholder="MM/DD/YYYY" formControlName="certificateIssuanceDate" [disabled]="sanctionDetailsForm.get('completionCertificateIssued')?.value === 'N'" >
+                            <mat-datepicker-toggle matIconSuffix [for]="completionCertificateDatepicker"></mat-datepicker-toggle>
+                            <mat-datepicker #completionCertificateDatepicker></mat-datepicker>
+                          </mat-form-field>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="completionCertificate">Completion Certificate</label>
+                            <input accept=".pdf" formGroupName="completionCertificate" type="file" class="form-control"
+                              id="inputGroupFile02" #completionCertificate
+                              (change)="uploadFile($event, sanctionDetailsForm, 'completionCertificate','CompletionCertificate')" [disabled]="sanctionDetailsForm.get('completionCertificateIssued')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.completionCertificate['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.completionCertificate['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('completionCertificateIssued')?.value !== 'N'"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.completionCertificate['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="completionPlan">Completion Plan</label>
+                            <input accept=".pdf" formGroupName="completionPlan" type="file" class="form-control"
+                              id="inputGroupFile02" #completionPlan
+                              (change)="uploadFile($event, sanctionDetailsForm, 'completionPlan','CompletionPlan')" [disabled]="sanctionDetailsForm.get('completionCertificateIssued')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.completionPlan['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.completionPlan['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('completionCertificateIssued')?.value !== 'N'"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.completionPlan['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <!-- <div class="row">
+                      <div class=" pt-3 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-label class="d-block mb-2">If Alteration Plan Released 
+                          </mat-label>
+                          <mat-radio-group aria-label="Select an option" class="w-100"
+                            formControlName="AltPlanReleased" (change)="checkAlterationPlan($event)">
+                            <mat-radio-button class="m-0 me-4" [value]="'Y'">Yes</mat-radio-button>
+                            <mat-radio-button class="m-0" [value]="'N'">No</mat-radio-button>
+                          </mat-radio-group>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>If Yes, Alteration ID </mat-label>
+                            <input matInput type="text" placeholder="If Yes Alteration ID " maxlength="10" formControlName="alterationID" [readonly]="isAPR">
+                          </mat-form-field>
+                      </div>
+                    </div> -->
+                      <!-- <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Alteration Date </mat-label>
+                            <input matInput [matDatepicker]="alterationDatepicker" [min]="minIssueDate" placeholder="MM/DD/YYYY"  formControlName="altDate"  [disabled]="sanctionDetailsForm.get('AltPlanReleased')?.value === 'N'">
+                            <mat-datepicker-toggle matIconSuffix [for]="alterationDatepicker"></mat-datepicker-toggle>
+                            <mat-datepicker #alterationDatepicker></mat-datepicker>
+                          </mat-form-field>
+                      </div>
+                      
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="altPlanDoc">Alteration Plan</label>
+                            <input accept=".pdf" formGroupName="altPlanDoc" type="file" class="form-control"
+                              id="inputGroupFile02" #altPlanDoc
+                              (change)="uploadFile($event, sanctionDetailsForm, 'altPlanDoc','AlterationPlan')"  [disabled]="sanctionDetailsForm.get('AltPlanReleased')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.altPlanDoc['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.altPlanDoc['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('AltPlanReleased')?.value !== 'N'"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.altPlanDoc['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="alterationLetter">Alteration Letter</label>
+                            <input accept=".pdf" formGroupName="alterationLetter" type="file" class="form-control"
+                              id="inputGroupFile02" #alterationLetter
+                              (change)="uploadFile($event, sanctionDetailsForm, 'alterationLetter','AlterationLetter')"  [disabled]="sanctionDetailsForm.get('AltPlanReleased')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.alterationLetter['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.alterationLetter['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('AltPlanReleased')?.value !== 'N'"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.alterationLetter['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div> -->
+                      <div class = "row">
+                      <div class=" pt-3 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-label class="d-block mb-2">If Regularized 
+                          </mat-label>
+                          <mat-radio-group aria-label="Select an option" class="w-100"
+                            formControlName="regularized" (change)="checkRegularized($event)">
+                            <mat-radio-button class="m-0 me-4" [value]="'Y'">Yes</mat-radio-button>
+                            <mat-radio-button class="m-0" [value]="'N'">No</mat-radio-button>
+                          </mat-radio-group>
+                      </div>
+                      <div class=" pt-3 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>If Yes, Regularization ID </mat-label>
+                            <input matInput type="text" placeholder="If Yes, Regularization ID " maxlength="10" formControlName="regularizationId" [readonly]="isRegularization">
+                          </mat-form-field>
+                      </div>
+                    </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Regularization Date </mat-label>
+                            <input matInput [matDatepicker]="regularizationDatepicker" [min]="minIssueDate" placeholder="MM/DD/YYYY" formControlName="regularizationDate"  [disabled]="sanctionDetailsForm.get('regularized')?.value === 'N'">
+                            <mat-datepicker-toggle matIconSuffix [for]="regularizationDatepicker"></mat-datepicker-toggle>
+                            <mat-datepicker #regularizationDatepicker></mat-datepicker>
+                          </mat-form-field>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="regularizationPlan">Regularization Plan</label>
+                            <input accept=".pdf" formGroupName="regularizationPlan" type="file" class="form-control"
+                              id="inputGroupFile02" #regularizationPlan
+                              (change)="uploadFile($event, sanctionDetailsForm, 'regularizationPlan','RegularizationPlan')" [disabled]="sanctionDetailsForm.get('regularized')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.regularizationPlan['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.regularizationPlan['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('regularized')?.value !== 'N'"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.regularizationPlan['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="regularizationLetter">Regularization Letter</label>
+                            <input accept=".pdf" formGroupName="regularizationLetter" type="file" class="form-control"
+                              id="inputGroupFile02" #regularizationLetter
+                              (change)="uploadFile($event, sanctionDetailsForm, 'regularizationLetter','RegularizationLetter')" [disabled]="sanctionDetailsForm.get('regularized')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.regularizationLetter['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.regularizationLetter['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('regularized')?.value !== 'N'"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.regularizationLetter['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="drawingVerified">Drawing Upload</label>
+                            <input accept=".dwg" formGroupName="drawingVerified" type="file" class="form-control"
+                              id="inputGroupFile02" #drawingVerified
+                              (change)="uploadFile($event, sanctionDetailsForm, 'drawingVerified','DrawingVerified')" [disabled]="sanctionDetailsForm.get('regularized')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.drawingVerified['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.drawingVerified['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('regularized')?.value !== 'N'" 
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.drawingVerified['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>
+                      <div class=" pt-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                            <label class="input-group-text" for="structureStabilityCertificate">Structure Stability Certificate</label>
+                            <input accept=".pdf" formGroupName="structureStabilityCertificate" type="file" class="form-control"
+                              id="inputGroupFile02" #structureStabilityCertificate
+                              (change)="uploadFile($event, sanctionDetailsForm, 'structureStabilityCertificate','StructureStabilityCertificate')" [disabled]="sanctionDetailsForm.get('regularized')?.value === 'N'">
+                          </div>
+                          <span *ngIf="(sanctionDetailsForm.value.structureStabilityCertificate['docUUID'] === null) && fileSizeValidate"
+                            class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.structureStabilityCertificate['docUUID'] === '') && fileNotFound && sanctionDetailsForm.get('regularized')?.value !== 'N'"
+                            class="text-danger ml-2"><small>Please Upload file</small> </span>
+                          <span *ngIf="(sanctionDetailsForm.value.structureStabilityCertificate['docUUID'] === null) && fileTypeValidate"
+                            class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                      </div>  
+                  </div>
+              </div>
+              <div class="col-md-12 text-center mt-1">
+                <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+            </div>
+          </form>
+          
+      </mat-tab>
+      <mat-tab label="5. Property Details" >
+          <form [formGroup]="propertyDetailsForm" (ngSubmit)="propertyDetailsSubmit()">
+              <div class="container">
+                  <h2><strong>Property Details</strong></h2>
+                  <hr>
+                  <div class="row">
+                      <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Building Type</mat-label>
+                            <mat-select placeholder="Building Type" formControlName="type"
+                              (selectionChange)="showSubBuildingType($event.value)">
+                              <mat-select-filter [array]="buildingTypes" (filteredReturn)="buildingType =$event"></mat-select-filter>
+                              <mat-option [value]="bt.buildingTypeId" *ngFor="let bt of buildingType">{{bt.buildingTypeName}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Building Sub Type</mat-label>
+                            <mat-select placeholder="Building Sub Type" formControlName="subType">
+                              <mat-option [value]="">-- Select --</mat-option>
+                              <mat-option [value]="bst.buildingSubTypeNameId" *ngFor="let bst of buildingSubTypes">
+                                {{bst.buildingSubTypeName}}</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Others </mat-label>
+                            <input matInput name="other" id="Others" placeholder="Should be less then 100 characters" maxlength="100"
+                              appUppercaseInput formControlName="other">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Property Number </mat-label>
+                            <input matInput name="propertyNumber" id="propertyNumber" onKeyPress="if(this.value.length==4) return false;" placeholder="Property Number" maxlength="4" type="number"
+                              appUppercaseInput formControlName="propertyNo">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <mat-form-field appearance="fill" class="w-100">
+                          <mat-label>Latitude</mat-label>
+                          <input matInput name="propertyNumber" id="lat"  placeholder="28.77777"        type="number"
+                            appUppercaseInput formControlName="latitude">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Longitude</mat-label>
+                        <input matInput name="propertyNumber" id="long"  placeholder="76.77777777"  type="number"
+                          appUppercaseInput formControlName="longitude">
+                      </mat-form-field>
+                  </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Plot Area </mat-label>
+                            <input matInput name="plotArea" id="plotArea" onKeyPress="if(this.value.length==4) return false;" placeholder="Plot Area" maxlength="4" type="number"
+                              appUppercaseInput formControlName="plotArea">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Total Number of Floor</mat-label>
+                            <mat-select placeholder="Building Type" formControlName="totalFloor" (selectionChange)="getFloor($event)">
+                              <mat-option [value]="i" *ngFor="let i of totalNoFloors">{{i}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                      </div>
+                      
+                      <!-- <div *ngFor="let floor of listFloors; let i = index"> -->
+                        <div formArrayName="floors">
+                        <div *ngFor="let floor of listFloors.controls; let i = index" [formGroupName]="i">
+                          <div class="row">
+                          <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <h2>{{'Floor '+(i+1)}}</h2>
+                          </div>
+                          <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Floor Area </mat-label>
+                                <input matInput name="Floor Area" formControlName="floorArea" id="floorArea" placeholder="Floor Area" >
+                              </mat-form-field>
+                          </div>
+                          </div>
+                      </div>
+                        </div>
+                      <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Total Number of Basement</mat-label>
+                            <mat-select placeholder="Total Number of Basement" formControlName="totalBasement" (selectionChange)="getBasement($event)">
+                              <mat-option [value]="i" *ngFor="let i of totalNoBasements">{{i}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                      </div>
+                      
+                      <div formArrayName="basement">
+                      <div *ngFor="let floor of listBasements.controls; let i = index" [formGroupName]="i">
+                          <div class="row">
+                          <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <h2>{{'Basement '+(i+1)}}</h2>
+                          </div>
+                          <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Basement Area </mat-label>
+                                <input matInput name="Basement Area" formControlName="basementArea"  id="floorArea" placeholder="Basement Area" >
+                              </mat-form-field>
+                          </div>
+                          <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Purpose of Basement Area </mat-label>
+                                <input matInput name="Purpose of Basement Area" formControlName="basementPurpose" id="floorArea" placeholder="Purpose of Basement Area">
+                              </mat-form-field>
+                          </div>
+                          </div>
+                      </div>
+                    </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-label class="d-block mb-2">Stilt Floor Available 
+                          </mat-label>
+                          <mat-radio-group aria-label="Select an option" class="w-100"
+                            formControlName="stiltFloorAvailable" (change)="checkStiltFloor($event)">
+                            <mat-radio-button class="m-0 me-4" [value]="'Y'">Yes</mat-radio-button>
+                            <mat-radio-button class="m-0" [value]="'N'">No</mat-radio-button>
+                          </mat-radio-group>
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>If Yes, Stilt Area </mat-label>
+                            <input matInput name="stiltArea" id="stiltArea" placeholder="If Yes, Stilt Area" maxlength="4" onKeyPress="if(this.value.length==4) return false;" type="number"
+                               formControlName="stiltArea" [readonly]="isStiltFloor">
+                          </mat-form-field>
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-label class="d-block mb-2">Availability of Parking Area 
+                          </mat-label>
+                          <mat-radio-group aria-label="Select an option" class="w-100"
+                            formControlName="availableParkingArea" (change)="checkParkingArea($event)">
+                            <mat-radio-button class="m-0 me-4" [value]="'Y'">Yes</mat-radio-button>
+                            <mat-radio-button class="m-0" [value]="'N'">No</mat-radio-button>
+                          </mat-radio-group>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>If Yes, Type of Parking Area </mat-label>
+                            <input matInput name="ParkingArea" id="ParkingArea" placeholder="If Yes, Stilt Area" onKeyPress="if(this.value.length==4) return false;" maxlength="4" type="number"
+                               formControlName="parkingArea" [readonly]="isParkingArea">
+                          </mat-form-field>
+                      </div>
+
+
+                      <h2><strong>Property Address </strong></h2>
+                      <hr> 
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill"  class="w-100">
+                            <mat-label>Zone </mat-label>
+                            <mat-select (selectionChange)="getWard($event.value)"
+                              formControlName="propertyZone">
+                              <mat-option *ngFor="let zone of zoneData" [value]="zone.zoneId ">
+                                {{zone.zoneName}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Ward </mat-label>
+                            <mat-select formControlName="propertyWard"
+                              (selectionChange)="getColony($event.value);">
+                              <mat-option *ngFor="let ward of wardData" [value]="ward.wardId">
+                                {{ward.wardName}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Colony </mat-label>
+                            <mat-select formControlName="propertyColony"
+                              (selectionChange)="getDistrict();">
+                              <mat-option *ngFor="let colony of colonyData" [value]="colony.colonyId">
+                                {{colony.colonyName}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>District </mat-label>
+                            <mat-select ><!--formControlName="district"-->
+                              <mat-option *ngFor="let district of districtData" [value]="district.districtId">
+                                {{district.districtName}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="input-control">
+                            <mat-label>Block </mat-label>
+                            <input matInput placeholder="block" formControlName="propertyBlock" maxlength="100" appUppercaseInput>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Address Line1 </mat-label>
+                            <input matInput placeholder="Address Line1" maxlength="100" appUppercaseInput formControlName="address1">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Address Line2 </mat-label>
+                            <input matInput placeholder="Address Line2" maxlength="100" appUppercaseInput formControlName="address2">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>City </mat-label>
+                            <input matInput placeholder="City" maxlength="50" appUppercaseInput formControlName="city">
+                          </mat-form-field>
+                        </div>
+        
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Pin Code</mat-label>
+                            <input matInput placeholder="Pin code" formControlName="pincode" type="number" onKeyPress="if(this.value.length==6) return false;" maxlength="6">
+                          </mat-form-field>
+                        </div>
+        
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>State</mat-label>
+                            <mat-select #auto="" formControlName="state">
+                              <mat-option *ngFor="let option of statesList" [value]="option">
+                                {{ option }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-label class="d-block mb-2">Whether Flooding Point 
+                          </mat-label>
+                          <mat-radio-group aria-label="Select an option" class="w-100"
+                            formControlName="floodingPoint">
+                            <mat-radio-button class="m-0 me-4" [value]="'Y'">Yes</mat-radio-button>
+                            <mat-radio-button class="m-0" [value]="'N'">No</mat-radio-button>
+                          </mat-radio-group>
+                      </div>
+
+
+                  </div>
+              </div>
+              <div class="col-md-12 text-center mt-1">
+                <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+            </div>
+          </form>
+          
+          
+      </mat-tab>
+      <mat-tab label="6. Establishment Details">
+          <form [formGroup]="establishmentDetailsForm" (ngSubmit)="establishmentDetailsSubmit()">
+              <div class="container">
+                  <h2><strong>Establishment Details</strong></h2>
+                  <hr>
+                  <div class="row">
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Coaching Name </mat-label>
+                            <input matInput placeholder="Coaching Name" maxlength="100" appUppercaseInput formControlName="coachingName">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Business Type </mat-label>
+                            <mat-select formControlName="businessType">
+                              <mat-option *ngFor="let businessType of businessType" [value]="businessType">
+                                {{businessType}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Other </mat-label>
+                            <input matInput placeholder="Other" maxlength="100" appUppercaseInput formControlName="other">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-label class="d-block mb-2">Whether Coaching Registered 
+                          </mat-label>
+                          <mat-radio-group aria-label="Select an option" class="w-100"
+                            formControlName="whtCoachingRegstr" (change)="checkCRDate($event)">
+                            <mat-radio-button class="m-0 me-4" [value]="'Y'">Yes</mat-radio-button>
+                            <mat-radio-button class="m-0" [value]="'N'">No</mat-radio-button>
+                          </mat-radio-group>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>If Yes, Coaching Registration Date </mat-label>
+                            <input matInput [matDatepicker]="registrationpicker" placeholder="MM/DD/YYYY"  [min]="minDob" formControlName="registerDate" [readonly]="isCRDate">
+                            <mat-datepicker-toggle matIconSuffix [for]="registrationpicker"></mat-datepicker-toggle>
+                            <mat-datepicker #registrationpicker></mat-datepicker>
+                            <!-- <input matInput type="text" placeholder="Completion Plan Issued ID " maxlength="10" formControlName="completionPlanIssuedID" [readonly]="isCPIID"> -->
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Establishment Registration Number </mat-label>
+                            <input matInput placeholder="Establishment Registration Number" maxlength="20" appUppercaseInput formControlName="regNo">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>GST Number </mat-label>
+                            <input matInput placeholder="GST Number" maxlength="15" appUppercaseInput formControlName="gstNo">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                          <mat-form-field appearance="fill" class="w-100">
+                            <mat-label>Total Number of Student in Coaching </mat-label>
+                            <input matInput placeholder="Total Student" maxlength="3" type="number" onKeyPress="if(this.value.length==3) return false;"  formControlName="totalStudent">
+                          </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                          <mat-form-field class="w-100">
+                            <mat-label>Number of Class Room in Coaching Center</mat-label>
+                            <mat-select placeholder="Building Type" formControlName="totalClassRoom" (selectionChange)="getNoClass($event)">
+                              <mat-option [value]="i" *ngFor="let i of totalNoFloors">{{i}}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                      </div>
+                      <div formArrayName="class">
+                      <div *ngFor="let class of listClass.controls; let i = index" [formGroupName]="i">
+                          <div class="row">
+                          <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <h2>{{'Class Room '+(i+1)}}</h2>
+                          </div>
+                          <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Class Room Area </mat-label>
+                                <input matInput name="ClassRoomArea" formControlName="classRoomArea" id="ClassRoomArea" placeholder="Class Room Area" >
+                              </mat-form-field>
+                          </div>
+                          <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <mat-form-field appearance="fill" class="w-100">
+                                <mat-label>Number of Student in Class Room </mat-label>
+                                <input matInput name="noStudent" formControlName="noStdntClsRoom" id="noStudent" placeholder="Number of Student in Class Room">
+                              </mat-form-field>
+                          </div>
+                          </div>
+                      </div>
+                      </div>
+                      <div class="row">
+                          <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                                  <label class="input-group-text" for="registrationCertificate">Registration Certificate</label>
+                                  <input accept=".pdf" formGroupName="registrationCertificate" type="file"
+                                      class="form-control" id="inputGroupFile02" #registrationCertificate
+                                      (change)="uploadFile($event, establishmentDetailsForm, 'registrationCertificate','RegistrationCertificate')">
+                              </div>
+                              <span *ngIf="(establishmentDetailsForm.value.registrationCertificate['docUUID'] === null) && fileSizeValidate"
+                                  class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                              <span *ngIf="(establishmentDetailsForm.value.registrationCertificate['docUUID'] === '') && fileNotFound"
+                                  class="text-danger ml-2"><small>Please Upload file</small> </span>
+                              <span *ngIf="(establishmentDetailsForm.value.registrationCertificate['docUUID'] === null) && fileTypeValidate"
+                                  class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+                          <div class=" col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                                  <label class="input-group-text" for="gstregistration">GST Registration </label>
+                                  <input accept=".pdf" formGroupName="gstregistration" type="file"
+                                      class="form-control" id="inputGroupFile02" #gstregistration
+                                      (change)="uploadFile($event, establishmentDetailsForm, 'gstregistration','GSTRegistration')">
+                              </div>
+                              <span *ngIf="(establishmentDetailsForm.value.gstregistration['docUUID'] === null) && fileSizeValidate"
+                                  class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                              <span *ngIf="(establishmentDetailsForm.value.gstregistration['docUUID'] === '') && fileNotFound"
+                                  class="text-danger ml-2"><small>Please Upload file</small> </span>
+                              <span *ngIf="(establishmentDetailsForm.value.gstregistration['docUUID'] === null) && fileTypeValidate"
+                                  class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+                          <div class="pt-3 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                              <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                                  <label class="input-group-text" for="photographBuilding">Photograph of Building</label>
+                                  <input accept=".pdf" formGroupName="photographBuilding" type="file"
+                                      class="form-control" id="inputGroupFile02" #photographBuilding
+                                      (change)="uploadFile($event, establishmentDetailsForm, 'photographBuilding','PhotographBuilding')">
+                              </div>
+                              <span *ngIf="(establishmentDetailsForm.value.photographBuilding['docUUID'] === null) && fileSizeValidate"
+                                  class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                              <span *ngIf="(establishmentDetailsForm.value.photographBuilding['docUUID'] === '') && fileNotFound"
+                                  class="text-danger ml-2"><small>Please Upload file</small> </span>
+                              <span *ngIf="(establishmentDetailsForm.value.photographBuilding['docUUID'] === null) && fileTypeValidate"
+                                  class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-12 text-center mt-1">
+                <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+            </div>
+          </form>
+      </mat-tab>
+     <mat-tab label="7. NOC Form Part 1" >
+          <div class="personal-details user-personal-details">
+            <div class="container">
+              <form [formGroup]="firServicesNocFormPart1">
+                <div class="row">
+                  <h4 class="w-100" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Disclaimer:
+                    Check list according to DFS Act 2007, rules 2010 and NBC (part IV)</h4>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Division</mat-label>
+                      <mat-select placeholder="Division" formControlName="divison">
+                        <mat-option [value]="division.id" *ngFor="let division of divisionValues">{{division.name}}</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Type of Occupancy (As per clause 1.4.75 of UBBL 2016)</mat-label>
+                      <input matInput placeholder="Type of Occupancy (As per clause 1.4.75 of UBBL 2016)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="typeOfOccupancy" appUppercaseInput>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Height of the building (In meters)</mat-label>
+                      <input matInput placeholder="Height of the building (In meters)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="buildingHt">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Number of floors</mat-label>
+                      <input matInput placeholder="Number of floors" type="number" onKeyPress="if(this.value.length==3) return false;" formControlName="numberOfFloors">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Covered area at ground floor (In Sq mt.)</mat-label>
+                      <input matInput placeholder="Covered area at ground floor (In Sq mt.)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="coveredAreaAtGroundFloor">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Typical floor area (In Sq mt.)</mat-label>
+                      <input matInput placeholder="Typical floor area (In Sq mt.)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="floorArea">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>No. of basement</mat-label>
+                      <input matInput placeholder="No. of basement" type="number" formControlName="numberOfBasement" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Basement floor area (In Sq mt.)</mat-label>
+                      <input matInput placeholder="Basement floor area (In Sq mt.)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="basementFloorAreaIfAny">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Total covered area on all floor (including stilt and basements) (In Sq mt.)</mat-label>
+                      <input matInput
+                        placeholder="Total covered area on all floor (including stilt and basements) (In Sq mt.)"
+                        type="number" formControlName="totalCoveredAreaInDFS" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Access
+                    to building (As per clause 8.2/7.13.3 of UBBL 2016)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Road width (In meter)</mat-label>
+                      <input matInput placeholder="Road width (In meter)" type="number" onKeyPress="if(this.value.length==20) return false;" formControlName="roadWidth">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Gate width (In meter)</mat-label>
+                      <input matInput placeholder="Gate width (In meter)" type="number" onKeyPress="if(this.value.length==20) return false;" formControlName="gateWidth">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Width of Internal Road (In meter)</mat-label>
+                      <input matInput placeholder="Width of Internal Road (In meter)" onKeyPress="if(this.value.length==20) return false;" type="number"
+                        formControlName="internalRoadWidth">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Distance of the internal road from building line (In meter)</mat-label>
+                      <input matInput placeholder="Distance of the internal road from building line (In meter)" onKeyPress="if(this.value.length==20) return false;"
+                        type="number" formControlName="buildingLineDistance">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="accessRemarks" maxlength="300"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Number, width, type & arrangement of exits(As per clause 7.8 of UBBL 2016)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Travel distance (In meter)</mat-label>
+                      <input matInput placeholder="Travel distance (In meter)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="travelDistance">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Dead end travel distance (In meter)</mat-label>
+                      <input matInput placeholder="Dead end travel distance (In meter)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="deadTravelDistance">
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">No of
+                    Staircases (As per clause 7.10.1 of UBBL 2016)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Upper Floors</mat-label>
+                      <input matInput placeholder="Upper Floors" type="number" formControlName="upperFloorStaicase" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Basements</mat-label>
+                      <input matInput placeholder="Basements" type="number" formControlName="basementStaircase" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Width
+                    of staircase (As per clause 8.4.3 of UBBL 2016)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Upper floor (In meter)</mat-label>
+                      <input matInput placeholder="Upper floor (In meter)" type="number" formControlName="widthOfUpperFloorStaircase" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Basement (In meter)</mat-label>
+                      <input matInput placeholder="Basement (In meter)" type="number" formControlName="widthOfBasementsStaircase" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-4">
+                      <mat-label class="w-100">Provision of Staircase (As per clause 7.11 of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-3" formControlName="provisionOfStaircase">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3">
+                      <mat-label class="w-100">Fire Tower (As per clause 1.4.46 /9.3.13 of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-3" formControlName="fireTower">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field class="w-100">
+                      <mat-label>No. of continuous staircases to terrace. (As per clause 7.11(m) of UBBL 2016)</mat-label>
+                      <input matInput
+                        placeholder="No. of continuous staircases to terrace. (As per clause 7.11(m) of UBBL 2016)"
+                        type="number" formControlName="noOfStairCaseToTerrace" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Ramp if any(width in meter) (As per clause 8.4.7 of UBBL 2016)</mat-label>
+                      <input matInput placeholder="Ramp if any(width in meter) (As per clause 8.4.7 of UBBL 2016)"
+                        type="number" formControlName="ramp" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Protection of Exits (As per clause 7.5 of UBBL 2016)</h4>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-4 w-100">
+                      <mat-label >Fire Check door. (As per clause 8.4.5 (c)of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-3" aria-label="Select an option" formControlName="isFireCheckDoorProtectionExits" (change)="checkFireProtection($event)" >
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div *ngIf="fireProtection" class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Rating In Hours*</mat-label>
+                      <input matInput placeholder="Rating In Hours"
+                        type="number" formControlName="ratingInHours">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Pressurization. (As per clause 9.3.2 of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-3" formControlName="isPressurizationProtectionExits">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field class="w-100">
+                      <mat-label>Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL 2016)</mat-label>
+                      <input matInput
+                        placeholder="Width of Corridor (In meter)(As per clause 7.11.2 & 8.4.8 of UBBL 2016)"
+                        type="number" formControlName="widthOfCorridor" onKeyPress="if(this.value.length==20) return false;">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field class="w-100">
+                      <mat-label>Door Size (In meter)(width) (As per clause 7.12/7.23of UBBL 2016)</mat-label>
+                      <input matInput placeholder="Door Size (In meter) (As per clause 7.12/7.23of UBBL 2016)"
+                        type="number" formControlName="doorWidth">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field class="w-100">
+                      <mat-label>No of Doors in each class room</mat-label>
+                      <input matInput placeholder="No of Doors in each class room"
+                        type="number" formControlName="doorClassRoom">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field class="w-100">
+                      <mat-label>No of Students in each class room</mat-label>
+                      <input matInput placeholder="No of Students in each class room"
+                        type="number" formControlName="studentClassRoom" >
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field class="w-100">
+                      <mat-label>Total No of Students in Coaching Centre/Building</mat-label>
+                      <input matInput placeholder="Total No of Students in Coaching Centre/Building"
+                        type="number" formControlName="totalstudent">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="exitsRemarks" maxlength="300" rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <div class="row">
+                    <div class="col-md-12 text-center mb-3 mt-1">
+                      <button mat-raised-button color="" class="me-2" type="button" (click)="previousStep()">Back</button>
+                      <button mat-raised-button type="submit" color="primary" (click)= "nocForm1()" class="w-auto">Next</button>
+                    </div>
+                  </div>
+        
+                </div>
+              </form>
+            </div>
+          </div>
+        </mat-tab>
+        
+        
+      <mat-tab label="8. NOC Form Part 2">
+          <div class="personal-details user-personal-details">
+            <div class="container">
+              <form [formGroup]="firServicesNocFormPart2">
+                <div class="row">
+                  <h4 class="p-1" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Compartmentation(As per clause 8.4.6 of UBBL 2016)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Compartment size (Area in Sq mt.)</mat-label>
+                      <input matInput placeholder="Compartment size (Area in Sq mt.)" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="compartmentLength">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>No of fire compartments at upper floor</mat-label>
+                      <input matInput placeholder="No of fire compartments at upper floor" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="compartmentsAtUpperLevel">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-7 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>No of fire compartments at Basement Level</mat-label>
+                      <input matInput placeholder="No of fire compartments at Basement Level" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="compartmentsAtBasementLevel">
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Type
+                    of Compartmentation</h4>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>By Fire resisting wall of 02 hrs rating</mat-label>
+                      <mat-radio-group class="w-100 ml-3" formControlName="compartmentFireWall">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3">
+                      <mat-label>By Fire curtain of 02 hrs rating</mat-label>
+                      <mat-radio-group class="w-100 ml-3" formControlName="isFireCurtainRating">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>By water curtain</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="waterCurtain">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Fire Dampers</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="isFireDampers">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3">
+                      <mat-label>Fire check door</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="isFireCheckDoorCompartment">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-7 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Rating In Hours</mat-label>
+                      <input matInput placeholder="Rating In Hours" type="number"
+                        formControlName="ratingInHours">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="compartmentRemarks" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Smoke
+                    Management System</h4>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Mechanical / Natural</mat-label>
+                      <input matInput placeholder="Mechanical / Natural" type="number" onKeyPress="if(this.value.length==20) return false;" formControlName="mechanicalNaturalVentilation"
+                        appUppercaseInput>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Basement air changes (12 ACPH)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="basementsAirChanges">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Upper floors air changes (12 ACPH)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="upperFloorsAirChange">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Fresh air supply at bottom level</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="freshAir">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Exhaust air discharge at ceiling level</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="exhaustAirDischargeCeilingLevel">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Provision of fresh air cut outs</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="locOfFreshAir">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Provision of exhaust air cut outs</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="exhaustAirCutOuts">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Ventilation calculations</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="ventilationOfFreshAir">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="smokeRemarks" maxlength="300"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Fire
+                    Extinguishers As per clause 9.3.9 of UBBL 2016& (IS 2190)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Total numbers on each floor</mat-label>
+                      <input matInput placeholder="Total numbers on each floor" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="totalNoFireExtinguishersEachFloor">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="fireExtinguishersRemarks" maxlength="300"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    First-aid hose reels As per clause 9.3.9 of UBBL 2016</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Location near stairs</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="firstAidlocation">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Total no. of each floor</mat-label>
+                      <input matInput placeholder="Total no. of each floor" type="number" onKeyPress="if(this.value.length==20) return false;"
+                        formControlName="firstAidNoOnFloor">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="firstAidRemarks" maxlength="300"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Automatic fire detection and alarming system As per clause 9.3.9 of UBBL 2016& (IS 2189)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Type of detectors</mat-label>
+                      <input matInput placeholder="Type of detectors" type="text" maxlength="300" formControlName="typeOfDetectors"
+                        appUppercaseInput>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12"></div>
+                  <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Detector above false ceiling</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="falseCeiling">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Provision of detectors in duct, shaft etc.</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="provisionOfDetectorsInDuct">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="fireDetectionRemarks" maxlength="300"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Manually operated electric fire alarm(MOEFA) (As per clause 9.3.9 of UBBL
+                        2016)</mat-label><br>
+                      <mat-radio-group class="w-100 ml-2" formControlName="electricFireAlarm">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Public address system (As per clause 9.3.9 of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="publicAddressSystem">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+        
+                  <div class="row">
+                    <div class="col-md-12 text-center mb-3 mt-1">
+                      <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                        (click)="previousStep()">Back</button>
+                      <button mat-raised-button type="submit" (click)="nocForm2()" color="primary" class="w-auto">Next</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </mat-tab>
+        
+        
+        
+        <mat-tab label="9. NOC Form Part 3">
+          <div class="personal-details user-personal-details">
+            <div class="container">
+              <form [formGroup]="firServicesNocFormPart3">
+                <div class="row">
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Automatic sprinkler system(As per clause 9.3.9 of UBBL 2016 & IS 15105)</h4>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Total no of sprinkler head in one installation (approx.) as per IS-15105</mat-label>
+                      <input matInput
+                        placeholder="Total no of sprinkler head in one installation (approx.) as per IS-15105"
+                        type="number" formControlName="numberOfSprinklerHead">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Basement</mat-label>
+                      <input matInput placeholder="Basement" type="number" formControlName="basementSprinkler">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Upper floor</mat-label>
+                      <input matInput placeholder="Upper floor" type="number" formControlName="upperFloorSprinkler">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Sprinkler above false ceiling</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="sprinklerFalseCeiling">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Exhaust air discharge at ceiling level</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="exhaustCeilingLevel">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Calculation as per IS 15105</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="calculation">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Fire Service Inlet</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="sprinklerfireServicesInlet">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Internal hydrants (As per clause IS 3844)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Size of riser/down comer (in mm)</mat-label>
+                      <input matInput placeholder="Size of riser/down comer (in mm)" type="number"
+                        formControlName="sizeOfRiser">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Number of hydrants per floor</mat-label>
+                      <input matInput placeholder="Number of hydrants per floor" type="number"
+                        formControlName="noOfHydrantsPerFloor">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Location near to staircase</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="staircaseLocation">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Hose boxes near each landing valve</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="hoseBoxesNearLandingValve">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Fire Service Inlet</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="internalHydrantfireServicesInlet">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="internalHydrantsRemarks" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Yard
+                    hydrants as per IS 13039</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Total no of yard hydrants</mat-label>
+                      <input matInput placeholder="Total no of yard hydrants" type="number"
+                        formControlName="noOfYardHydrantsPerFloor">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-7 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Distance between two yard hydrants (in meter)</mat-label>
+                      <input matInput placeholder="Distance between two yard hydrants (in meter)" type="number"
+                        formControlName="distbetweenHydrants">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Number of hose box</mat-label>
+                      <input matInput placeholder="Number of hose box" type="number" formControlName="hoseBox">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-5 col-lg-12 col-md-12 col-sm-12 col-xs-12"></div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="yardHydrantsRemarks" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Pumping Arrangements (As per clause 9.3.9 of UBBL 2016)</h4>
+                  <h4 class="p-1 mt-2" style="font-weight: 500;">Ground Level</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Location of pump room</mat-label>
+                      <input matInput placeholder="Location of pump room" type="text" formControlName="locationOfPumpRoom"
+                        appUppercaseInput>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Discharge of main pump (liter per minute)</mat-label>
+                      <input matInput placeholder="Discharge of main pump (liter per minute)" type="number"
+                        formControlName="dischargeOfGroundLevelPump">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Head of main pump (in meter)</mat-label>
+                      <input matInput placeholder="Head of main pump (in meter)" type="number"
+                        formControlName="headOfGroundLevelPMainPump">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Number of main pumps</mat-label>
+                      <input matInput placeholder="Number of main pumps" type="number" formControlName="noOfMainPump">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Jockey pump output (LPM)</mat-label>
+                      <input matInput placeholder="Jockey pump output (LPM)" type="number"
+                        formControlName="jockeyPumpOutput">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Jockey pump head (in meter)</mat-label>
+                      <input matInput placeholder="Jockey pump head (in meter)" type="number"
+                        formControlName="jockeyPumpHead">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Number of Jockey Pumps</mat-label>
+                      <input matInput placeholder="Number of Jockey Pumps" type="number"
+                        formControlName="numberOfJockeyPumps">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Standby pump output(LPM)</mat-label>
+                      <input matInput placeholder="Standby pump output(LPM)" type="number"
+                        formControlName="standbyPumpOutput">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Standby pump head (in meter)</mat-label>
+                      <input matInput placeholder="Standby pump head (in meter)" type="number"
+                        formControlName="standbyPumpHead">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Direct access to pump house from ground level</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="pumpHouseAccess">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <h4 class="p-1 mt-2" style="font-weight: 500;">Terrace level</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Discharge of pump(LPM)</mat-label>
+                      <input matInput placeholder="Discharge of pump(LPM)" type="number"
+                        formControlName="dischargeOfTerraceLevelPump">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Head of the pump</mat-label>
+                      <input matInput placeholder="Head of the pump" type="number" formControlName="headTerraceLevelPump">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="pumpingRemarks" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+        
+                  <div class="row">
+                    <div class="col-md-12 text-center mb-3 mt-1">
+                      <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                        (click)="previousStep()">Back</button>
+                      <button mat-raised-button type="submit" (click)="nocForm3()" color="primary" class="w-auto">Next</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </mat-tab>
+        
+        
+        
+        <mat-tab label="10. NOC Form Part 4">
+          <div class="personal-details user-personal-details">
+            <div class="container">
+              <form [formGroup]="firServicesNocFormPart4">
+                <div class="row">
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Captive water storage for firefighting (As per clause 9.3.9of UBBL 2016& IS 15105)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Location of underground tank</mat-label>
+                      <input matInput placeholder="Location of underground tank" type="text"
+                        formControlName="locationOfUndergroundTank" appUppercaseInput>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Underground tank capacity (In Liters)</mat-label>
+                      <input matInput placeholder="Underground tank capacity (In Liters)" type="number"
+                        formControlName="undergroundTankCapacity">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Draw off Connection</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="drawOffConnection">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Fire Service Inlet</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="fireServiceInlet">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Access to tank</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="accessToTank">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Overhead tank capacity (In Liters)</mat-label>
+                      <input matInput placeholder="Overhead tank capacity (In Liters)" onKeyPress="if(this.value.length==5) return false;" type="number"
+                        formControlName="overheadTankCapacity">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Ladder for inspection</mat-label>
+                      <mat-radio-group class="w-100 ml-2" formControlName="ladderForInspection">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12"></div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Cross section drawing of tanks</mat-label>
+                      <mat-radio-group class="w-100" formControlName="crossSectionDrawingTank">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="waterStorageRemarks" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Exit Signage (As per clause 7.11 (r) of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="exitSignage">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Provision of lifts (As per clause 8.4.4/9.3.3 of UBBL 2016)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>No of passenger lifts</mat-label>
+                      <input matInput placeholder="No of passenger lifts" type="number"
+                        formControlName="noOfPassengerLifts">
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>No. of fire lifts</mat-label>
+                      <input matInput placeholder="No. of fire lifts" type="number" formControlName="noOfFireLifts">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Firemans grounding switch</mat-label>
+                      <mat-radio-group class="w-100 ml-1" formControlName="firemenLiftSwich">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Pressurization of lift shaft. (As per clause 8.4.4 m of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="pressurizationOfLiftShaft">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Pressurization of lift lobby. (As per clause 8.4.4 m of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="pressurizationOfLiftLobby">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="provisonRemarks" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Standby power supply (As per clause 8.5.3 of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="powerSupply">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Refuge
+                    Area (As per clause 9.3.6/ 9.3.7 of UBBL 2016)</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Levels or floors</mat-label>
+                      <input matInput placeholder="Levels or floors" type="text" formControlName="levelFloor"
+                        appUppercaseInput>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Area at each Level (In sq mt.)</mat-label>
+                      <input matInput placeholder="Area at each Level (In sq mt.)" type="number"
+                        formControlName="areaAtEachLevel">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Direct access to nearest staircase</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="directAccessToStaircase">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Fire check floor (As per clause 9.3.8 of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="fireCheckFloor">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="refugeRemarks" maxlength="500" rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">Fire
+                    control room ( 9.3.10/ 9.3.14 of UBBL 2016)</h4>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Location near main entrance at ground floor</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="proposedLocationOfControl">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="custom-radio-style mb-3 w-100">
+                      <mat-label>Provision of fire safety officer (9.3.14 of UBBL 2016)</mat-label>
+                      <mat-radio-group class="w-100 ml-4" formControlName="provisionOfFireSafetyOfficer">
+                        <mat-radio-button class="mt-3" [value]="'Y'">Yes</mat-radio-button>
+                        <mat-radio-button class="mt-3" [value]="'N'">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput autosize formControlName="controlRoomRemarks" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2"></div>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Special fire protection systems for protection of special risks, if any (special
+                        risks-transformer, electrical panel, petroleum products, boiler room etc.)</mat-label>
+                      <textarea matInput autosize formControlName="fireProtectionSystems" maxlength="500"
+                        rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <div class="row">
+                    <div class="col-md-12 text-center mb-3 mt-1">
+                      <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                        (click)="previousStep()">Back</button>
+                      <button mat-raised-button type="submit" (click)="nocForm4()" color="primary" class="w-auto">Next</button>
+                    </div>
+                  </div>
+        
+                </div>
+              </form>
+            </div>
+          </div>
+        </mat-tab>
+        
+        
+        
+        <mat-tab label="11. NOC Form Part 5">
+          <div class="personal-details user-personal-details">
+            <div class="container">
+              <form [formGroup]="firServicesNocFormPart5">
+                <div class="row">
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Drawing/document for Fire NOC (dwg/pdf/jpg) :</h4>
+                  <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-form-field class="w-100">
+                      <mat-label>Location of underground tank</mat-label>
+                      <input matInput placeholder="Location of underground tank" type="text"
+                        formControlName="locationOfUndergroundTank" appUppercaseInput >
+                    </mat-form-field>
+                  </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="layout">Upload Layout .dwg</label>
+                        <input accept=".dwg" formGroupName="layout" type="file" class="form-control"
+                          id="inputGroupFile02" #layout
+                          (change)="uploadFile($event, firServicesNocFormPart5, 'layout','Layout')">
+                      </div>
+                      <span *ngIf="(firServicesNocFormPart5.value.layout['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.layout['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.layout['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                  </div>
+                  <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="drawingFile">Drawing File .dwg</label>
+                        <input accept=".dwg" formGroupName="drawingFile" type="file" class="form-control"
+                          id="inputGroupFile02" #drawingFile
+                          (change)="uploadFile($event, firServicesNocFormPart5, 'drawingFile','DrawingFile')">
+                      </div>
+                      <span *ngIf="(firServicesNocFormPart5.value.drawingFile['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.drawingFile['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.drawingFile['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="smokeDrawing">Smoke Management Drawing .dwg</label>
+                        <input accept=".dwg" formGroupName="smokeDrawing" type="file" class="form-control"
+                          id="inputGroupFile02" #smokeDrawing
+                          (change)="uploadFile($event, firServicesNocFormPart5, 'smokeDrawing','SmokeDrawing')">
+                      </div>
+                      <span *ngIf="(firServicesNocFormPart5.value.smokeDrawing['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.smokeDrawing['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.smokeDrawing['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                  </div>
+                  </div>
+                  <br/><br/><br/>
+                  <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="firefighting">Firefighting Drawing.dwg</label>
+                        <input accept=".dwg" formGroupName="firefighting" type="file" class="form-control"
+                          id="inputGroupFile02" #firefighting
+                          (change)="uploadFile($event, firServicesNocFormPart5, 'firefighting','Firefighting')">
+                      </div>
+                      <span *ngIf="(firServicesNocFormPart5.value.firefighting['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.firefighting['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.firefighting['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                  </div>
+                  
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                      <div class="input-group custom-upload-file-button mb-3 mb-xl-0">
+                        <label class="input-group-text" for="other">Other .dwg</label>
+                        <input accept=".dwg" formGroupName="other" type="file" class="form-control"
+                          id="inputGroupFile02" #other
+                          (change)="uploadFile($event, firServicesNocFormPart5, 'other','Other')">
+                      </div>
+                      <span *ngIf="(firServicesNocFormPart5.value.other['docUUID'] === null) && fileSizeValidate"
+                        class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.other['docUUID'] === '') && fileNotFound"
+                        class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(firServicesNocFormPart5.value.other['docUUID'] === null) && fileTypeValidate"
+                        class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                  </div>
+                  </div>
+                 
+                  <!-- <div class="col-xl-8 col-lg-8 col-md-10 col-sm-10 col-10">
+                      <div class="input-group custom-upload-file-button">
+                        <label class="input-group-text" for="inputGroupFile01">Layout - .dwg
+                          format</label>
+                        <input type="file" class="form-control" id="inputGroupFile01"
+                          (change)="uploadAttechedFileDwg($event,'buildingPlan', i)" #BuildingPlan>
+                        <input type="hidden" name="" formControlName="docContentType">
+
+                        <span class="position-absolute add-row-icon"
+                          *ngIf="attechmentDocument.value.buildingPlan[0]?.docFileName"
+                          (click)="removeDownloadFile('buildingPlan', i)">
+                          <mat-icon class="">close</mat-icon>
+                        </span>
+                      </div>
+                    </div> -->
+                
+                  <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <mat-form-field appearance="fill" class="custome-textArea w-100">
+                      <mat-label>Remarks (if any)</mat-label>
+                      <textarea matInput formControlName="remarks" maxlength="500" rows="2"></textarea>
+                    </mat-form-field>
+                  </div>
+        
+                  <h4 class="p-1 mt-2" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Address of the Competent authority</h4>
+                  <span>
+                    Chief Fire Officers <br>
+                    Delhi Fire Services <br>
+                    Barakhamba Rd, New Super Bazar, Block M <br>
+                    Connaught Place, New Delhi, Delhi 110001 <br>
+                    Phone:011 2341 4444 <br>
+                    Email Id - Dohqfpw.dlfire@nic.in <br>
+                  </span>
+        
+                  <h4 class="p-1 mt-3" style="background-color:lightgrey; border: 1px solid grey;font-weight: 500;">
+                    Declaration By Applicant</h4>
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <mat-checkbox formControlName = "declaration1">That the aforesaid building has been planned and designed strictly as per the provisions
+                      of the unified building bye law -2016.</mat-checkbox>
+                    <mat-checkbox class="mt-3" formControlName = "declaration2">That fire and life safety provision in the aforesaid building have been
+                      planned as per the provisions of unified building bye law 2016/ national building code of India 2005
+                      and relevant code of standards.</mat-checkbox>
+                  </div>
+
+                  
+                  <span  *ngIf="declarationCheck"
+                  class="pt-3 text-danger ml-2"><small>Please Accept the Declaration</small> </span>
+        
+                  <div class="row">
+                    <div class="col-md-12 text-center mb-3 mt-3">
+                      <button mat-raised-button type="button" color="none" class="w-auto me-2"
+                        (click)="previousStep()">Back</button>
+                      <button mat-raised-button type="submit" color="primary" class="w-auto" (click)="saveFireNOC()">Submit</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>  
+        </mat-tab>
+    </mat-tab-group>
+  </div>
+
+ </div>
+
+ <mat-card *ngIf="isSuccess" class="mt-5 p-5 pb-5 mb-5">
+  <div class="text-center">
+    <h1 class="text-center">Your application form has been Submitted for the Fire NOC processing.</h1><br>
+
+    <div class="d-flex justify-content-center">
+      <h3>Your Request ID is: -</h3>
+      <h1 class="text-success underline "><a class="cursors-pointer" (click)="openRequest(planGenId)">
+          &nbsp;{{planGenId}}</a></h1>
+    </div>
+    <p>kindly save this id for future references.</p>
+    <button (click)="redirect('payment')" class="btn btn-primary" style="margin-right: 1%;">Pay now</button>
+    <button class="btn btn-primary" routerLink="/main/dashboard">Go back to Dashboard</button>
+  </div>
+  <!-- <div class="text-center mt-5">
+    <h1 class="text-center">Your Registration Application form Submitted Successfully.</h1><br>
+
+    <div class="d-flex justify-content-center">     
+     
+    </div>
+    <p class="text-danger">Kindly note down the above login ID for future reference.</p>   
+    <div class="col-md-12 text-center my-4">
+      <button mat-raised-button color="" class="me-2" type="Go to Home" [routerLink]="['/login']">Go to Login</button>
+      
+    </div>
+  </div> -->
+</mat-card>

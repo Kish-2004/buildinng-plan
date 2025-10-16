@@ -1,0 +1,937 @@
+<div class="card" *ngIf="showTabs">
+  <div class="springLoader" *ngIf="spinerLoader">
+    <mat-spinner></mat-spinner>
+  </div>
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-md-6 col-12">
+        <p class="m-0">National Monuments Authority</p>
+      </div>
+      <div class="col-md-6 col-12 text-md-end">
+        <p class="m-0">Request ID:- {{requestId}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="card-body user-custome-tabs customeForms">
+    <mat-tab-group dynamicHeight class="custome-main-tabs" (selectedTabChange)="onTabChanged($event)"
+      [selectedIndex]="selectedIndex">
+      <mat-tab label="Nearest Monument">
+        <div class="professional-details user-details mt-3">
+          <div class="container">
+            <form [formGroup]="nearestMonumentForm" (ngSubmit)="nearestMonumentFormSubmit()">
+              <div class="row">
+                <div class="col-md-12 col-lg-6 text-center mt-2 custome-checkbox">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Property owned by</mat-label>
+                    <mat-select formControlName="propertyOwner" (selectionChange)="ownerFieldAppear()">
+                      <mat-option [value]="i.value" *ngFor="let i of propertyOwnerList">{{ i.viewValue }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-12 col-lg-6 text-center mt-2" *ngIf="otherOwner">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Other Owner </mat-label>
+                    <input matInput type="text" placeholder="name of owner" maxlength="250" formControlName="other"
+                      [required]="otherOwner?true:false" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-12 col-lg-6 text-center mt-2">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Name of Monument</mat-label>
+                    <mat-select formControlName="nameOfMonumentin">
+                      <mat-option *ngFor="let i of monumentDropDown" [value]="i.asiNocMonumentGenId">{{ i.monumentName
+                        }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-12 col-lg-6 text-center mt-2">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Locality</mat-label>
+                    <input matInput type="text" formControlName="locality" maxlength="50" placeholder="Locality">
+                  </mat-form-field>
+                </div>
+                <div class="col-md-12 col-lg-6 text-center mt-2">
+                  <mat-form-field appearance="fill">
+                    <mat-label>District</mat-label>
+                    <mat-select formControlName="district">
+                      <mat-option *ngFor="let i of disrict" [value]="i.value">{{ i.viewValue }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-12 col-lg-6 text-center mt-2">
+                  <mat-form-field appearance="fill">
+                    <mat-label>State</mat-label>
+                    <input matInput type="text" maxlength="50" formControlName="state" />
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row text-danger">
+                <mat-card>
+                  <mat-card-header>
+                    <mat-card-title>Disclaimer: </mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content>
+                    Application for grant of permission for undertaking
+                    repair/renovation in the prohibited area and
+                    construction/reconstruction/repair/renovation in the regulated
+                    area of protected monument of archaeological site & remains
+                    declared as of national importance under the Ancient Monuments
+                    and Archaeological Sites and Remains Act, 1958. (See rule 6).
+                  </mat-card-content>
+                </mat-card>
+              </div>
+
+              <div class="row">
+                <div class="col-md-12 text-end my-4">
+                  <!-- <p-button class="btn btn-sm btn-save" type="submit" [disabled]="nearestMonumentForm.invalid"
+                      label="Next"></p-button> -->
+                  <button mat-raised-button color="primary" type="submit">Next</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+      <!-- [disabled]="siteDistailsDisable" -->
+      <mat-tab label="Site Details">
+        <div class="professional-details user-details mt-3">
+          <div class="container">
+            <!-- <h5 class="card-title">Plan Details</h5> -->
+            <form [formGroup]="siteDistailsForm" (ngSubmit)="siteDistailsSubmit()">
+              <div class="row">
+                <h3 class="me-3 pt-2  col-12">Distance of the site of construction related activities from the protected
+                  boundary of the monument </h3>
+                <div class="col-12 col-lg-6">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Distance from the main monument--</mat-label>
+                    <input matInput type="number" placeholder="up to 3 decimal place"
+                      formControlName="distanceFromMonument" />
+                  </mat-form-field>
+                  <!-- <span class="text-error">Plan Type is Mandatory</span> -->
+                </div>
+                <div class="col-12 col-lg-6">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Distance from boundary wall of the
+                      monument</mat-label>
+                    <input matInput type="number" placeholder="up to 3 decimal place"
+                      formControlName="distanceFromMonumentProtectedBoundary" />
+                  </mat-form-field>
+                  <!-- <span class="text-error">Building Type is Mandatory</span> -->
+                </div>
+              </div>
+              <div class="row mt-2">
+                <h3 class="me-3 pt-2  col-12">Details of work proposed </h3>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Nature of work proposed</mat-label>
+                    <mat-select formControlName="natureOfWorkProposed" (selectionChange)="natureFieldAppear()">
+                      <mat-option [value]="i.value" *ngFor="let i of workNature">{{i.viewValue}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12" *ngIf="otherNature">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Other Nature of work proposed</mat-label>
+                    <input matInput [required]="otherNature?true:false" maxlength="50" type="text"
+                      formControlName="otherNatureOfWorkProposed" />
+                  </mat-form-field>
+                </div>
+                <!-- *ngIf="exceptOtherNature" -->
+                <div class="col-lg-6 col-12" *ngIf="exceptOtherNature">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Number of Storeys</mat-label>
+                    <input matInput formControlName="numberOfStoreys" placeholder="Number of Storeys" (keypress)="validateNo($event)" maxlength="20" type="text"/>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-lg-6 col-12" *ngIf="exceptOtherNature">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Floor Area(In Square Meters/Storey-wise)</mat-label>
+                    <input matInput formControlName="floorArea" placeholder="Floor Area" maxlength="280" type="text"/>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-lg-6 col-12" *ngIf="exceptOtherNature">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Height (including mumty, parapet, water-storage rank etc)</mat-label>
+                    <input matInput formControlName="heightIncluding" placeholder="Height including mumty" (keypress)="validateNo($event)" maxlength="7" type="text"/>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-lg-6 col-12" *ngIf="exceptOtherNature">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Height (excluding mumty, parapet, water-storage rank etc)</mat-label>
+                    <input matInput formControlName="heightExcluding" placeholder="Height excluding mumty" (keypress)="validateNo($event)" maxlength="7" type="text"/>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-lg-6 col-12"  *ngIf="exceptOtherNature">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Basement, if any proposed, with details</mat-label>
+                    <input matInput formControlName="basement" placeholder="Basement, if any proposed, with details" maxlength="280" type="text"/>
+                  </mat-form-field>
+
+                  <!-- <mat-form-field appearance="fill" class="custome-textArea">
+                    <mat-label>Basement, if any proposed, with details</mat-label>
+                    <textarea matInput placeholder="Basement, if any proposed, with details" 
+                      required maxlength="300"></textarea>
+                  </mat-form-field> -->
+                </div>
+
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Approx. date of the commencement </mat-label>
+                    <input matInput [min]="currentDate" formControlName="dateOfCommencement" [matDatepicker]="picker">
+                    <mat-hint>MM/DD/YYYY</mat-hint>
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Approx. duration for completion (in years)</mat-label>
+                    <mat-select formControlName="durationInYears">
+                      <mat-option [value]="i" *ngFor="let i of countTilln(100)">{{i}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Approx. duration for completion (month)</mat-label>
+                    <mat-select formControlName="durationInMonths">
+                      <mat-option [value]="i" *ngFor="let i of countTilln(12)">{{ i }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row mt-2">
+                <h3 class="me-3 pt-2  col-12">Maximum height of the existing modern buildings in the close vicinity of
+                </h3>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Near the monument </mat-label>
+                    <input matInput type="number" placeholder="distance in meters" formControlName="Nearthemonument" />
+                    <mat-icon matSuffix>meter</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Near the site of construction related activity
+                    </mat-label>
+                    <input matInput type="number" placeholder="distance in meters" formControlName="Nearthesite" />
+                    <mat-icon matSuffix>meters</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Whether the monument is located within the limits of
+                    </mat-label>
+                    <mat-select formControlName="locatedWithin">
+                      <mat-option [value]="i.value" *ngFor="let i of areaTypes">{{ i.viewValue }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-12 d-flex flex-column">
+                  <label>Does any Master Plan / Zonal Development Plan / Layout Plan
+                    approved by a concerned local authority exists for the
+                    city/town/village
+                  </label>
+                  <mat-radio-group formControlName="MasterPlanExists">
+                    <mat-radio-button value="Y">Yes</mat-radio-button>
+                    <mat-radio-button value="N">No</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Status of modern constructions in the vicinity of the
+                      monument and the Proposed site of construction /
+                      reconstruction
+                    </mat-label>
+                    <input matInput type="text" maxlength="50" placeholder="Construction Status"
+                      formControlName="ConstructionStatus" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Open space / park / green area close to the protected monument/ protected area
+                    </mat-label>
+                    <input matInput type="text" placeholder="Open space / park / green area" maxlength="200"
+                      formControlName="openspace" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Whether any road(s) Exists between the Monument and the Site of
+                      Construction/Reconstruction
+                    </mat-label>
+                    <input matInput type="text" placeholder="Road(s) name" maxlength="50"
+                      formControlName="roadExists" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6 col-12">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Remarks / additional information
+                    </mat-label>
+                    <input matInput type="text" placeholder="Max 200 characters" formControlName="remarks" maxlength="200" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+              </div>
+              <!-- [disabled]="siteDistailsForm.invalid" -->
+              <div class="col-md-12 text-center mt-2 mb-4">
+                <button mat-raised-button color="none" (click)="preStep()" type="button" class="me-3">Back</button>
+                <button mat-raised-button color="primary" type="submit">Next</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </mat-tab>
+      <!-- [disabled]="uploadDocumentsDisable" -->
+      <mat-tab label="Upload Documents">
+        <form [formGroup]="uploadDocumentsForm" (ngSubmit)="uploadDocumentsSubmit()">
+          <div class="professional-details user-details mt-3">
+            <div class="container">
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Elevation Document Name
+                </mat-label>
+
+                <div formArrayName="elevationDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','elevationDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Elevation Document Name</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-12 col-lg-7 col-md-12">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button">
+                          <label class="input-group-text" for="inputGroupFile1+{{i}}">Upload - .pdf</label>
+                          <input accept=".pdf" type="file" class="form-control" id="inputGroupFile1+{{i}}"
+                            (change)="uploadFile($event,'elevationDocumentsList', i)">
+
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+                          <span (click)="addMoreDocument('elevationDocumentsList')" *ngIf="i<=0"
+                            class="d-flex align-items-center position-absolute add-row-icon z-10">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span (click)="removeDocument('elevationDocumentsList', i)" *ngIf="i>0"
+                            class="d-flex align-items-center position-absolute add-row-icon z-10">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1"  (click)="fileDownload('elevationDocumentsList',i)"
+                        *ngIf="uploadDocumentsForm.value.elevationDocumentsList[i].docByteStream" type="button">
+                        <mat-icon class="">download</mat-icon>
+                      </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.elevationDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.elevationDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.elevationDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Typical plan floor
+                </mat-label>
+                <div formArrayName="typicalFloorPlanDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','typicalFloorPlanDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Typical plan floor</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button">
+                          <label class="input-group-text" for="inputGroupFile2+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile2+{{i}}"
+                            (change)="uploadFile($event,'typicalFloorPlanDocumentsList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('typicalFloorPlanDocumentsList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('typicalFloorPlanDocumentsList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1"
+                          (click)="fileDownload('typicalFloorPlanDocumentsList',i)"
+                          *ngIf="uploadDocumentsForm.value.typicalFloorPlanDocumentsList[i].docByteStream"
+                          type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.typicalFloorPlanDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.typicalFloorPlanDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.typicalFloorPlanDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Upload signature
+                </mat-label>
+                <div formArrayName="signatureDocumentList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','signatureDocumentList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>signature</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile3+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile3+{{i}}"
+                            (change)="uploadFile($event,'signatureDocumentList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('signatureDocumentList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('signatureDocumentList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('signatureDocumentList',i)"
+                          *ngIf="uploadDocumentsForm.value.signatureDocumentList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.signatureDocumentList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.signatureDocumentList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.signatureDocumentList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  If the Application is on the behalf of the
+                  Organisation/Firm, the Signature should be of the head of
+                  that </mat-label>
+                <div formArrayName="headSignatureDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','headSignatureDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>signature of head</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile4+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile4+{{i}}"
+                            (change)="uploadFile($event,'headSignatureDocumentsList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('headSignatureDocumentsList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('headSignatureDocumentsList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('headSignatureDocumentsList',i)"
+                          *ngIf="uploadDocumentsForm.value.headSignatureDocumentsList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.headSignatureDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.headSignatureDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.headSignatureDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Organisation/Firm
+                </mat-label>
+                <div formArrayName="sectionDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','sectionDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Typical plan floor</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile5+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile5+{{i}}"
+                            (change)="uploadFile($event,'sectionDocumentsList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('sectionDocumentsList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('sectionDocumentsList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('sectionDocumentsList',i)"
+                          *ngIf="uploadDocumentsForm.value.sectionDocumentsList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.sectionDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.sectionDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.sectionDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Enclose Photographs showing the Monument and the Existing
+                  Modern Constructions</mat-label>
+                <div formArrayName="photographDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsFormuploadDocumentsForm','photographDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Typical plan floor</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile6+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile6+{{i}}"
+                            (change)="uploadFile($event,'photographDocumentsList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('photographDocumentsList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('photographDocumentsList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('photographDocumentsList',i)"
+                          *ngIf="uploadDocumentsForm.value.photographDocumentsList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.photographDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.photographDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.photographDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Google Earth Images of the area under Reference showing the
+                  Monument and the site of Construction Related Activities</mat-label>
+                <div formArrayName="googleEarthDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','googleEarthDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Image Name</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile7+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile7+{{i}}"
+                            (change)="uploadFile($event,'googleEarthDocumentsList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('googleEarthDocumentsList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('googleEarthDocumentsList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('googleEarthDocumentsList',i)"
+                          *ngIf="uploadDocumentsForm.value.googleEarthDocumentsList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.googleEarthDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.googleEarthDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.googleEarthDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Ownership Documents duly Attested by an Authorized Officer
+                  of the Government</mat-label>
+                <div formArrayName="ownershipDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','ownershipDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Image Name</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile8+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile8+{{i}}"
+                            (change)="uploadFile($event,'ownershipDocumentsList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('ownershipDocumentsList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('ownershipDocumentsList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('ownershipDocumentsList',i)"
+                          *ngIf="uploadDocumentsForm.value.ownershipDocumentsList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.ownershipDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.ownershipDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.ownershipDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100  col-12 mb-1">
+                  Drawing/ layout documents</mat-label>
+                <div formArrayName="drawingASIList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','drawingASIList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-md-12 col-xl-3 col-lg-6 text-center">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Documents Type</mat-label>
+                        <mat-select formControlName="documentType">
+                          <mat-option [value]="i.value" *ngFor="let i of documentsType">{{ i.viewValue }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-xl-4 col-lg-6 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Document Name</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-xl-5 col-lg-12 col-md-12 pt-1">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile9+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile9+{{i}}"
+                            (change)="uploadFile($event,'drawingASIList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <!-- <input type="hidden" name="docName" formControlName="docName"> -->
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('drawingASIList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('drawingASIList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('drawingASIList',i)"
+                          *ngIf="uploadDocumentsForm.value.drawingASIList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.drawingASIList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.drawingASIList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.drawingASIList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  Any Other Document
+                </mat-label>
+                <div formArrayName="anyOtherDocumentsList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('uploadDocumentsForm','anyOtherDocumentsList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Document Name</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile11+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile11+{{i}}"
+                            (change)="uploadFile($event,'anyOtherDocumentsList', i)">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('anyOtherDocumentsList')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('anyOtherDocumentsList', i)" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1" (click)="fileDownload('anyOtherDocumentsList',i)"
+                          *ngIf="uploadDocumentsForm.value.anyOtherDocumentsList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(uploadDocumentsForm.value.anyOtherDocumentsList[i]['docByteStream'] === '') && fileNotFound" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.anyOtherDocumentsList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(uploadDocumentsForm.value.anyOtherDocumentsList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!--kkkkkkkkkkkkkkk-->
+              <!-- <div class="col-lg-6 col-12"></div> -->
+            </div>
+          </div>
+          <div class="d-flex justify-content-end me-2">
+            <!-- <div class="col-6 text-start mt-1">
+              <p-button class="btn btn-sm btn-save" label="Back" type="button" (onClick)="preStep()"></p-button>
+            </div>
+            <div class="col-6 text-end mt-1">
+              <p-button class="btn btn-sm btn-save" type="submit" [disabled]="uploadDocumentsForm.invalid"
+                label="Next"></p-button>
+            </div> -->
+            <div class="col-md-12 text-center mb-4">
+              <button mat-raised-button color="none" (click)="preStep()" type="button" class="me-3">Back</button>
+              <button mat-raised-button color="primary" type="submit">Next</button>
+            </div>
+
+          </div>
+        </form>
+      </mat-tab>
+      <!-- [disabled]="declarationDisable"  -->
+      <mat-tab label="Declaration">
+        <form [formGroup]="declarationForm" (ngSubmit)="declarationSubmit()">
+          <div class="professional-details user-details mt-3">
+            <div class="container">
+              <!-- <div class="col-lg-6 col-12"></div> -->
+              <div class="row text-primary">
+                <mat-card>
+                  <mat-card-header>
+                    <mat-card-title>Declaration: </mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content>
+                    I declare that the above information is correct. I also undertake to observe the provisions of the
+                    Ancient
+                    Monuments and Archaeological Sites and Remains Act, 1958 as amended by the, The Ancient Monuments
+                    and
+                    Archaeological Sites and Remains (Amendment and Validation) Act, 2010 and the rules made there
+                    under.
+                  </mat-card-content>
+                </mat-card>
+                <div class="col-12 col-lg-12 mt-1">
+                  <div class="col-md-12 text-end mt-1 custome-checkbox">
+                    <mat-checkbox class="example-margin" formControlName="declarationUndertaking">I Agree</mat-checkbox>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row ">
+                <div class="col-12 col-lg-5 col-md-12 text-center mt-1 text-primary">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Place</mat-label>
+                    <input matInput type="text" placeholder="place" formControlName="place" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-12 col-lg-7 col-md-12 text-center mt-1">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Date</mat-label>
+                    <input matInput type="datetime" placeholder="Date" formControlName="date" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+
+              </div>
+
+              <div class="row justify-content-center mb-2">
+                <mat-label class="h-100 col-12 mb-1">
+                  seal Of Firm (if any)
+                </mat-label>
+                <div formArrayName="sealOfFirmList" class="col-12"
+                  *ngFor="let otherDocument of getListValues('declarationForm','sealOfFirmList').controls; index as i">
+                  <div [formGroupName]="i" class="row">
+                    <div class="col-12 col-lg-5 col-md-12">
+                      <mat-form-field appearance="fill" class="w-100">
+                        <mat-label>Document Name</mat-label>
+                        <input matInput type="text" placeholder="Elevation Document" maxlength="40"
+                          formControlName="docName" />
+                        <mat-icon matSuffix>user</mat-icon>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-7 col-md-12 mb-2">
+                      <div class="d-flex align-items-start">
+                        <div class="input-group custom-upload-file-button ">
+                          <label class="input-group-text" for="inputGroupFile10+{{i}}">Upload-pdf</label>
+                          <input accept=".pdf" type="file" class="form-control " id="inputGroupFile10+{{i}}"
+                            (change)="uploadFile($event,'sealOfFirmList', i,'declarationForm')">
+                          <input type="hidden" name="docFileName" formControlName="docFileName">
+                          <input type="hidden" name="docByteStream" formControlName="docByteStream">
+                          <input type="hidden" name="docName" formControlName="docName">
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="addMoreDocument('sealOfFirmList','declarationForm')" *ngIf="i<=0">
+                            <mat-icon class="darkIcon">add</mat-icon>
+                          </span>
+
+                          <span class="d-flex align-items-center position-absolute add-row-icon z-10"
+                            (click)="removeDocument('sealOfFirmList', i,'declarationForm')" *ngIf="i>0">
+                            <mat-icon class="darkIcon">close</mat-icon>
+                          </span>
+                        </div>
+                        <button class="btn btn-primary py-2 ml-1"
+                          (click)="fileDownload('sealOfFirmList',i,'declarationForm')"
+                          *ngIf="declarationForm.value.sealOfFirmList[i].docByteStream" type="button">
+                          <mat-icon class="">download</mat-icon>
+                        </button>
+                      </div>
+                      <span *ngIf="(declarationForm.value.sealOfFirmList[i]['docByteStream'] === '') && sealOfFirm" class="text-danger ml-2"><small>Please Upload file</small> </span>
+                      <span *ngIf="(declarationForm.value.sealOfFirmList[i]['docByteStream'] === null) && fileSizeValidate" class="text-danger ml-2"><small>File size should less than 5MB </small> </span>
+                      <span *ngIf="(declarationForm.value.sealOfFirmList[i]['docByteStream'] === null) && fileTypeValidate" class="text-danger ml-2"><small>Incorrect File Type</small> </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-12 col-lg-5 col-md-12 d-flex text-center mt-1">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Contact No.</mat-label>
+                    <input matInput type="tel" required (keypress)="validateNo($event)" placeholder="Contact"
+                      maxlength="10" formControlName="contactNo" />
+                    <mat-icon matSuffix>user</mat-icon>
+                  </mat-form-field>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+          <div class="d-flex justify-content-end me-2">
+            <!-- <div class="col-6 text-start mt-1">
+              <p-button class="btn btn-sm btn-save" label="Back" type="button" (onClick)="preStep()"></p-button>
+            </div>
+            <div class="col-6 text-end mt-1">
+              <p-button class="btn btn-sm btn-save" type="submit" [disabled]="declarationForm.invalid"
+                label="Next"></p-button>
+            </div> -->
+
+            <div class="col-md-12 text-center mt-2 mb-4">
+              <button mat-raised-button color="none" (click)="preStep()" type="button" class="me-3">Back</button>
+              <button mat-raised-button color="primary" type="submit">Submit</button>
+            </div>
+
+          </div>
+        </form>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</div>

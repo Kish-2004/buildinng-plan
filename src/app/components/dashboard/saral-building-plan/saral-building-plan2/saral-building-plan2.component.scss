@@ -1,0 +1,59 @@
+.myInput {
+    height: 40px !important;
+    padding: 10px !important;
+  }
+  mat-form-field{
+    width: 100%!important;
+    height: 78px;
+}
+.white-icon svg {
+    fill: white;
+}
+
+:host {
+    .mat-tab-group {
+        flex-direction: row;
+    }
+    .mat-tab-header{
+        background-color: blue;
+    }
+    .mat-tab-labels {
+        flex-direction: column;
+        background-color: blue;
+    }
+}
+.card-header{
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #17263a;
+    color: #fff;
+}
+.text-danger{
+    color: red;
+}
+.custom-upload-file-button {
+    height: 50px;
+	input[type="file"] {
+        height: inherit;
+        padding-top: 10px;
+		margin-left: -2px !important;
+		&::-webkit-file-upload-button {
+			display: none;
+		}
+		&::file-selector-button {
+			display: none;
+		}
+	}
+}
+.add-row-icon {
+    right: 10px;
+    top: 13px;
+    cursor: pointer;
+    background-color: white;
+    box-shadow: 1px 0px 5px #a9a9a9;
+    padding: 0;
+    line-height: 0;
+    &.right-0{
+        right: 0px;        
+    }
+}

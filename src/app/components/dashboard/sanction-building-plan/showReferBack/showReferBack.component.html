@@ -1,0 +1,4 @@
+<app-caf-one-view></app-caf-one-view>
+
+<app-caf-two-view (getCafTwoData)="cafTwoData($event)" *ngIf="isCafTwoData"></app-caf-two-view>
+<app-nocview (getNocView)="nocView($event)" *ngIf="isNocView"></app-nocview>
